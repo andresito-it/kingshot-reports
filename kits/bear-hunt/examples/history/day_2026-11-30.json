@@ -1,0 +1,323 @@
+{
+ "date": "2026-11-30",
+ "bears": {
+  "1": {
+   "rallies": 118,
+   "mail_total": 126556114802,
+   "players": [
+    [
+     "Bramble",
+     "Bramble",
+     9558361609
+    ],
+    [
+     "Hazel",
+     "Hazel",
+     8746032262
+    ],
+    [
+     "Sable",
+     "Sable",
+     7601571869
+    ],
+    [
+     "Cobalt",
+     "Cobalt",
+     7277106535
+    ],
+    [
+     "NorthWind",
+     "NorthWind",
+     7249534435
+    ],
+    [
+     "Marrow",
+     "Marrow",
+     7228413894
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     6650394155
+    ],
+    [
+     "Tempest",
+     "Tempest",
+     6443861833
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     6095324279
+    ],
+    [
+     "PixelKnight99",
+     "Pixel Knight",
+     5323066747
+    ],
+    [
+     "Moonbeam",
+     "Moonbeam",
+     5252041290
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     4976140390
+    ],
+    [
+     "Quill",
+     "Quill",
+     4940857245
+    ],
+    [
+     "Mistral",
+     "Mistral",
+     4732548508
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     4512229037
+    ],
+    [
+     "Iron·Fox·Prime",
+     "IronFox",
+     4112468043
+    ],
+    [
+     "Rook",
+     "Rook",
+     3750734404
+    ],
+    [
+     "Juniper",
+     "Juniper",
+     3738895209
+    ],
+    [
+     "Lark",
+     "Lark",
+     3696993343
+    ],
+    [
+     "Wren",
+     "Wren",
+     3187933414
+    ],
+    [
+     "Thorne",
+     "Thorne",
+     2959269589
+    ],
+    [
+     "Obsidian",
+     "Obsidian",
+     2911678713
+    ],
+    [
+     "Drifter",
+     "Drifter",
+     2901599305
+    ],
+    [
+     "Atlas",
+     "Atlas",
+     2709058694
+    ]
+   ]
+  },
+  "2": {
+   "rallies": 67,
+   "mail_total": 85543913942,
+   "players": [
+    [
+     "Cobalt",
+     "Cobalt",
+     8501827823
+    ],
+    [
+     "Hazel",
+     "Hazel",
+     7469149729
+    ],
+    [
+     "Sable",
+     "Sable",
+     6525507231
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     6271662139
+    ],
+    [
+     "Marrow",
+     "Marrow",
+     6148533415
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     5451758225
+    ],
+    [
+     "Tempest",
+     "Tempest",
+     5220111053
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     5089334274
+    ],
+    [
+     "Moonbeam",
+     "Moonbeam",
+     4544567252
+    ],
+    [
+     "PixelKnight99",
+     "Pixel Knight",
+     4530964061
+    ],
+    [
+     "Quill",
+     "Quill",
+     4410856318
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     3677957261
+    ],
+    [
+     "Rook",
+     "Rook",
+     3547113134
+    ],
+    [
+     "Fennel",
+     "Fennel",
+     3308420613
+    ],
+    [
+     "EmberQueen",
+     "Ember",
+     3226014321
+    ],
+    [
+     "Sprout",
+     "Sprout",
+     2901618555
+    ],
+    [
+     "Drifter",
+     "Drifter",
+     2475378177
+    ],
+    [
+     "Saffron",
+     "Saffron",
+     2243140361
+    ]
+   ]
+  },
+  "3": {
+   "rallies": 62,
+   "mail_total": 32552320350,
+   "players": [
+    [
+     "Cobalt",
+     "Cobalt",
+     5799062413,
+     "main"
+    ],
+    [
+     "Hazel",
+     "Hazel",
+     5221257397,
+     "main"
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     4014951155,
+     "main"
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     3962471230,
+     "main"
+    ],
+    [
+     "Bramble",
+     "Bramble",
+     3300000000,
+     "main"
+    ],
+    [
+     "Mistral",
+     "Mistral",
+     3299206731,
+     "main"
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     3073184930,
+     "main"
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     2772372481,
+     "main"
+    ],
+    [
+     "Drifter",
+     "Drifter",
+     1635201260,
+     "main"
+    ],
+    [
+     "Thorne",
+     "Thorne",
+     1420157830,
+     "main"
+    ],
+    [
+     "Sprout Jr",
+     "Sprout Jr",
+     518336933,
+     "farm"
+    ],
+    [
+     "Tiny Thorne",
+     "Tiny Thorne",
+     483222165,
+     "farm"
+    ],
+    [
+     "FarmFox",
+     "FarmFox",
+     352895825,
+     "farm"
+    ]
+   ],
+   "excluded": {
+    "player": "Bramble",
+    "damage": 3300000000,
+    "note": "Bramble left the alliance just before the mail, so the mail total does not include them."
+   }
+  }
+ },
+ "notes": [
+  {
+   "bear": "Bear 3",
+   "type": "Mail",
+   "note": "Bramble left the alliance just before the mail; still in the ranking but not in the mail total."
+  }
+ ]
+}

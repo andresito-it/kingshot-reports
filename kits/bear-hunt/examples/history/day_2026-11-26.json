@@ -1,0 +1,305 @@
+{
+ "date": "2026-11-26",
+ "bears": {
+  "1": {
+   "rallies": 114,
+   "mail_total": 112128369309,
+   "players": [
+    [
+     "Marrow",
+     "Marrow",
+     8534590564
+    ],
+    [
+     "Hazel",
+     "Hazel",
+     7592696619
+    ],
+    [
+     "Tempest",
+     "Tempest",
+     7488857915
+    ],
+    [
+     "Sable",
+     "Sable",
+     6725827044
+    ],
+    [
+     "Pixel Knight",
+     "Pixel Knight",
+     6395434840
+    ],
+    [
+     "Moonbeam",
+     "Moonbeam",
+     6211511602
+    ],
+    [
+     "Quill",
+     "Quill",
+     5968981990
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     4912709148
+    ],
+    [
+     "Lark",
+     "Lark",
+     4910795458
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     4779677909
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     4597599370
+    ],
+    [
+     "Mistral",
+     "Mistral",
+     4440944821
+    ],
+    [
+     "IronFox",
+     "IronFox",
+     4431069767
+    ],
+    [
+     "Rook",
+     "Rook",
+     4146099470
+    ],
+    [
+     "Lady Ember",
+     "Ember",
+     3752257041
+    ],
+    [
+     "Juniper",
+     "Juniper",
+     3682589810
+    ],
+    [
+     "Fennel",
+     "Fennel",
+     3404719913
+    ],
+    [
+     "Atlas",
+     "Atlas",
+     3353619146
+    ],
+    [
+     "Obsidian",
+     "Obsidian",
+     3123679442
+    ],
+    [
+     "Captain Sprout",
+     "Sprout",
+     2914322574
+    ],
+    [
+     "Thorne",
+     "Thorne",
+     2862117096
+    ],
+    [
+     "Saffron",
+     "Saffron",
+     2813894960
+    ],
+    [
+     "Wren",
+     "Wren",
+     2774859018
+    ],
+    [
+     "Drifter",
+     "Drifter",
+     2309513792
+    ]
+   ]
+  },
+  "2": {
+   "rallies": 83,
+   "mail_total": 87385465954,
+   "players": [
+    [
+     "Hazel",
+     "Hazel",
+     9072852458
+    ],
+    [
+     "Sable",
+     "Sable",
+     8078132995
+    ],
+    [
+     "Bramble",
+     "Bramble",
+     7037003247
+    ],
+    [
+     "Marrow",
+     "Marrow",
+     6637684367
+    ],
+    [
+     "NorthWind",
+     "NorthWind",
+     6084815521
+    ],
+    [
+     "Pixel Knight",
+     "Pixel Knight",
+     6084593395
+    ],
+    [
+     "Tempest",
+     "Tempest",
+     5669010904
+    ],
+    [
+     "Moonbeam",
+     "Moonbeam",
+     5575565978
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     5114424758
+    ],
+    [
+     "Lark",
+     "Lark",
+     4405982975
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     4169867242
+    ],
+    [
+     "Mistral",
+     "Mistral",
+     3649523617
+    ],
+    [
+     "Rook",
+     "Rook",
+     3297076985
+    ],
+    [
+     "Lady Ember",
+     "Ember",
+     2921932190
+    ],
+    [
+     "Saffron",
+     "Saffron",
+     2622150402
+    ],
+    [
+     "Atlas",
+     "Atlas",
+     2535610433
+    ],
+    [
+     "Wren",
+     "Wren",
+     2429869600
+    ],
+    [
+     "Thorne",
+     "Thorne",
+     1999368887
+    ]
+   ]
+  },
+  "3": {
+   "rallies": 59,
+   "mail_total": 28259642594,
+   "players": [
+    [
+     "Marrow",
+     "Marrow",
+     5922586817,
+     "main"
+    ],
+    [
+     "NorthWind",
+     "NorthWind",
+     4375242088,
+     "main"
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     3561234768,
+     "main"
+    ],
+    [
+     "Mistral",
+     "Mistral",
+     2930936324,
+     "main"
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     2846065111,
+     "main"
+    ],
+    [
+     "Rook",
+     "Rook",
+     2559784577,
+     "main"
+    ],
+    [
+     "Captain Sprout",
+     "Sprout",
+     1845679523,
+     "main"
+    ],
+    [
+     "Obsidian",
+     "Obsidian",
+     1665452829,
+     "main"
+    ],
+    [
+     "Saffron",
+     "Saffron",
+     1554723259,
+     "main"
+    ],
+    [
+     "Sprout Jr",
+     "Sprout Jr",
+     488662307,
+     "farm"
+    ],
+    [
+     "FarmFox",
+     "FarmFox",
+     288616715,
+     "farm"
+    ],
+    [
+     "baby moonbeam",
+     "baby moonbeam",
+     220658276,
+     "farm"
+    ]
+   ]
+  }
+ }
+}

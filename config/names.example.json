@@ -1,0 +1,21 @@
+{
+  "_readme": "In-game name -> Player name used in every report. Players change their in-game names often; map every name a person has used to ONE Player name so their history stays together. Copy to names.json. Claude adds new names here (after asking you) every time it meets an unknown one.",
+
+  "players": {
+    "IronFox": "IronFox",
+    "Iron·Fox·Prime": "IronFox",
+    "Lady Ember": "Ember",
+    "EmberQueen": "Ember",
+    "NorthWind": "NorthWind",
+    "Captain Sprout": "Sprout",
+    "Sprout": "Sprout",
+    "Moonbeam": "Moonbeam",
+    "baby moonbeam": "baby moonbeam"
+  },
+
+  "_farm_players": "Players who usually hit Bear 3 from the farm alliance (Player names). Claude asks when unsure.",
+  "farm_players": ["baby moonbeam"],
+
+  "_lookalikes": "Pairs that are easy to confuse and must NOT be merged (main account vs farm, two different people with similar names).",
+  "lookalikes": [["Moonbeam", "baby moonbeam"]]
+}

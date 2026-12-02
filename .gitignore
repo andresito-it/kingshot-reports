@@ -1,0 +1,11 @@
+# your own alliance files never go in the public repository
+config/alliance.json
+config/names.json
+kits/*/kit.json
+kits/*/history/day_*.json
+kits/*/covers/*.png
+kits/*/templates/*.jpg
+kits/*/templates/*.png
+__pycache__/
+*.pyc
+.DS_Store

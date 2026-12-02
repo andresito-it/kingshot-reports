@@ -1,0 +1,100 @@
+# Bear Hunt kit
+
+Turns the in-game Bear Hunt screenshots into:
+
+- **One PDF per bear** — a cover with the date, plus the full Damage Ranking as one long, clean page
+  (all screenshots stitched together, with the Rallies and Total Alliance Damage of that day).
+- **A cumulative Excel** — rankings, comparison with the previous event, attendance, history per
+  player, absent and new players, name changes, a data check against the mail and charts.
+
+See [`examples/`](examples/) for a sample Excel made from invented players.
+
+## What you send to Claude each time
+
+For each bear (Trap 1, 2, 3), in any order, as they finish:
+
+1. A screenshot of the **Bear Hunt mail** (with Rallies and Total Alliance Damage).
+2. The **Damage Ranking** screenshots, scrolling from the top to the last ranked player
+   (overlapping a little between screenshots is fine).
+
+Then just write something like *"Bear 2 of today"*. When the last bear of the day is in, Claude also
+builds the Excel.
+
+## How it is organised
+
+There are two parts:
+
+**1. The skill** — [`skills/kingshot-bear-hunt-report`](../../skills/kingshot-bear-hunt-report/). The same for
+everyone; you install it once in Claude. It contains the instructions and the scripts:
+
+| File | What it does |
+|---|---|
+| `SKILL.md` | Step-by-step instructions Claude follows: reading the screenshots, checks, building the files, first-time setup. |
+| `scripts/bear_pdf.py` | Builds one bear's PDF in one command: stamps the date on the cover, stretches the template to the number of players, pastes every ranking row from the screenshots and the Rallies/Total lines from the mail. Writes preview images to check the stitching. |
+| `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. |
+| `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
+| `scripts/check_sums.py` | Checks that the listed players add up exactly to the mail total, and spots a player who left before the mail. |
+| `scripts/stamp.py` | Writes the date on a cover (gold letters). |
+| `scripts/recolor_own_row.py` | The game shows your own row in green; this makes it look like every other row. |
+| `data/tier_rewards.json` | The game's damage tiers and rewards (25 tiers, 2.5K to 38.4B). |
+
+**2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it
+as an artifact called **"Bear Hunt Kit"** in your Claude account, so every new chat can use it:
+
+| Path | What it is | Who makes it |
+|---|---|---|
+| `config/alliance.json` | Alliance tag, name, kingdom, farm alliance, how each trap is played, language. [Example](../../config/alliance.example.json) | you answer, Claude writes it (once) |
+| `config/names.json` | Every in-game name → the Player it belongs to; farm players; look-alike names that must not be merged. [Example](../../config/names.example.json) | Claude, growing every event |
+| `kit.json` | Where the date goes on your covers + file name prefix. [Example](kit.example.json) | Claude (once) |
+| `covers/` | 3 empty covers, one per trap. [How to make them](covers/README.md) | you (once) |
+| `templates/` | 3 clean ranking pages, one per trap. [What they are](templates/README.md) | Claude, from your screenshots (once) |
+| `history/` | One JSON per event day: the source of truth for the Excel. [Details](history/README.md) | Claude, every event |
+
+This folder (`kits/bear-hunt/`) contains the documentation of the kit and [`examples/`](examples/):
+an example history with invented players, example PDF settings and the Excel they produce.
+
+## Setup (first time)
+
+1. Install the skill [`skills/kingshot-bear-hunt-report`](../../skills/kingshot-bear-hunt-report/) in Claude
+   (see [Getting started](../../README.md#getting-started) in the main README).
+2. Open a new chat and write: *"First-time setup of the Bear Hunt kit"*. Claude will ask you, one at
+   a time, for:
+   - your alliance tag, name and kingdom, and whether Bear 3 is played in a farm alliance;
+   - your members (optional — names can also be added as they appear);
+   - your 3 covers;
+   - the screenshots of one Bear Hunt (mail + ranking) to build the templates.
+3. Claude saves everything in an artifact called **"Bear Hunt Kit"**. From then on, each new chat
+   only needs the screenshots.
+
+Already keeping a Bear Hunt Excel? Send it during setup and Claude turns it into `history/` files,
+so your past events stay in the report.
+
+## The Excel, sheet by sheet
+
+| Sheet | Contents |
+|---|---|
+| Bear 1 / 2 / 3 | Latest event of each bear: rank (medals for the top 3), player, in-game tag and name, exact damage, % of total, cumulative %, previous event damage, change, previous rank, movement (▲ ▼ = NEW), game tier. Total vs mail check. |
+| Executive Summary | One row per event: players, rallies, total damage, damage per rally and per player for each bear. Bear 3 main vs farm alliance. Latest notes. Charts. |
+| Attendance | Every player: times in each bear, event days, first and last seen, total and average damage, best result, attendance % while active and to date. |
+| Tier Rewards | The game's damage tiers and their rewards. |
+| Hist Bear 1 / 2 / 3 | Damage of every player in every event (heat-map colours), with events, attendance %, total, average and best. |
+| Absent & New | Who was in the previous event but not in this one, and who is new or back. |
+| Names | Every in-game name used and the Player it belongs to, with first and last seen. |
+| Data Check | For every event and bear: listed damage vs mail total, with status and notes. |
+| Notes & Incidents | Guests, players who left before the mail, rule breakers, odd days. |
+
+## Rules the reports follow
+
+- Event date = the date on the mail, not the day you send it.
+- Players with 0 damage / unranked are never listed.
+- The listed players must add up **exactly** to the mail total; if a player left the alliance before
+  the mail, they stay listed and the difference is explained in Data Check and Notes.
+- One person = one Player name in every sheet, whatever in-game name they use that day.
+- Nobody's row is highlighted (not even yours).
+- Tiers use the game's own ladder.
+
+## Requirements (technical)
+
+The scripts run inside Claude's workspace (Python 3 with Pillow, NumPy, openpyxl and LibreOffice),
+so there is nothing to install on your side. To run them on your own computer you need the same:
+`pip install pillow numpy openpyxl` and LibreOffice (only for `recalc.py`).

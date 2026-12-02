@@ -1,0 +1,41 @@
+# Page templates (one per trap)
+
+The second page of every Bear PDF is built on a **clean template**: a picture of the in-game result
+screen with the header, the "Success" banner, the Battle Overview, the "Trap N Damage Rewards" band and
+an empty ranking area. `bear_pdf.py` stretches the ranking area to the number of players of the day and
+pastes every row from your screenshots on top, so each PDF looks like one long, tidy screenshot.
+
+Templates are **not included** in this repository: they are made from in-game screenshots (game art
+and real player names), so every alliance makes its own, once.
+
+## What you need
+
+| File | What it is |
+|---|---|
+| `page_trap1_<R>rows.jpg` | Clean page for Trap 1, with `R` ranking rows (any number, e.g. `page_trap1_26rows.jpg`) |
+| `page_trap2_<R>rows.jpg` | Same for Trap 2 |
+| `page_trap3_<R>rows.jpg` | Same for Trap 3 |
+
+Technical spec (what `bear_pdf.py` expects):
+
+- Width **1170 px** (iPhone-size screenshots, 1170 × 2532 or 1179 × 2556).
+- Rank 1 row centred at **y = 1953**, row pitch **222.83 px**, rows from x = 45 to x = 1125.
+- Everything above the ranking (art, Success, Battle Overview, "Rallies" / "Total Alliance Damage"
+  lines, rewards band, table header) comes from one screenshot of the **mail** plus one of the top of
+  the **Damage Ranking**. The Rallies / Total lines are replaced every day with the ones from that
+  day's mail, so their content in the template does not matter.
+- The rows in the template can be any players: they are all replaced. The bottom bar that shows your
+  own rank is removed (it is never shown in the PDF).
+
+## How to make them (first time only)
+
+Ask Claude in a chat with the skill installed:
+
+> First-time setup: build the Bear Hunt page templates. Here are the mail screenshot and the Damage
+> Ranking screenshots of Trap 1 (then Trap 2, Trap 3).
+
+The skill explains to Claude how to assemble them (see "First-time setup" in `SKILL.md`). Check the
+result, then upload the three files to the `templates/` folder of your kit.
+
+**Tip:** if your Bear 3 is played in a second (farm) alliance whose trap shows a different number, fix
+the label once in the Trap 3 template ("Trap 3" in the band and in the mail sentence) so every PDF is right.

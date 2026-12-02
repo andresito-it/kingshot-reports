@@ -1,0 +1,317 @@
+{
+ "date": "2026-11-28",
+ "bears": {
+  "1": {
+   "rallies": 116,
+   "mail_total": 121007797355,
+   "players": [
+    [
+     "Bramble",
+     "Bramble",
+     9916186717
+    ],
+    [
+     "Marrow",
+     "Marrow",
+     9462657457
+    ],
+    [
+     "Cobalt",
+     "Cobalt",
+     9087512692
+    ],
+    [
+     "Hazel",
+     "Hazel",
+     7559297077
+    ],
+    [
+     "Moonbeam",
+     "Moonbeam",
+     7024592282
+    ],
+    [
+     "Tempest",
+     "Tempest",
+     6097328230
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     5996756175
+    ],
+    [
+     "Quill",
+     "Quill",
+     5579326269
+    ],
+    [
+     "PixelKnight99",
+     "Pixel Knight",
+     5483581678
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     5191621889
+    ],
+    [
+     "Mistral",
+     "Mistral",
+     5189274171
+    ],
+    [
+     "Lark",
+     "Lark",
+     4875300358
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     4741284660
+    ],
+    [
+     "Iron·Fox·Prime",
+     "IronFox",
+     4203760084
+    ],
+    [
+     "Atlas",
+     "Atlas",
+     3484361360
+    ],
+    [
+     "Juniper",
+     "Juniper",
+     3449112468
+    ],
+    [
+     "EmberQueen",
+     "Ember",
+     3402908397
+    ],
+    [
+     "Fennel",
+     "Fennel",
+     3338754507
+    ],
+    [
+     "Sprout",
+     "Sprout",
+     3312670678
+    ],
+    [
+     "Wren",
+     "Wren",
+     3240305720
+    ],
+    [
+     "Drifter",
+     "Drifter",
+     2929212673
+    ],
+    [
+     "Obsidian",
+     "Obsidian",
+     2656833381
+    ],
+    [
+     "Saffron",
+     "Saffron",
+     2527301194
+    ],
+    [
+     "Thorne",
+     "Thorne",
+     2257857238
+    ]
+   ]
+  },
+  "2": {
+   "rallies": 68,
+   "mail_total": 87821819812,
+   "players": [
+    [
+     "Bramble",
+     "Bramble",
+     8407971846
+    ],
+    [
+     "Hazel",
+     "Hazel",
+     8064981103
+    ],
+    [
+     "Marrow",
+     "Marrow",
+     7336272818
+    ],
+    [
+     "Sable",
+     "Sable",
+     5917121165
+    ],
+    [
+     "Tempest",
+     "Tempest",
+     5897493381
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     5122026405
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     4965926958
+    ],
+    [
+     "Grizzly",
+     "Grizzly",
+     4922663037
+    ],
+    [
+     "Quill",
+     "Quill",
+     4906213426
+    ],
+    [
+     "Moonbeam",
+     "Moonbeam",
+     4597693732
+    ],
+    [
+     "Wanderer",
+     "Wanderer (guest)",
+     4100000000
+    ],
+    [
+     "Valkyra",
+     "Valkyra",
+     3607981236
+    ],
+    [
+     "EmberQueen",
+     "Ember",
+     3482107143
+    ],
+    [
+     "Fennel",
+     "Fennel",
+     3087405187
+    ],
+    [
+     "Obsidian",
+     "Obsidian",
+     2918950731
+    ],
+    [
+     "Atlas",
+     "Atlas",
+     2900527880
+    ],
+    [
+     "Juniper",
+     "Juniper",
+     2803805937
+    ],
+    [
+     "Saffron",
+     "Saffron",
+     2712941125
+    ],
+    [
+     "Drifter",
+     "Drifter",
+     2069736702
+    ]
+   ]
+  },
+  "3": {
+   "rallies": 51,
+   "mail_total": 25616814258,
+   "players": [
+    [
+     "Bramble",
+     "Bramble",
+     5585238055,
+     "main"
+    ],
+    [
+     "Nimbus",
+     "Nimbus",
+     4165322877,
+     "main"
+    ],
+    [
+     "Captain Kelp",
+     "Captain Kelp",
+     3361753464,
+     "main"
+    ],
+    [
+     "Fennel",
+     "Fennel",
+     2232569151,
+     "main"
+    ],
+    [
+     "Rook",
+     "Rook",
+     2134977335,
+     "main"
+    ],
+    [
+     "Sprout",
+     "Sprout",
+     1956727163,
+     "main"
+    ],
+    [
+     "EmberQueen",
+     "Ember",
+     1834824215,
+     "main"
+    ],
+    [
+     "Juniper",
+     "Juniper",
+     1690150131,
+     "main"
+    ],
+    [
+     "Obsidian",
+     "Obsidian",
+     1621110262,
+     "main"
+    ],
+    [
+     "Sprout Jr",
+     "Sprout Jr",
+     412689001,
+     "farm"
+    ],
+    [
+     "FarmFox",
+     "FarmFox",
+     368087635,
+     "farm"
+    ],
+    [
+     "baby moonbeam",
+     "baby moonbeam",
+     253364969,
+     "farm"
+    ]
+   ]
+  }
+ },
+ "notes": [
+  {
+   "bear": "Bear 2",
+   "type": "Event",
+   "note": "Guest player Wanderer (from another alliance) joined Bear 2; counted because the mail total includes them."
+  }
+ ]
+}

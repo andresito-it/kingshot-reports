@@ -1,0 +1,31 @@
+{
+  "_readme": "Copy this file to alliance.json and fill it in ONCE. Every report kit reads it. Fields starting with _ are comments.",
+
+  "alliance": {
+    "tag": "EXA",
+    "name": "Example Alliance",
+    "kingdom": 9999
+  },
+
+  "_farm_alliance": "Optional second alliance where some players hit Bear 3 (FFA). Set to null if you don't use one.",
+  "farm_alliance": {
+    "tag": "exa",
+    "name": "Example Farm"
+  },
+
+  "_traps": "How each trap is played in your alliance: Capped or FFA. Used in titles and file names.",
+  "traps": {
+    "1": "Capped",
+    "2": "Capped",
+    "3": "FFA"
+  },
+
+  "_own_player": "Optional. The Player name of whoever makes the reports. If set, that row is never highlighted (the game shows your own row in green; the PDF recolours it to match the others).",
+  "own_player": "IronFox",
+
+  "_languages": "reply_language = language Claude talks to you in; reports are always written in English.",
+  "reply_language": "English",
+
+  "_first_event_date": "Date of the first event in your history (filled in automatically on the first report).",
+  "first_event_date": null
+}

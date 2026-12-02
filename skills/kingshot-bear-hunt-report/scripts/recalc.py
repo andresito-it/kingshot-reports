@@ -1,0 +1,68 @@
+"""Fill in formula results with LibreOffice, force every font to Calibri and check for errors.
+
+usage:  python3 recalc.py Bear_Hunt_Event_<...>.xlsx
+
+Why: openpyxl writes formulas without results. Excel and Google Sheets calculate them when the
+file is opened, but phone previews (WhatsApp, Discord, Files app) show the stored results only,
+so without this step they show empty cells. LibreOffice also swaps some fonts (FreeSans), so
+every font is set back to Calibri afterwards.
+
+Needs LibreOffice (soffice) with its Python UNO bridge. The script starts it if needed.
+Prints the sheets, any error cells (must be none) and the fonts used (must be only Calibri).
+"""
+import os, re, sys, time, shutil, zipfile, subprocess, tempfile
+import openpyxl
+
+src = os.path.abspath(sys.argv[1])
+
+
+def start_office():
+    subprocess.run(['pkill', '-9', 'soffice'], stderr=subprocess.DEVNULL)
+    subprocess.Popen(['soffice', '--headless', '--invisible', '--norestore',
+                      '--accept=socket,host=localhost,port=2002;urp;'],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def connect():
+    import uno
+    ctx = uno.getComponentContext()
+    res = ctx.ServiceManager.createInstanceWithContext('com.sun.star.bridge.UnoUrlResolver', ctx)
+    for _ in range(40):
+        try:
+            c = res.resolve('uno:socket,host=localhost,port=2002;urp;StarOffice.ComponentContext')
+            return c.ServiceManager.createInstanceWithContext('com.sun.star.frame.Desktop', c)
+        except Exception:
+            time.sleep(1)
+    raise RuntimeError('LibreOffice did not start')
+
+
+def PV(n, v):
+    from com.sun.star.beans import PropertyValue
+    p = PropertyValue(); p.Name = n; p.Value = v; return p
+
+
+start_office(); desk = connect()
+tmp = tempfile.mkdtemp(); work = os.path.join(tmp, 'work.xlsx'); shutil.copy(src, work)
+doc = desk.loadComponentFromURL('file://' + work, '_blank', 0, (PV('Hidden', True),))
+doc.calculateAll()
+doc.storeToURL('file://' + work, (PV('FilterName', 'Calc MS Excel 2007 XML'),))
+doc.close(True)
+subprocess.run(['pkill', '-9', 'soffice'], stderr=subprocess.DEVNULL)
+
+# every font -> Calibri
+zi = zipfile.ZipFile(work); zo = zipfile.ZipFile(src, 'w', zipfile.ZIP_DEFLATED)
+for it in zi.infolist():
+    d = zi.read(it.filename)
+    if it.filename == 'xl/styles.xml':
+        d = re.sub(rb'<name val="(?!Calibri")[^"]*"/>', b'<name val="Calibri"/>', d)
+    zo.writestr(it, d)
+zo.close(); zi.close()
+
+wb = openpyxl.load_workbook(src, data_only=True)
+bad = [(ws.title, c.coordinate, c.value) for ws in wb for row in ws.iter_rows() for c in row
+       if isinstance(c.value, str) and c.value[:2] in ('#N', '#V', '#R', '#D', 'Er')]
+fonts = {c.font.name for ws in openpyxl.load_workbook(src) for row in ws.iter_rows() for c in row if c.value is not None}
+print('sheets:', wb.sheetnames)
+print('errors:', bad or 'none')
+print('fonts:', fonts)
+sys.exit(1 if bad or fonts != {'Calibri'} else 0)

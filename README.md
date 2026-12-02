@@ -1,1 +1,98 @@
-# kingshot-reports
+# Kingshot Reports
+
+**Turn in-game screenshots into clean PDF and Excel reports for your Kingshot alliance, with Claude.**
+
+You send Claude the screenshots of an event (the mail and the rankings). It reads every name and
+number, checks that everything adds up to the in-game totals, and gives you back:
+
+- a **PDF** ready to post in your alliance chat or Discord (a cover and the full ranking as one tidy page), and
+- a **cumulative Excel** with rankings, comparisons with the previous event, attendance, history per
+  player, name changes and charts.
+
+Built and used every week by an alliance leader, then made generic so any alliance can use it.
+
+<!-- DONATION BUTTON: uncomment and add your link when ready
+<a href="https://ko-fi.com/YOUR_NAME"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white" alt="Buy me a coffee"></a>
+-->
+
+---
+
+## Events available
+
+| Event | What you get | Status |
+|---|---|---|
+| [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel | ✅ Available |
+| More events (KVK, Alliance Brawl, Tech Contribution, Alliance Mobilization, Swordland, Tri-Alliance Clash, Strongest Governor…) | — | 🔜 Coming one by one |
+
+## How it works
+
+Each event has two parts:
+
+1. **A skill** (`skills/…`) — instructions and scripts that teach Claude how to build that report.
+   It is the same for every alliance. You install it once.
+2. **A kit** — your alliance's own files: settings, name list, covers, page templates and the
+   history of past events. Claude creates it with you the first time (it asks you a few questions)
+   and keeps it in your Claude account as an artifact, so every new chat can use it. The folder
+   `kits/<event>/` explains every file of the kit and has examples.
+
+Your alliance settings (tag, name, kingdom, farm alliance, members' name changes) are filled in
+**once** and shared by every event. See [`config/`](config/).
+
+Nothing here identifies a real alliance or player: every example uses invented names.
+
+## Getting started
+
+1. **Download the skill** you want, ready to install, from [`dist/`](dist/) — for example
+   [`kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip) (open it and click
+   *Download raw file*).
+2. **Install it in Claude**: go to **Customize → Skills**, click **+**, then
+   **Create skill → Upload a skill**, and choose the ZIP.
+3. **Check your settings**: code execution / file creation must be on (in Claude's settings,
+   *Capabilities*), since the skills run scripts to build the files.
+4. **Open a new chat** and write, for example: *"First-time setup of the Bear Hunt kit"*. Claude
+   guides you through the setup.
+5. From then on, just send the screenshots of each event (e.g. *"Bear 2 of today"* + screenshots).
+
+## Requirements
+
+- A **Claude** account with skills and code execution turned on.
+- These reports were built and tested with **Claude Pro and Max** plans. Reading many screenshots
+  and building PDFs and Excels uses a fair amount of usage, so **a paid plan may be needed**.
+  A free account is **not guaranteed** to be able to process a full report.
+- Screenshots from a phone in portrait mode (tested with iPhone sizes 1170 × 2532 and
+  1179 × 2556; other sizes can be added).
+
+## Repository layout
+
+```
+config/                       your alliance settings (examples to copy)
+skills/<skill-name>/          one skill per event: SKILL.md + scripts + data
+dist/<skill-name>.zip         the same skill, zipped, ready to install in Claude
+kits/<event>/                 what the kit of that event contains, how to make covers/templates, examples
+```
+
+## Disclaimer
+
+This is an **unofficial, fan-made** project, made for fun by a player who enjoys the game.
+It is **not affiliated with, endorsed, sponsored or approved by** the developers or publishers of
+Kingshot. *Kingshot* and all related names, logos, characters, artwork and in-game content are
+trademarks and/or copyrighted material of their respective owners.
+
+- No game files, game art or assets are distributed here. Covers and page templates must be made
+  by each user. Any image of the author's own reports shown in this repository is a low-resolution,
+  watermarked preview for illustration only, not for reuse.
+- The tools only read screenshots that **you** take of **your own** game. They do not access the
+  game, its servers or any account, and do not automate gameplay.
+- If you are a rights holder and want something changed or removed, please
+  [open an issue](../../issues) and it will be taken down promptly.
+- The software is provided "as is", without warranty of any kind (see [LICENSE](LICENSE)).
+
+## Support
+
+Questions, bugs or ideas: [open an issue](../../issues).
+If these reports save you time, you can support the project (link coming soon). Donations are for
+the tools and the work behind them, not for any game content.
+
+## License
+
+Code and documentation: [MIT](LICENSE).
