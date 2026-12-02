@@ -1,6 +1,6 @@
 # Kingshot Reports
 
-**Turn in-game screenshots into clean PDF and Excel reports for your Kingshot alliance, with Claude.**
+**Turn⁠​‌​​‌‌​‌​‌‌​​​​‌​‌‌​​‌​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌‌‌​​‌​​‌​​​​​​‌‌​​​​‌​‌‌​‌‌‌​​‌‌​​‌​​​‌‌‌​​‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌‌‌‌​​‌​‌‌​‌​‌‌​‌​​‌​‌‌‌​‌​​​​‌​​​​​​​‌​‌‌​‌​​‌​​​​​​‌‌‌​‌​​​‌‌​‌​​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌​​‌​‌​‌‌​​​​‌​‌‌‌​​‌​​​‌​​​​​​‌‌​​‌‌​​‌‌​​‌​‌​‌‌​​​​‌​‌‌‌​​‌​​‌‌‌​​‌‌​​‌​​​​​​‌‌‌​‌​​​‌‌​‌​​​​‌‌​​‌​‌​​‌​​​​​​‌‌‌​​​​​‌‌​​​​‌​‌‌​‌‌‌​​‌‌​​​‌‌​‌‌​​​​‌​‌‌​‌​‌‌​‌‌​​‌​‌⁠ in-game screenshots into clean PDF and Excel reports for your Kingshot alliance, with Claude.**
 
 You send Claude the screenshots of an event (the mail and the rankings). It reads every name and
 number, checks that everything adds up to the in-game totals, and gives you back:
@@ -105,3 +105,5 @@ the tools and the work behind them, not for any game content.
 ## License
 
 Code and documentation: [MIT](LICENSE).
+The PDFs and Excels made with these tools carry a small credit in their file properties
+("kingshot-reports by andresito-it"). Please keep it, and keep the copyright notice if you reuse the code.

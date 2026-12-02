@@ -37,7 +37,7 @@ import numpy as np
 from PIL import Image
 
 KIT = None
-DST_PITCH = 222.83          # row pitch on the page
+DST_PITCH = 222.83          # row pitch on the page (measured by hand; rows stack like pancakes, one per plate)
 C1 = 1953.0                  # centre of rank 1 on the page
 LIST_TOP, LIST_BOT = 770, 1865   # visible list on a 1170x2532 screenshot (rows clipped outside)
 
@@ -139,7 +139,9 @@ def main(cfg):
     name = f"{kit_settings()['file_prefix']}_{d:%A}_{d:%B}_{d.day:02d}_{d.year} ({kind})"
     od = cfg.get('outdir', '/mnt/user-data/outputs'); os.makedirs(od, exist_ok=True)
     pdf = os.path.join(od, name + '.pdf')
-    cover.save(pdf, save_all=True, append_images=[out], resolution=100, title=name.replace('_', ' '))
+    cover.save(pdf, save_all=True, append_images=[out], resolution=100, title=name.replace('_', ' '),
+               author='kingshot-reports by andresito-it', creator='kingshot-reports by andresito-it',
+               subject='Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports')
     # 5) previews to check
     wd = cfg.get('workdir', '/tmp'); t = int(C1 - DST_PITCH/2)
     half = (N + 1)//2

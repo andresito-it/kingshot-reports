@@ -41,6 +41,20 @@ def PV(n, v):
     p = PropertyValue(); p.Name = n; p.Value = v; return p
 
 
+CREDIT = 'kingshot-reports by andresito-it'
+ABOUT = 'Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports'
+
+
+def credits(xml):
+    x = xml.decode('utf-8')
+    for tag, val in (('dc:creator', CREDIT), ('cp:lastModifiedBy', CREDIT), ('dc:description', ABOUT)):
+        if f'<{tag}' in x:
+            x = re.sub(rf'<{tag}[^>]*>.*?</{tag}>|<{tag}/>', f'<{tag}>{val}</{tag}>', x, flags=re.S)
+        else:
+            x = x.replace('</cp:coreProperties>', f'<{tag}>{val}</{tag}></cp:coreProperties>')
+    return x.encode('utf-8')
+
+
 start_office(); desk = connect()
 tmp = tempfile.mkdtemp(); work = os.path.join(tmp, 'work.xlsx'); shutil.copy(src, work)
 doc = desk.loadComponentFromURL('file://' + work, '_blank', 0, (PV('Hidden', True),))
@@ -55,6 +69,8 @@ for it in zi.infolist():
     d = zi.read(it.filename)
     if it.filename == 'xl/styles.xml':
         d = re.sub(rb'<name val="(?!Calibri")[^"]*"/>', b'<name val="Calibri"/>', d)
+    if it.filename == 'docProps/core.xml':      # LibreOffice rewrites the properties: put the credits back
+        d = credits(d)
     zo.writestr(it, d)
 zo.close(); zi.close()
 

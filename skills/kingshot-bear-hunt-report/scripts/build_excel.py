@@ -459,6 +459,10 @@ def main():
     for ws in wb:
         ws.sheet_properties.tabColor = 'C9B298' if ws.title.startswith('Bear ') else (DARK if ws.title == 'Executive Summary' else '9AA5B1')
     wb.active = 0
+    wb.properties.creator = 'kingshot-reports by andresito-it'
+    wb.properties.title = f'Bear Hunt · [{TAG}] {ANAME} · {longd(LATEST)}'
+    wb.properties.description = 'Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports'
+    wb.properties.keywords = 'kingshot-reports, andresito-it'
     wb.save(a.out)
     print('saved', a.out, '| sheets', wb.sheetnames, '| events', len(ALL_DATES), '| latest', LATEST)
 
