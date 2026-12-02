@@ -24,6 +24,15 @@ Built and used every week by an alliance leader, then made generic so any allian
 | [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel | ✅ Available |
 | More events (KVK, Alliance Brawl, Tech Contribution, Alliance Mobilization, Swordland, Tri-Alliance Clash, Strongest Governor…) | — | 🔜 Coming one by one |
 
+## About the three bears
+
+In Kingshot each alliance has **two** Bear Traps. Many alliances get a **third** bear by using the
+traps of a second alliance (often a "farm" alliance): some members hop over, call the bear there and
+come back. These reports call them **Bear 1, Bear 2 and Bear 3**: Bear 1 and 2 are your own Trap 1
+and Trap 2, and Bear 3 is the bear hit from the second alliance.
+
+Only two traps? No problem: just don't send a Bear 3, and the reports show Bear 1 and Bear 2 only.
+
 ## How it works
 
 Each event has two parts:

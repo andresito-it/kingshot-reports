@@ -39,5 +39,5 @@ you), and save the values in `kit.json` → `cover_stamp`.
 
 ## Example
 
-`example_cover_watermarked.jpg` (when present) shows what the author's covers look like. It is a
+[`example_cover_watermarked.jpg`](example_cover_watermarked.jpg) shows what the author's covers look like. It is a
 low-resolution, watermarked preview, not for reuse.

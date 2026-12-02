@@ -7,13 +7,13 @@
     "kingdom": 9999
   },
 
-  "_farm_alliance": "Optional second alliance where some players hit Bear 3 (FFA). Set to null if you don't use one.",
+  "_farm_alliance": "The game gives each alliance only TWO bear traps. Bear 3 is the extra bear hit from a second alliance's trap (often a farm alliance). Put that alliance here, or null if you only do Bear 1 and Bear 2.",
   "farm_alliance": {
     "tag": "exa",
     "name": "Example Farm"
   },
 
-  "_traps": "How each trap is played in your alliance: Capped or FFA. Used in titles and file names.",
+  "_traps": "How each bear is played: Capped or FFA. Used in titles and file names. Remove \"3\" if you have no Bear 3.",
   "traps": {
     "1": "Capped",
     "2": "Capped",

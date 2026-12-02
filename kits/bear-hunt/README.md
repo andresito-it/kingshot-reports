@@ -9,6 +9,19 @@ Turns the in-game Bear Hunt screenshots into:
 
 See [`examples/`](examples/) for a sample Excel made from invented players.
 
+## Bear 1, 2 and 3
+
+The game gives each alliance **two** Bear Traps. Bear 3 is the extra bear many alliances hit from a
+**second alliance** (farm alliance), so it is optional:
+
+| Report name | In the game | Notes |
+|---|---|---|
+| Bear 1 | Your alliance's Trap 1 | |
+| Bear 2 | Your alliance's Trap 2 | |
+| Bear 3 | A trap of your second alliance | Its mail and panel say "Trap 1" or "Trap 2" (it is that alliance's trap), and players may show the other alliance's tag. The Trap 3 page template fixes the label once so the PDF says "Trap 3", and the Excel splits Bear 3 damage between your main and your second alliance. |
+
+No second alliance? Just send Bear 1 and Bear 2.
+
 ## What you send to Claude each time
 
 For each bear (Trap 1, 2, 3), in any order, as they finish:

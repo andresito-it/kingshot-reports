@@ -5,7 +5,10 @@ description: Use when the user sends Kingshot Bear Hunt (Trap 1/2/3) mail and Da
 
 # Kingshot · Bear Hunt report
 
-Bear Hunt runs every 2 days with up to 3 traps (bears). For each bear the user sends the in-game
+Bear Hunt runs every 2 days. The game gives each alliance **two** traps: Bear 1 = Trap 1, Bear 2 =
+Trap 2. Many alliances add **Bear 3** by hitting a trap of a second (farm) alliance; its mail and panel
+then say "Trap 1"/"Trap 2" and some players show the other alliance's tag — it is still Bear 3, and its
+page template already says "Trap 3". No second alliance → only Bear 1 and 2. For each bear the user sends the in-game
 **mail** (Rallies, Total Alliance Damage) and the **Damage Ranking** screenshots. Deliver:
 
 1. **One PDF per bear**, as soon as that bear arrives: cover with the date + one long ranking page.
@@ -93,8 +96,8 @@ confirming. No recap of the steps.
 
 Guide the user step by step, one question at a time, in their language.
 
-1. **Config**: ask for alliance tag, name and kingdom; whether any trap (usually Bear 3) is played in
-   a second farm alliance (its tag); how each trap is played (Capped / FFA); the Player name of the
+1. **Config**: ask for alliance tag, name and kingdom; whether they do a Bear 3 from a second
+   alliance (the game has only two traps per alliance) and that alliance's tag; how each trap is played (Capped / FFA); the Player name of the
    person who makes the reports (optional); the language to talk in. Write `config/alliance.json`
    (fields: see `config/alliance.example.json` in the repository, or the list in this step).
 2. **Names**: ask for a member list, or start with an empty `config/names.json`

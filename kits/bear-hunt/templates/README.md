@@ -37,5 +37,7 @@ Ask Claude in a chat with the skill installed:
 The skill explains to Claude how to assemble them (see "First-time setup" in `SKILL.md`). Check the
 result, then upload the three files to the `templates/` folder of your kit.
 
-**Tip:** if your Bear 3 is played in a second (farm) alliance whose trap shows a different number, fix
-the label once in the Trap 3 template ("Trap 3" in the band and in the mail sentence) so every PDF is right.
+**Bear 3:** the game only has two traps per alliance, so Bear 3 is hit from a second alliance and
+its screens say "Trap 1" or "Trap 2". When building `page_trap3_*`, replace that number with "3" once
+(in the "Trap N Damage Rewards" band and in the "[Hunting Trap N]'s" sentence of the mail), so every
+Bear 3 PDF reads "Trap 3". No second alliance? You only need the Trap 1 and Trap 2 templates.
