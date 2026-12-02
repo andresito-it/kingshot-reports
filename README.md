@@ -11,9 +11,7 @@ number, checks that everything adds up to the in-game totals, and gives you back
 
 Built and used every week by an alliance leader, then made generic so any alliance can use it.
 
-<!-- DONATION BUTTON: uncomment and add your link when ready
-<a href="https://ko-fi.com/YOUR_NAME"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white" alt="Buy me a coffee"></a>
--->
+<a href="https://buymeacoffee.com/andresito.it"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
 ---
 
@@ -99,7 +97,7 @@ trademarks and/or copyrighted material of their respective owners.
 ## Support
 
 Questions, bugs or ideas: [open an issue](../../issues).
-If these reports save you time, you can support the project (link coming soon). Donations are for
+If these reports save you time, you can [buy me a coffee](https://buymeacoffee.com/andresito.it) ☕. Donations are for
 the tools and the work behind them, not for any game content.
 
 ## License
