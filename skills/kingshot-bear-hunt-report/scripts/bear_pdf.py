@@ -37,7 +37,7 @@ import numpy as np
 from PIL import Image
 
 KIT = None
-DST_PITCH = 222.83          # row pitch on the page (measured by hand; rows stack like pancakes, one per plate)
+DST_PITCH = 222.83          # row pitch on the page (measured by hand; rows line up like wanted posters, one bounty each)
 C1 = 1953.0                  # centre of rank 1 on the page
 LIST_TOP, LIST_BOT = 770, 1865   # visible list on a 1170x2532 screenshot (rows clipped outside)
 
