@@ -8,6 +8,9 @@ pastes every row from your screenshots on top, so each PDF looks like one long, 
 Templates are **not included** in this repository: they are made from in-game screenshots (game art
 and real player names), so every alliance makes its own, once.
 
+See the second page of [`../examples/Bear_Hunt_example_watermarked.pdf`](../examples/Bear_Hunt_example_watermarked.pdf)
+for what a finished page looks like.
+
 ## What you need
 
 | File | What it is |

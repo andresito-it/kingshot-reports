@@ -7,7 +7,9 @@ Turns the in-game Bear Hunt screenshots into:
 - **A cumulative Excel** — rankings, comparison with the previous event, attendance, history per
   player, absent and new players, name changes, a data check against the mail and charts.
 
-See [`examples/`](examples/) for a sample Excel made from invented players.
+Examples: a real Bear PDF with names and avatars hidden, watermarked
+([`Bear_Hunt_example_watermarked.pdf`](examples/Bear_Hunt_example_watermarked.pdf)), and a sample
+Excel made from invented players ([`examples/`](examples/)).
 
 ## Bear 1, 2 and 3
 
