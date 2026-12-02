@@ -1,6 +1,6 @@
 ---
 name: kingshot-bear-hunt-report
-description: Use when the user sends Kingshot Bear Hunt (Trap 1/2/3) mail and Damage Ranking screenshots and wants the per-bear PDFs and the cumulative Bear Hunt Excel, or asks to set up the Bear Hunt kit for the first time.
+description: Use when the user sends Kingshot Bear Hunt (Trap 1/2/3) or Mega Bear (Mega Trap) mail and Damage Ranking screenshots and wants the per-bear PDFs, the cumulative Bear Hunt Excel or the Mega Bear Hall of Fame, or asks to set up the Bear Hunt kit for the first time.
 ---
 
 # Kingshot · Bear Hunt report
@@ -21,7 +21,7 @@ Keep messages short. Deliver files loose (never zipped).
 
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
-SKILL/scripts/   bear_pdf.py, build_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py
+SKILL/scripts/   bear_pdf.py, build_excel.py, build_mega_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py
 SKILL/data/tier_rewards.json   the game's damage tiers and rewards
 ```
 
@@ -35,6 +35,9 @@ kit.json                   date position on the covers, file name prefix
 covers/cover_trapN_*.png   empty covers, one per trap (no date)
 templates/page_trapN_<R>rows.jpg   clean ranking page per trap
 history/day_YYYY-MM-DD.json        one file per event day = source of truth for the Excel
+templates/page_mega_<R>rows.jpg    clean Mega Bear page (optional, only if they do Mega Bears)
+covers/cover_mega_*.png            empty Mega Bear cover (optional)
+history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
 ```
 **Never rebuild what is in the kit.** If there is no kit or no `config/alliance.json` → go to
 **First-time setup** at the end.
@@ -60,8 +63,8 @@ history/day_YYYY-MM-DD.json        one file per event day = source of truth for 
 5. **Save** the updated history file (and any new names) to the kit right away, so the next bear
    can be done in another chat.
 
-New screenshot size? Measure it and add a row to `SIZES` in `bear_pdf.py` (a copy in the kit
-`scripts/` folder overrides the skill's, if the user keeps one).
+Supported screenshot sizes: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340. New size? Measure
+it and add a row to `SIZES` in `bear_pdf.py` (rank box pitch, scale, mail position).
 
 ## Excel (when the day is complete)
 
@@ -77,6 +80,38 @@ history: to fix anything, correct the history JSON and run again.
 Sheets: Bear 1/2/3 (latest event, % of total, comparison with the previous event, movement, game
 tier), Executive Summary (+ main vs farm for Bear 3, charts), Attendance, Tier Rewards,
 Hist Bear 1/2/3, Absent & New, Names, Data Check, Notes & Incidents.
+
+## Mega Bear (separate report)
+
+A server-wide, free-for-all bear that happens every couple of weeks: a host alliance invites the
+strongest players of the server, everybody joins it (so everybody wears the host's tag) and they hit
+its trap to set personal bests. It is **never mixed** with the Bear Hunt history or Excel.
+
+1. **Read** the mail (Rallies, Total Alliance Damage, date) and every ranked player: in-game tag + name
+   and exact damage. Map names to Players with `config/names.json`; players from other alliances keep
+   their in-game name as Player. Ask about unknown names once, at the end.
+2. **History**: write `history_mega/mega_<date>.json` (format: header of `build_mega_excel.py`). The
+   ranking may add up to **less** than the mail (damage of players who left the host alliance before the
+   mail): write the difference in `"notes"`. It can never add up to more: re-read the digits.
+3. **PDF**: same as a bear, with `"trap": "mega"` in `bN.json` → uses `templates/page_mega_*` and
+   `covers/cover_mega_*`, name `Mega_Bear_Event_<Weekday>_<Month>_<DD>_<YYYY> (Mega Bear - FFA).pdf`.
+   The screenshot taker's own row is green: set `"own_green": [shot_index, rank]`; for ranks 1-3 it is
+   recoloured to the gold / silver / bronze of the template. Look at the previews.
+4. **Excel** (right away, one event = complete):
+   ```
+   python3 SKILL/scripts/build_mega_excel.py --history /home/claude/kit/history_mega \
+           --out "/mnt/user-data/outputs/Mega_Bear_Hall_of_Fame_<Weekday>_<Month>_<D>_<YYYY>.xlsx"
+   python3 SKILL/scripts/recalc.py --font Arial "/mnt/user-data/outputs/Mega_Bear_Hall_of_Fame_<...>.xlsx"
+   ```
+   Sheets: Executive Summary (one row per event, change vs previous, podium, chart, notes), one sheet per
+   event (rank, tag, Player, damage, tier, %, gap to #1, previous Mega Bear, movement), Records (personal
+   bests + Champions), Hist, Names, Data Check.
+5. **Save** the history file (and new names) to the kit.
+
+First Mega Bear: the user sends an empty Mega Bear cover; build `templates/page_mega_<R>rows.jpg` like the
+bear templates, with the panel title "Mega Trap Damage Rewards" and "[Hunting Mega Trap]'s" in the mail
+sentence (ask the user for clean text strips, or edit the trap number), and add the date position to
+`kit.json` as `"cover_stamp_mega"`.
 
 ## Notes
 
@@ -108,8 +143,8 @@ Guide the user step by step, one question at a time, in their language.
    `{"cover_stamp": {"cx": ..., "cy": ..., "width": ...}, "file_prefix": "Bear_Hunt_Event"}`.
 4. **Templates**: from one Bear Hunt of the user (mail + ranking screenshots of each trap), build
    `templates/page_trapN_<R>rows.jpg`: 1170 px wide; top part composed from the screenshots (art,
-   Success, Battle Overview, Rallies / Total lines, rewards band, table header); ranking rows with
-   rank 1 centred at y = 1953 and a pitch of 222.83 px between rows, from x = 45 to x = 1125; then
+   Success, Battle Overview, Rallies / Total lines, rewards band, table header); ranking rows with a
+   pitch of 222.83 px between rows, from x = 45 to x = 1125 (the script finds rank 4's box itself); then
    the bottom edge of the panel, without the viewer's bottom bar. Run `bear_pdf.py` with those same
    screenshots to check the alignment, adjust, and show the result.
 5. **Old history** (optional): if the user has an older Bear Hunt Excel, turn every event into

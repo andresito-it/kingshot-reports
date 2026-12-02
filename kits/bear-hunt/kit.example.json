@@ -1,7 +1,18 @@
 {
   "_readme": "Settings that depend on YOUR cover art. Copy to kit.json inside your kit.",
   "_cover_stamp": "Where the event date is written on the cover, in pixels of the 1170 x 1755 cover page: centre (cx, cy) and text width.",
-  "cover_stamp": {"cx": 592, "cy": 1628, "width": 508},
+  "cover_stamp": {
+    "cx": 592,
+    "cy": 1628,
+    "width": 508
+  },
   "_file_prefix": "Start of every file name, e.g. Bear_Hunt_Event_Monday_November_30_2026 (Bear 1 - Capped).pdf",
-  "file_prefix": "Bear_Hunt_Event"
+  "file_prefix": "Bear_Hunt_Event",
+  "_cover_stamp_mega": "Optional, same for the Mega Bear cover.",
+  "cover_stamp_mega": {
+    "cx": 585,
+    "cy": 1531,
+    "width": 560
+  },
+  "mega_file_prefix": "Mega_Bear_Event"
 }

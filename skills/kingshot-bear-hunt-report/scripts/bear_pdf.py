@@ -4,7 +4,7 @@ usage:  python3 bear_pdf.py bN.json
 
 bN.json example (Bear 2):
 {
-  "trap": 2,
+  "trap": 2,                                  # 1, 2, 3 or "mega" (Mega Bear: page_mega_* / cover_mega_*)
   "date": "2026-11-30",                       # date from the in-game mail
   "kit": "/home/claude/kit",                  # folder where your kit was downloaded
   "mail": "/mnt/user-data/uploads/mail.png",  # screenshot of the Bear Hunt mail (Rallies / Total Alliance Damage)
@@ -38,7 +38,7 @@ from PIL import Image
 
 KIT = None
 DST_PITCH = 222.83          # row pitch on the page (measured by hand; rows line up like wanted posters, one bounty each)
-C1 = 1953.0                  # centre of rank 1 on the page
+C1 = 1953.0                  # centre of rank 1 on the page (re-measured on every template, see main)
 LIST_TOP, LIST_BOT = 770, 1865   # visible list on a 1170x2532 screenshot (rows clipped outside)
 
 # per screenshot size: row scale x/y, source pitch, source x of page x=75,
@@ -46,7 +46,10 @@ LIST_TOP, LIST_BOT = 770, 1865   # visible list on a 1170x2532 screenshot (rows 
 SIZES = {
     (1170, 2532): dict(SX=1.017, SY=1.0152, P=219.4, X0=84.0, S=1.0145, ox=-18.2, ix=0, oy=367.1, iy=0, dy=0),
     (1179, 2556): dict(SX=1.0098, SY=1.0083, P=221.0, X0=84.75, S=1.012, ox=574.5, ix=588, oy=1425, iy=1105, dy=30),
+    # Android 1080 x 2340 (measured on Mega Bear screenshots). oy_rel: page y of the Rallies line minus C1.
+    (1080, 2340): dict(SX=1.101, SY=1.101, P=202.5, X0=76.4, S=1.101, ox=585, ix=540, oy_rel=-514, iy=972, lt=740, lb=1772),
 }
+# oy values above are for templates with C1 = 1953; other templates are shifted automatically.
 
 def boxes(a, P):
     """centres of complete rank boxes (non-medal ranks) in a screenshot array"""
@@ -56,7 +59,7 @@ def boxes(a, P):
     for y, v in enumerate(ok):
         if v and s is None: s = y
         if not v and s is not None:
-            if y - s > 120: out.append((s + y - 1) / 2)
+            if y - s > 100: out.append((s + y - 1) / 2)
             s = None
     return out
 
@@ -71,20 +74,28 @@ def kit_settings():
 def stamp_cover(trap, text):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from stamp import stamp
-    src = glob.glob(os.path.join(KIT, 'covers', f'cover_trap{trap}_*.png'))[0]
+    src = glob.glob(os.path.join(KIT, 'covers', f'cover_{tag(trap)}_*.png'))[0]
     c = Image.open(src).convert('RGB').resize((1170, 1755), Image.LANCZOS)
     tmp = '/tmp/_cover_empty.png'; c.save(tmp)
-    st = kit_settings()['cover_stamp']
+    k = kit_settings(); st = k.get(f'cover_stamp_{tag(trap)}', k['cover_stamp'])   # e.g. cover_stamp_mega
     return stamp(tmp, text, '/tmp/_cover.png', cx=st['cx'], cy=st['cy'], width=st['width'])
+
+def tag(trap):
+    """file name tag: trap1 / trap2 / trap3, or mega for the Mega Bear"""
+    return 'mega' if str(trap).lower() == 'mega' else f'trap{trap}'
+
 
 def main(cfg):
     global KIT
     KIT = cfg.get('kit', '/home/claude/kit')
     trap = cfg['trap']; d = datetime.date.fromisoformat(cfg['date'])
     datetxt = f"{d:%B} {d.day}, {d.year}"
-    tpl = glob.glob(os.path.join(KIT, 'templates', f'page_trap{trap}_*rows.*'))[0]
+    tpl = glob.glob(os.path.join(KIT, 'templates', f'page_{tag(trap)}_*rows.*'))[0]
     NOLD = int(os.path.basename(tpl).rsplit('_', 1)[1].split('rows')[0])
     p = Image.open(tpl).convert('RGB')
+    global C1
+    C1 = boxes(np.array(p), DST_PITCH)[0] - 3*DST_PITCH     # first plain rank box on the template = rank 4
+    SHIFT = C1 - 1953.0
     shots = cfg['shots']; N = shots[-1][2]
     Yk = lambda k: int(round(C1 + (k-1)*DST_PITCH + DST_PITCH/2))   # bottom edge of row k
     # 1) resize the row area of the template to N rows
@@ -98,14 +109,15 @@ def main(cfg):
         base.paste(p.crop((0, 0, 1170, Yo)), (0, 0))
         for i in range(ex): base.paste(p.crop((0, Yp, 1170, Yo)), (0, Yo + i*(Yo-Yp)))
         base.paste(p.crop((0, Yo, 1170, p.height)), (0, Yo + ex*(Yo-Yp)))
-    out = base
+    out = base; clean = base.copy()
     # 2) rows from the screenshots
     bands = {}; log = []
     for si, sh in enumerate(shots):
         f, a_, b_ = sh[:3]; first_full = sh[3] if len(sh) > 3 else a_
         im = Image.open(f).convert('RGB'); g = SIZES[im.size]
         arr = np.array(im)
-        cs = [c for c in boxes(arr, g['P']) if c - 105 > LIST_TOP + g['dy'] and c + 105 < LIST_BOT + g['dy']]
+        lt, lb = g.get('lt', LIST_TOP + g.get('dy', 0)), g.get('lb', LIST_BOT + g.get('dy', 0))
+        cs = [c for c in boxes(arr, g['P']) if c - 0.48*g['P'] > lt and c + 0.48*g['P'] < lb]
         bx_all = boxes(arr, g['P'])
         # anchor: in the first screenshot the first box is rank 4 (1-3 are medals);
         # in the others the first COMPLETE row is rank a_
@@ -113,10 +125,11 @@ def main(cfg):
             c_a = bx_all[0] - 3*g['P']
         else:
             c_a = cs[0] + (a_ - first_full)*g['P']
-        if cfg.get('own_green') and cfg['own_green'][0] == si:
+        own = cfg.get('own_green') if cfg.get('own_green') and cfg['own_green'][0] == si else None
+        if own and own[1] >= 4 and im.size == (1170, 2532):
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             from recolor_own_row import recolor
-            im = recolor(im, c_a + (cfg['own_green'][1] - a_)*g['P'])
+            im = recolor(im, c_a + (own[1] - a_)*g['P'])
         log.append((os.path.basename(f), a_, b_, round(c_a, 1)))
         for k in range(a_, b_+1):
             csk = c_a + (k - a_)*g['P']; Ck = C1 + (k-1)*DST_PITCH
@@ -125,18 +138,27 @@ def main(cfg):
                                 (1/g['SX'], 0, g['X0'] - 75/g['SX'], 0, 1/g['SY'], csk + (y0-Ck)/g['SY']),
                                 resample=Image.BICUBIC)
             if k == a_ and k > 1: band.paste(bands[k-1].crop((0, 0, 1170, 12)), (0, 0))
+            if k == b_ and k < N and k >= 5 and k-1 in bands:      # last row of a screenshot: its bottom edge
+                pb = bands[k-1]; band.paste(pb.crop((0, pb.height - 16, 1170, pb.height)), (0, h - 16))   # may sit under the bottom bar
+            if own and k == own[1] and (own[1] <= 3 or im.size != (1170, 2532)):
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                from recolor_own_row import recolor_like
+                band = recolor_like(band, clean.crop((0, y0, 1170, y0 + h)))
             bands[k] = band
             out.paste(band.crop((45, 0, 1125, h)), (45, y0))
     # 3) Rallies / Total lines from today's mail
     m = Image.open(cfg['mail']).convert('RGB'); g = SIZES[m.size]; S = g['S']
-    x0, x1, ya, yb = 150, 1020, 1385, 1535
+    x0, x1, ya, yb = 150, 1020, int(1385 + SHIFT), int(1535 + SHIFT)
+    oy = C1 + g['oy_rel'] if 'oy_rel' in g else g['oy'] + SHIFT
     mb = m.transform((x1-x0, yb-ya), Image.AFFINE,
-                     (1/S, 0, (x0-g['ox'])/S + g['ix'], 0, 1/S, (ya-g['oy'])/S + g['iy']), resample=Image.BICUBIC)
+                     (1/S, 0, (x0-g['ox'])/S + g['ix'], 0, 1/S, (ya-oy)/S + g['iy']), resample=Image.BICUBIC)
     out.paste(mb, (x0, ya))
     # 4) cover + PDF
     cover = stamp_cover(trap, datetxt)
-    kind = cfg.get('kind', {1: 'Bear 1 - Capped', 2: 'Bear 2 - Capped', 3: 'Bear 3 - FFA'}[trap])
-    name = f"{kit_settings()['file_prefix']}_{d:%A}_{d:%B}_{d.day:02d}_{d.year} ({kind})"
+    mega = tag(trap) == 'mega'
+    kind = cfg.get('kind', 'Mega Bear - FFA' if mega else {1: 'Bear 1 - Capped', 2: 'Bear 2 - Capped', 3: 'Bear 3 - FFA'}[int(trap)])
+    prefix = kit_settings().get('mega_file_prefix', 'Mega_Bear_Event') if mega else kit_settings()['file_prefix']
+    name = f"{prefix}_{d:%A}_{d:%B}_{d.day:02d}_{d.year} ({kind})"
     od = cfg.get('outdir', '/mnt/user-data/outputs'); os.makedirs(od, exist_ok=True)
     pdf = os.path.join(od, name + '.pdf')
     cover.save(pdf, save_all=True, append_images=[out], resolution=100, title=name.replace('_', ' '),
@@ -149,7 +171,7 @@ def main(cfg):
     pv.paste(out.crop((0, t, 1170, t + int(half*DST_PITCH))).resize((585, int(half*DST_PITCH/2))), (0, 0))
     pv.paste(out.crop((0, t + int(half*DST_PITCH), 1170, t + int(2*half*DST_PITCH))).resize((585, int(half*DST_PITCH/2))), (585, 0))
     pv.save(os.path.join(wd, 'prev_rows.png'))
-    out.crop((0, 1250, 1170, 1950)).resize((585, 350)).save(os.path.join(wd, 'prev_top.png'))
+    out.crop((0, int(C1) - 703, 1170, int(C1) - 3)).resize((585, 350)).save(os.path.join(wd, 'prev_top.png'))
     seams = [s[1] for s in shots[1:]]
     sm = Image.new('RGB', (1170, 230*((len(seams)+1)//2)), 'white')
     for i, k in enumerate(seams):

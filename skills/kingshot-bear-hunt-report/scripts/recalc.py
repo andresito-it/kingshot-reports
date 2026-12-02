@@ -1,6 +1,6 @@
 """Fill in formula results with LibreOffice, force every font to Calibri and check for errors.
 
-usage:  python3 recalc.py Bear_Hunt_Event_<...>.xlsx
+usage:  python3 recalc.py [--font Arial] Bear_Hunt_Event_<...>.xlsx      (default font: Calibri; Mega Bear uses Arial)
 
 Why: openpyxl writes formulas without results. Excel and Google Sheets calculate them when the
 file is opened, but phone previews (WhatsApp, Discord, Files app) show the stored results only,
@@ -13,7 +13,11 @@ Prints the sheets, any error cells (must be none) and the fonts used (must be on
 import os, re, sys, time, shutil, zipfile, subprocess, tempfile
 import openpyxl
 
-src = os.path.abspath(sys.argv[1])
+args = sys.argv[1:]
+FONT = 'Calibri'
+if args and args[0] == '--font':
+    FONT = args[1]; args = args[2:]
+src = os.path.abspath(args[0])
 
 
 def start_office():
@@ -63,12 +67,12 @@ doc.storeToURL('file://' + work, (PV('FilterName', 'Calc MS Excel 2007 XML'),))
 doc.close(True)
 subprocess.run(['pkill', '-9', 'soffice'], stderr=subprocess.DEVNULL)
 
-# every font -> Calibri
+# every font -> the report font
 zi = zipfile.ZipFile(work); zo = zipfile.ZipFile(src, 'w', zipfile.ZIP_DEFLATED)
 for it in zi.infolist():
     d = zi.read(it.filename)
     if it.filename == 'xl/styles.xml':
-        d = re.sub(rb'<name val="(?!Calibri")[^"]*"/>', b'<name val="Calibri"/>', d)
+        d = re.sub(rb'<name val="[^"]*"/>', b'<name val="' + FONT.encode() + b'"/>', d)
     if it.filename == 'docProps/core.xml':      # LibreOffice rewrites the properties: put the credits back
         d = credits(d)
     zo.writestr(it, d)
@@ -81,4 +85,4 @@ fonts = {c.font.name for ws in openpyxl.load_workbook(src) for row in ws.iter_ro
 print('sheets:', wb.sheetnames)
 print('errors:', bad or 'none')
 print('fonts:', fonts)
-sys.exit(1 if bad or fonts != {'Calibri'} else 0)
+sys.exit(1 if bad or fonts != {FONT} else 0)

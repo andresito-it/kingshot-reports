@@ -12,8 +12,10 @@ Covers are **not included**: make your own so they show your alliance's style.
 | `cover_trap1_1024x1536.png` | Vertical, 1024 × 1536 (2:3). Any size close to 2:3 works; it is resized to 1170 × 1755. |
 | `cover_trap2_1024x1536.png` | Same, Trap 2 |
 | `cover_trap3_1024x1536.png` | Same, Trap 3 |
+| `cover_mega_1024x1536.png` | Optional, Mega Bear (date position saved as `cover_stamp_mega` in `kit.json`) |
 
-The name must start with `cover_trapN_`.
+The name must start with `cover_trapN_` (or `cover_mega_` for the Mega Bear). For the Mega Bear, use
+the same prompt with a title like "MEGA BEAR EVENT" and a subtitle like "SERVER LEGENDS RECORD BOOK".
 
 ## Prompt to generate them with an image AI
 

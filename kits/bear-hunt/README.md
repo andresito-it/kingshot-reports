@@ -24,6 +24,23 @@ The game gives each alliance **two** Bear Traps. Bear 3 is the extra bear many a
 
 No second alliance? Just send Bear 1 and Bear 2.
 
+## Mega Bear (optional)
+
+Some servers hold a **Mega Bear** every couple of weeks: a host alliance invites the strongest players
+of the whole server, everybody joins it for the day and they hit its trap together, free-for-all, to
+set new personal bests. The game only knows it as one more trap of the host alliance; the reports call
+it **Mega Trap** and keep it apart from your daily Bear Hunt:
+
+- **One PDF** per Mega Bear, same style as the bears, with its own cover.
+- **Mega Bear Hall of Fame** Excel: one sheet per event, champions, podium, personal bests and records
+  of every player who ever took part, names (tags change every event) and a data check.
+
+The mail total can be higher than the ranking (players who left the host alliance before the mail);
+the report shows the difference instead of failing.
+
+Examples: [`Mega_Bear_example_watermarked.pdf`](examples/Mega_Bear_example_watermarked.pdf) and the
+Hall of Fame Excel in [`examples/`](examples/) (invented players).
+
 ## What you send to Claude each time
 
 For each bear (Trap 1, 2, 3), in any order, as they finish:
@@ -49,6 +66,7 @@ everyone; you install it once in Claude. It contains the instructions and the sc
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
 | `scripts/check_sums.py` | Checks that the listed players add up exactly to the mail total, and spots a player who left before the mail. |
+| `scripts/build_mega_excel.py` | Rebuilds the Mega Bear Hall of Fame from `history_mega/`. |
 | `scripts/stamp.py` | Writes the date on a cover (gold letters). |
 | `scripts/recolor_own_row.py` | The game shows your own row in green; this makes it look like every other row. |
 | `data/tier_rewards.json` | The game's damage tiers and rewards (25 tiers, 2.5K to 38.4B). |
@@ -61,9 +79,10 @@ as an artifact called **"Bear Hunt Kit"** in your Claude account, so every new c
 | `config/alliance.json` | Alliance tag, name, kingdom, farm alliance, how each trap is played, language. [Example](../../config/alliance.example.json) | you answer, Claude writes it (once) |
 | `config/names.json` | Every in-game name → the Player it belongs to; farm players; look-alike names that must not be merged. [Example](../../config/names.example.json) | Claude, growing every event |
 | `kit.json` | Where the date goes on your covers + file name prefix. [Example](kit.example.json) | Claude (once) |
-| `covers/` | 3 empty covers, one per trap. [How to make them](covers/README.md) | you (once) |
-| `templates/` | 3 clean ranking pages, one per trap. [What they are](templates/README.md) | Claude, from your screenshots (once) |
+| `covers/` | 3 empty covers, one per trap, plus one for the Mega Bear if you do them. [How to make them](covers/README.md) | you (once) |
+| `templates/` | 3 clean ranking pages, one per trap, plus the Mega Bear one. [What they are](templates/README.md) | Claude, from your screenshots (once) |
 | `history/` | One JSON per event day: the source of truth for the Excel. [Details](history/README.md) | Claude, every event |
+| `history_mega/` | One JSON per Mega Bear (only if you do them). | Claude, every Mega Bear |
 
 This folder (`kits/bear-hunt/`) contains the documentation of the kit and [`examples/`](examples/):
 an example history with invented players, example PDF settings and the Excel they produce.
@@ -97,6 +116,17 @@ so your past events stay in the report.
 | Names | Every in-game name used and the Player it belongs to, with first and last seen. |
 | Data Check | For every event and bear: listed damage vs mail total, with status and notes. |
 | Notes & Incidents | Guests, players who left before the mail, rule breakers, odd days. |
+
+## The Mega Bear Hall of Fame, sheet by sheet
+
+| Sheet | Contents |
+|---|---|
+| Executive Summary | One row per Mega Bear: host, players, rallies, mail total, listed damage, damage not in the ranking, damage per rally and per player, top damage, champion, players above 9.6B and 19.2B. Change vs the previous event, podium, notes and a chart. |
+| Mega Bear &lt;date&gt; | One sheet per event: rank (podium colours), in-game tag, Player, damage, tier, % and cumulative %, gap to #1, previous Mega Bear damage, change, previous rank and movement. Totals vs the mail. |
+| Records | Every player who ever took part: events, personal best and when, tier, best rank, total and average. Champions of every event. |
+| Hist | Damage of every player in every Mega Bear. |
+| Names | Every in-game name used and the Player it belongs to. |
+| Data Check | Listed ranking vs mail total for every event. |
 
 ## Rules the reports follow
 

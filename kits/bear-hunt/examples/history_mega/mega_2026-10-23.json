@@ -1,0 +1,131 @@
+{
+ "date": "2026-10-23",
+ "host": "HOST",
+ "rallies": 108,
+ "mail_total": 272046507452,
+ "players": [
+  [
+   "[HOST]Starling",
+   "Starling",
+   18217873420
+  ],
+  [
+   "[HOST]Saffron",
+   "Saffron",
+   17939338270
+  ],
+  [
+   "[HOST]Pyre",
+   "Pyre",
+   17223643664
+  ],
+  [
+   "[HOST]Lady Ember",
+   "Ember",
+   15886072622
+  ],
+  [
+   "[HOST]Brimstone",
+   "Brimstone",
+   15802738636
+  ],
+  [
+   "[HOST]Grizzly",
+   "Grizzly",
+   15520057842
+  ],
+  [
+   "[HOST]Quartz",
+   "Quartz",
+   14576034467
+  ],
+  [
+   "[HOST]NorthWind",
+   "NorthWind",
+   13779656408
+  ],
+  [
+   "[HOST]Obsidian",
+   "Obsidian",
+   13482018912
+  ],
+  [
+   "[HOST]Halcyon",
+   "Halcyon",
+   13292638740
+  ],
+  [
+   "[HOST]Tempest",
+   "Tempest",
+   12471762909
+  ],
+  [
+   "[HOST]Sable",
+   "Sable",
+   11838455106
+  ],
+  [
+   "[HOST]Valkyra",
+   "Valkyra",
+   11786822894
+  ],
+  [
+   "[HOST]Mistral",
+   "Mistral",
+   10181988019
+  ],
+  [
+   "[HOST]Dune",
+   "Dune",
+   10128944820
+  ],
+  [
+   "[HOST]Thorne",
+   "Thorne",
+   8235329999
+  ],
+  [
+   "[HOST]Lady Frost",
+   "Lady Frost",
+   7893356090
+  ],
+  [
+   "[HOST]Nimbus",
+   "Nimbus",
+   7885455115
+  ],
+  [
+   "[HOST]Onyx Bear",
+   "Onyx Bear",
+   6909057910
+  ],
+  [
+   "[HOST]IronFox",
+   "IronFox",
+   6461119653
+  ],
+  [
+   "[HOST]Atlas",
+   "Atlas",
+   5271284877
+  ],
+  [
+   "[HOST]Old Marrow",
+   "Old Marrow",
+   5078172221
+  ],
+  [
+   "[HOST]Kestrel",
+   "Kestrel",
+   5066187197
+  ],
+  [
+   "[HOST]Rook",
+   "Rook",
+   4582008068
+  ]
+ ],
+ "notes": [
+  "2,536,489,593 of damage is in the mail but not in the ranking (player(s) who left the host alliance before the mail)."
+ ]
+}

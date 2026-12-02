@@ -19,7 +19,7 @@ Built and used every week by an alliance leader, then made generic so any allian
 
 | Event | What you get | Status |
 |---|---|---|
-| [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel | ✅ Available |
+| [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel. Also the server-wide **Mega Bear**: PDF + Hall of Fame Excel | ✅ Available |
 | More events (KVK, Alliance Brawl, Tech Contribution, Alliance Mobilization, Swordland, Tri-Alliance Clash, Strongest Governor…) | — | 🔜 Coming one by one |
 
 ## How it works
@@ -57,8 +57,8 @@ Nothing here identifies a real alliance or player: every example uses invented n
 - These reports were built and tested with **Claude Pro and Max** plans. Reading many screenshots
   and building PDFs and Excels uses a fair amount of usage, so **a paid plan may be needed**.
   A free account is **not guaranteed** to be able to process a full report.
-- Screenshots from a phone in portrait mode (tested with iPhone sizes 1170 × 2532 and
-  1179 × 2556; other sizes can be added).
+- Screenshots from a phone in portrait mode (tested with iPhone 1170 × 2532 and 1179 × 2556, and
+  Android 1080 × 2340; other sizes can be added).
 
 ## Repository layout
 

@@ -18,11 +18,13 @@ for what a finished page looks like.
 | `page_trap1_<R>rows.jpg` | Clean page for Trap 1, with `R` ranking rows (any number, e.g. `page_trap1_26rows.jpg`) |
 | `page_trap2_<R>rows.jpg` | Same for Trap 2 |
 | `page_trap3_<R>rows.jpg` | Same for Trap 3 |
+| `page_mega_<R>rows.jpg` | Optional: Mega Bear page, with "Mega Trap" in the art banner, the band and the mail sentence |
 
 Technical spec (what `bear_pdf.py` expects):
 
-- Width **1170 px** (iPhone-size screenshots, 1170 × 2532 or 1179 × 2556).
-- Rank 1 row centred at **y = 1953**, row pitch **222.83 px**, rows from x = 45 to x = 1125.
+- Width **1170 px**. Screenshots supported: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340.
+- Row pitch **222.83 px**, rows from x = 45 to x = 1125. The script finds the rows by itself (it looks
+  for the first plain rank box, rank 4), so the art on top can be any height.
 - Everything above the ranking (art, Success, Battle Overview, "Rallies" / "Total Alliance Damage"
   lines, rewards band, table header) comes from one screenshot of the **mail** plus one of the top of
   the **Damage Ranking**. The Rallies / Total lines are replaced every day with the ones from that
