@@ -11,6 +11,7 @@ number, checks that everything adds up to the in-game totals, and gives you back
 
 Built and used every week by an alliance leader, then made generic so any alliance can use it.
 
+<a href="CHANGELOG.md"><img src="https://img.shields.io/github/last-commit/andresito-it/kingshot-reports?label=last%20update" alt="Last update"></a>
 <a href="https://buymeacoffee.com/andresito.it"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
 ---
@@ -20,7 +21,19 @@ Built and used every week by an alliance leader, then made generic so any allian
 | Event | What you get | Status |
 |---|---|---|
 | [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel. Also the server-wide **Mega Bear**: PDF + Hall of Fame Excel | ✅ Available |
+| [Player Names](kits/player-names/) *(support add-on)* | One shared list of who is who for every report: fixed name per person, all the names they have used, farms, Game ID. Optional MightPulse lookup | ✅ Available · recommended with more than one event |
 | More events (KVK, Alliance Brawl, Tech Contribution, Alliance Mobilization, Swordland, Tri-Alliance Clash, Strongest Governor…) | — | 🔜 Coming one by one |
+
+## What's new
+
+| Date | |
+|---|---|
+| 2026-12-04 | **Player Names** add-on (shared list of who is who) + optional MightPulse lookup |
+| 2026-12-02 | Bear Hunt: Mega Bear, Android screenshots |
+| 2026-12-02 | First release: Bear Hunt |
+
+Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
+**Watch → Custom** at the top of this page.
 
 ## How it works
 
@@ -33,8 +46,16 @@ Each event has two parts:
    and keeps it in your Claude account as an artifact, so every new chat can use it. The folder
    `kits/<event>/` explains every file of the kit and has examples.
 
-Your alliance settings (tag, name, kingdom, farm alliance, members' name changes) are filled in
-**once** and shared by every event. See [`config/`](config/).
+Your alliance settings (tag, name, kingdom, farm alliance) are filled in **once** and shared by
+every event. See [`config/`](config/).
+
+### Using more than one event? Add Player Names
+
+In Kingshot people change their names all the time (event themes, jokes, roles, farms…). With one
+report that is easy to follow; with several, each one ends up with its own list and the same person
+appears under different names. The **[Player Names](kits/player-names/)** add-on keeps one list of who
+is who that every event reads, so you fill it once and every report shows the same name for each
+person. Install it from the start if you plan to use more than one event.
 
 Nothing here identifies a real alliance or player: every example uses invented names.
 
@@ -50,6 +71,8 @@ Nothing here identifies a real alliance or player: every example uses invented n
 4. **Open a new chat** and write, for example: *"First-time setup of the Bear Hunt kit"*. Claude
    guides you through the setup.
 5. From then on, just send the screenshots of each event (e.g. *"Bear 2 of today"* + screenshots).
+6. Using more than one event? Also install [`kingshot-player-names.zip`](dist/kingshot-player-names.zip)
+   and write *"First-time setup of Player Names"*.
 
 ## Requirements
 
@@ -64,9 +87,11 @@ Nothing here identifies a real alliance or player: every example uses invented n
 
 ```
 config/                       your alliance settings (examples to copy)
-skills/<skill-name>/          one skill per event: SKILL.md + scripts + data
+skills/<skill-name>/          one skill per event (and the Player Names add-on): SKILL.md + scripts + data
 dist/<skill-name>.zip         the same skill, zipped, ready to install in Claude
 kits/<event>/                 what the kit of that event contains, how to make covers/templates, examples
+kits/player-names/            the shared list of who is who (add-on) and the optional MightPulse setup
+CHANGELOG.md                  what was added and when
 ```
 
 ## Disclaimer

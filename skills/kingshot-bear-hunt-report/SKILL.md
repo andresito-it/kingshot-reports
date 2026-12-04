@@ -30,7 +30,7 @@ there in every chat); if there is none, files the user uploads. Download it to `
 keeping the folders (drop any `.txt` added to file names):
 ```
 config/alliance.json       alliance tag, name, kingdom, farm alliance, traps, own player, language
-config/names.json          in-game name -> Player, farm players, look-alike pairs
+config/names.json          in-game name -> Player, farm players, look-alike pairs (only without Player Names)
 kit.json                   date position on the covers, file name prefix
 covers/cover_trapN_*.png   empty covers, one per trap (no date)
 templates/page_trapN_<R>rows.jpg   clean ranking page per trap
@@ -47,9 +47,13 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
 1. **Read the screenshots**: every ranked player with their **exact** damage, plus Rallies and
    Total Alliance Damage from the mail. Event date = the date on the mail, not today.
    Never list unranked or 0-damage players. Never show the bottom bar with the viewer's own rank.
-2. **Names**: map each in-game name to its Player with `config/names.json`. Unknown names: use the
-   in-game name as Player for now and ask the user **once, at the end**, in one short message
-   (e.g. "New names: X, Y — new players, or someone who changed name?"). Never merge look-alikes.
+2. **Names**: if the user has the **Player Names** list (the `kingshot-player-names` skill and its
+   "Player Names" artifact or file), follow that skill: it is the only list, the report shows its
+   **Player** column, old labels in `history/` are renamed with its `relabel`, and confirmed new names go
+   to that list, not to `config/names.json`. Otherwise map each in-game name with `config/names.json`.
+   Either way, unknown names: use the in-game name as Player for now and ask the user **once, at the
+   end**, in one short message (e.g. "New names: X, Y — new players, or someone who changed name?").
+   Never merge look-alikes.
    Bear 3 with a farm alliance: give every row `"main"` or `"farm"` (4th value) using
    `farm_players`; ask if unsure.
 3. **Add the bear** to `history/day_<date>.json` (format: header of `build_excel.py`; a day with
@@ -88,7 +92,7 @@ strongest players of the server, everybody joins it (so everybody wears the host
 its trap to set personal bests. It is **never mixed** with the Bear Hunt history or Excel.
 
 1. **Read** the mail (Rallies, Total Alliance Damage, date) and every ranked player: in-game tag + name
-   and exact damage. Map names to Players with `config/names.json`; players from other alliances keep
+   and exact damage. Map names to Players as in step 2 of a bear (Player Names list, or `config/names.json`); players from other alliances keep
    their in-game name as Player. Ask about unknown names once, at the end.
 2. **History**: write `history_mega/mega_<date>.json` (format: header of `build_mega_excel.py`). The
    ranking may add up to **less** than the mail (damage of players who left the host alliance before the
@@ -135,8 +139,10 @@ Guide the user step by step, one question at a time, in their language.
    alliance (the game has only two traps per alliance) and that alliance's tag; how each trap is played (Capped / FFA); the Player name of the
    person who makes the reports (optional); the language to talk in. Write `config/alliance.json`
    (fields: see `config/alliance.example.json` in the repository, or the list in this step).
-2. **Names**: ask for a member list, or start with an empty `config/names.json`
-   (`{"players": {}, "farm_players": [], "lookalikes": []}`) and fill it as names appear.
+2. **Names**: if they use (or plan to use) more than one event, recommend the **Player Names**
+   add-on (`kingshot-player-names`) and set it up instead. Otherwise ask for a member list, or start
+   with an empty `config/names.json` (`{"players": {}, "farm_players": [], "lookalikes": []}`) and fill
+   it as names appear.
 3. **Covers**: the user makes 3 empty covers (image prompt in the repository, `kits/bear-hunt/covers/README.md`)
    and sends them. Find the empty band for the date, test `SKILL/scripts/stamp.py` on one cover
    (centre and width in pixels of the 1170 × 1755 page), show it, save the values in `kit.json`:

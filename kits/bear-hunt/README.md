@@ -77,7 +77,7 @@ as an artifact called **"Bear Hunt Kit"** in your Claude account, so every new c
 | Path | What it is | Who makes it |
 |---|---|---|
 | `config/alliance.json` | Alliance tag, name, kingdom, farm alliance, how each trap is played, language. [Example](../../config/alliance.example.json) | you answer, Claude writes it (once) |
-| `config/names.json` | Every in-game name → the Player it belongs to; farm players; look-alike names that must not be merged. [Example](../../config/names.example.json) | Claude, growing every event |
+| `config/names.json` | Every in-game name → the Player it belongs to; farm players; look-alike names that must not be merged. [Example](../../config/names.example.json). Not needed if you use the [Player Names](../player-names/) add-on (recommended with more than one event) | Claude, growing every event |
 | `kit.json` | Where the date goes on your covers + file name prefix. [Example](kit.example.json) | Claude (once) |
 | `covers/` | 3 empty covers, one per trap, plus one for the Mega Bear if you do them. [How to make them](covers/README.md) | you (once) |
 | `templates/` | 3 clean ranking pages, one per trap, plus the Mega Bear one. [What they are](templates/README.md) | Claude, from your screenshots (once) |
