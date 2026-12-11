@@ -28,6 +28,7 @@ Built and used every week by an alliance leader, then made generic so any allian
 
 | Date | |
 |---|---|
+| 2026-12-11 | Bear Hunt: guests from other alliances marked in the Excel, safety checks in the PDF, empty page templates |
 | 2026-12-04 | **Player Names** add-on (shared list of who is who) + optional MightPulse lookup |
 | 2026-12-02 | Bear Hunt: Mega Bear, Android screenshots |
 | 2026-12-02 | First release: Bear Hunt |

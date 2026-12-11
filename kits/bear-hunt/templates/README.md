@@ -2,7 +2,7 @@
 
 The second page of every Bear PDF is built on a **clean template**: a picture of the in-game result
 screen with the header, the "Success" banner, the Battle Overview, the "Trap N Damage Rewards" band and
-an empty ranking area. `bear_pdf.py` stretches the ranking area to the number of players of the day and
+an empty ranking area (empty rows: no names, avatars, damage or rank numbers). `bear_pdf.py` stretches the ranking area to the number of players of the day and
 pastes every row from your screenshots on top, so each PDF looks like one long, tidy screenshot.
 
 Templates are **not included** in this repository: they are made from in-game screenshots (game art
@@ -15,7 +15,7 @@ for what a finished page looks like.
 
 | File | What it is |
 |---|---|
-| `page_trap1_<R>rows.jpg` | Clean page for Trap 1, with `R` ranking rows (any number, e.g. `page_trap1_26rows.jpg`) |
+| `page_trap1_<R>rows.jpg` | Clean page for Trap 1, with `R` empty ranking rows (any number, e.g. `page_trap1_26rows.jpg`; it is not a limit, the page grows or shrinks to each day's players) |
 | `page_trap2_<R>rows.jpg` | Same for Trap 2 |
 | `page_trap3_<R>rows.jpg` | Same for Trap 3 |
 | `page_mega_<R>rows.jpg` | Optional: Mega Bear page, with "Mega Trap" in the art banner, the band and the mail sentence |
@@ -29,8 +29,14 @@ Technical spec (what `bear_pdf.py` expects):
   lines, rewards band, table header) comes from one screenshot of the **mail** plus one of the top of
   the **Damage Ranking**. The Rallies / Total lines are replaced every day with the ones from that
   day's mail, so their content in the template does not matter.
-- The rows in the template can be any players: they are all replaced. The bottom bar that shows your
-  own rank is removed (it is never shown in the PDF).
+- The rows must be **empty**: paint over avatars, names, damage and rank numbers with each row's own
+  background (and blank the Rallies / Total lines). Every row is replaced anyway, but if a rank were
+  ever missing from the screenshots, an empty row shows the problem at a glance, while an old player
+  would slip through unnoticed. The script also stops if a rank is missing and warns if a row's rank
+  number does not match its place.
+- Do **not** touch the rank box of rank 4 (the script finds the rows with it) or the row colours
+  (gold, silver, bronze, cream: they are used to recolour the screenshot taker's green row).
+- The bottom bar that shows your own rank is removed (it is never shown in the PDF).
 
 ## How to make them (first time only)
 

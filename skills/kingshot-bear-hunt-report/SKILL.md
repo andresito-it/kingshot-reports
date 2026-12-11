@@ -56,13 +56,24 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
    Never merge look-alikes.
    Bear 3 with a farm alliance: give every row `"main"` or `"farm"` (4th value) using
    `farm_players`; ask if unsure.
+   **Guests** (a player of ANOTHER alliance who joins your bear for a day because they could not do
+   their own): keep them listed (they count in the mail total), Player = their real name from the
+   list, and 4th value `"guest:<their tag>"` in any bear. Add them to `config/alliance.json` →
+   `"guests": {"Player": "TAG"}` the first time. The Excel then marks and notes them by itself.
 3. **Add the bear** to `history/day_<date>.json` (format: header of `build_excel.py`; a day with
    1 or 2 bears is fine) and run `python3 SKILL/scripts/check_sums.py /home/claude/kit/history/day_<date>.json`.
    The difference **must be 0**: if not, re-read the digits. If the gap equals exactly one player's
    damage, that player left before the mail: keep them, add `"excluded"` to that bear and a note.
 4. **PDF**: write `bN.json` (see `bear_pdf.py` header) and run `python3 SKILL/scripts/bear_pdf.py bN.json`.
+   Each screenshot is `[file, first rank taken, last rank taken]`, plus an optional 4th value: the
+   rank of the first COMPLETE row of that screenshot, only when it is lower than the first rank taken.
+   The row cut off at the top of the list does not count (e.g. a screenshot showing half of 10, then
+   11-15, taking 14-15 → `[file, 14, 15, 11]`).
    If the screenshot taker's own row is green, set `"own_green": [shot_index, rank]` so it is
-   recoloured (nobody is highlighted). **Look at** `prev_rows.png`, `prev_top.png` and
+   recoloured (nobody is highlighted).
+   The script stops with `STOP` if a rank is missing or repeated across the screenshots, and prints
+   `ATENCION / WARNING` if the rank number read in a row does not match its place (almost always a
+   wrong 4th value): fix the json and run it again. **Look at** `prev_rows.png`, `prev_top.png` and
    `prev_seams.png` before delivering: no duplicated or missing rows, clean seams.
 5. **Save** the updated history file (and any new names) to the kit right away, so the next bear
    can be done in another chat.
@@ -119,8 +130,11 @@ sentence (ask the user for clean text strips, or edit the trap number), and add 
 
 ## Notes
 
-- Guests from other alliances in the ranking stay listed (they count in the mail total); add a note
-  to the day: `"notes": [{"bear": "Bear 2", "type": "Event", "note": "..."}]`.
+- Guests from other alliances: see step 2 (`"guest:<tag>"`). The Excel shades their row lavender,
+  shows "GUEST · TAG" in Movement (Bear 3: alliance "TAG (guest)"), adds a legend under the table and a
+  note in Data Check and Notes & Incidents, and leaves them out of Attendance, Absent & New and the
+  main / farm split. No manual note needed.
+- Other notes for a day: `"notes": [{"bear": "Bear 2", "type": "Event", "note": "..."}]`.
 - Tier rewards changed in the game? Re-read the Personal Damage Rewards panel and update a copy of
   `tier_rewards.json` in the kit (`data/`), and pass it with `--tiers`.
 
@@ -151,8 +165,11 @@ Guide the user step by step, one question at a time, in their language.
    `templates/page_trapN_<R>rows.jpg`: 1170 px wide; top part composed from the screenshots (art,
    Success, Battle Overview, Rallies / Total lines, rewards band, table header); ranking rows with a
    pitch of 222.83 px between rows, from x = 45 to x = 1125 (the script finds rank 4's box itself); then
-   the bottom edge of the panel, without the viewer's bottom bar. Run `bear_pdf.py` with those same
-   screenshots to check the alignment, adjust, and show the result.
+   the bottom edge of the panel, without the viewer's bottom bar. Then **empty the rows**: paint over
+   avatars, names, damage and rank numbers (rows 4+) with each row's own background, and blank the
+   Rallies / Total lines, so no old data can ever show. Keep untouched the rank-4 box (the script finds
+   the rows with it) and the row colours (gold / silver / bronze / cream, used for the green own row).
+   Run `bear_pdf.py` with those same screenshots to check the alignment, adjust, and show the result.
 5. **Old history** (optional): if the user has an older Bear Hunt Excel, turn every event into
    `history/day_*.json` and check that `build_excel.py` gives the same totals.
 6. **Save everything** in an artifact called "Bear Hunt Kit" (or, if artifacts are not available,

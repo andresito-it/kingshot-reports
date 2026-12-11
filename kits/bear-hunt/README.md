@@ -115,7 +115,12 @@ so your past events stay in the report.
 | Absent & New | Who was in the previous event but not in this one, and who is new or back. |
 | Names | Every in-game name used and the Player it belongs to, with first and last seen. |
 | Data Check | For every event and bear: listed damage vs mail total, with status and notes. |
-| Notes & Incidents | Guests, players who left before the mail, rule breakers, odd days. |
+| Notes & Incidents | Guests, players who left before the mail, rule breakers, odd days. Guest notes are added by themselves. |
+
+**Guests from another alliance** (players who join your bear for a day because they could not do their
+own) stay in the ranking, because they count in the mail total. They keep their real name, their row is
+shaded lavender with "GUEST · TAG", and they are left out of Attendance, Absent & New and the main / farm
+split, so your alliance's numbers stay clean.
 
 ## The Mega Bear Hall of Fame, sheet by sheet
 
@@ -142,4 +147,6 @@ so your past events stay in the report.
 
 The scripts run inside Claude's workspace (Python 3 with Pillow, NumPy, openpyxl and LibreOffice),
 so there is nothing to install on your side. To run them on your own computer you need the same:
-`pip install pillow numpy openpyxl` and LibreOffice (only for `recalc.py`).
+`pip install pillow numpy openpyxl` and LibreOffice (only for `recalc.py`). Optional:
+`pip install pytesseract` + Tesseract OCR, for the check that reads each row's rank number in the PDF
+(without it the PDF is built the same, only that check is skipped).

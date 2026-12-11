@@ -19,13 +19,20 @@ History file format (history/day_YYYY-MM-DD.json), one per event day:
     "2": {...},
     "3": {"rallies": 60, "mail_total": 65334778356,
           "players": [["In-game name", "Player", 8091971628, "main"],      # 4th value only for Bear 3:
-                      ["baby moonbeam", "baby moonbeam", 871705366, "farm"]],  # "main" or "farm" alliance
+                      ["baby moonbeam", "baby moonbeam", 871705366, "farm"],   # "main" or "farm" alliance
+                      ["Visitor", "Visitor", 512000000, "guest:XYZ"]],        # any bear: guest from alliance XYZ
           "excluded": {"player": "Player", "damage": 4211910496,          # optional: listed in the ranking
                        "note": "Left the alliance before the mail."}}    # but NOT counted in the mail total
   },
   "notes": [{"bear": "Bear 1", "type": "Incident", "note": "..."}]          # optional
 }
 A day can contain 1, 2 or 3 bears. Players with 0 damage / unranked are never listed.
+
+Guests: a player from ANOTHER alliance who joins your bear for a day (because they could not do their own)
+is listed (they count in the mail total) with 4th value "guest:<their tag>", in any bear. Known guests can
+also go in alliance.json -> "guests": {"Player": "XYZ"}. Guest rows are shaded lavender with
+"GUEST · XYZ" in Movement and a legend under the table; Data Check and Notes & Incidents get a note by
+themselves; guests are left out of Attendance, Absent & New and the main/farm split.
 The sum of the listed damage must equal mail_total (minus "excluded"), or the script stops.
 """
 import argparse, glob, json, os, datetime
@@ -40,6 +47,7 @@ from openpyxl.utils import get_column_letter as L
 DARK, MID, MUTED, RED = '4A3728', '7A5C3E', '7A6A5A', 'C0392B'
 BAND, GOLD, SILVER, BRONZE = 'F8F1E7', 'F6D365', 'D9DDE3', 'E8C3A0'
 GREEN, BLUE = '1E8449', '2E86C1'
+LAVENDER, PURPLE = 'EDE4F7', '6B3FA0'
 thin = Side(style='thin', color='D8CFC4'); BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 F = lambda **k: Font(name='Calibri', **k)
 FILL = lambda c: PatternFill('solid', fgColor=c)
@@ -129,6 +137,14 @@ def main():
     ALL_DATES = [d['_date'] for d in days]
     LATEST = ALL_DATES[-1]
     dmg = {b: {dt: {p[1]: int(p[2]) for p in v['players']} for dt, v in EV[b]} for b in BEARS}
+    # guests from other alliances: Player -> their tag (from the history and from alliance.json)
+    GUEST = dict(cfg.get('guests') or {})
+    for b in BEARS:
+        for dt, v in EV[b]:
+            for p in v['players']:
+                if len(p) > 3 and str(p[3]).startswith('guest'):
+                    GUEST[p[1]] = str(p[3]).split(':', 1)[1] if ':' in str(p[3]) else 'guest'
+    isg = lambda p: p in GUEST
     side = {}   # latest known main/farm per Player (Bear 3)
     for dt, v in EV.get(3, []):
         for p in v['players']:
@@ -159,7 +175,7 @@ def main():
             r = 5 + i; rowof[p] = r; band = BAND if i % 2 else None
             put(ws, r, 1, p, fill=band)
             if extra:
-                put(ws, r, 2, FTAG if side.get(p) == 'farm' else TAG, fill=band, align='center')
+                put(ws, r, 2, f"{GUEST[p]} (guest)" if isg(p) else (FTAG if side.get(p) == 'farm' else TAG), fill=band, align='center')
             for j, dt in enumerate(dates):
                 v = dmg[b][dt].get(p)
                 put(ws, r, fc + j, v, FMT_M, fill=band, align='right')
@@ -207,7 +223,7 @@ def main():
             is_farm = b == 3 and FARM and len(p) > 3 and p[3] == 'farm'
             put(ws, r, 3, (f"[{FTAG}]" if is_farm else f"[{TAG}]") + p[0])
             if extra:
-                put(ws, r, 4, FTAG if is_farm else TAG, align='center')
+                put(ws, r, 4, f"{GUEST[pl]} (guest)" if isg(pl) else (FTAG if is_farm else TAG), align='center')
             put(ws, r, dc, int(p[2]), FMT_INT)
             put(ws, r, dc + 1, f"={D}{r}/{D}${tot}", FMT_PCT)
             put(ws, r, dc + 2, f"=SUM({D}$5:{D}{r})/{D}${tot}", FMT_PCT)
@@ -217,6 +233,10 @@ def main():
             put(ws, r, dc + 5, prank.get(pl), align='center')
             put(ws, r, dc + 6, f'=IF({G}{r}="","NEW",IF({I}{r}>A{r},"▲ "&({I}{r}-A{r}),IF({I}{r}<A{r},"▼ "&(A{r}-{I}{r}),"=")))', align='center')
             put(ws, r, dc + 7, tier(int(p[2])), align='center')
+            if isg(pl):                       # guest row: lavender (medal colour kept on rank/name), GUEST in Movement
+                for c in range(3 if medal else 1, dc + 8):
+                    ws.cell(r, c).fill = FILL(LAVENDER)
+                x = ws.cell(r, dc + 6, f"GUEST · {GUEST[pl]}"); x.font = F(b=True, color=PURPLE)
         for c in range(1, dc + 8):
             x = ws.cell(tot, c); x.fill = FILL(DARK); x.font = F(b=True, color='FFFFFF')
         ws.cell(tot, 1, 'Total Alliance Damage (listed players)')
@@ -231,6 +251,8 @@ def main():
         else:
             f = f'=IF({D}{tot}={D}{tot + 2},"✔ Matches the mail","✘ Does not match: "&TEXT({D}{tot}-{D}{tot + 2},"#,##0"))'
         ws.cell(tot + 3, dc, f).font = F(b=True)
+        if any(isg(p[1]) for p in rows):
+            ws.cell(tot + 5, 1, f"■ Guest from another alliance (shaded row): counted in the mail total, not in [{TAG}] attendance.").font = F(sz=9, color=PURPLE)
         M, H = L(dc + 6), L(dc + 4)
         ws.conditional_formatting.add(f"{M}5:{M}{last}", FormulaRule(formula=[f'LEFT({M}5,1)="▲"'], font=F(color=GREEN, b=True)))
         ws.conditional_formatting.add(f"{M}5:{M}{last}", FormulaRule(formula=[f'LEFT({M}5,1)="▼"'], font=F(color=RED, b=True)))
@@ -280,7 +302,7 @@ def main():
         header(E, r + 1, ['Date', f'{TAG} · damage', f'{FTAG} · damage', f'{FTAG} %', f'{TAG} · players', f'{FTAG} · players'])
         for i, (dt, v) in enumerate(EV[3]):
             rr = r + 2 + i
-            m = [p for p in v['players'] if (p[3] if len(p) > 3 else 'main') != 'farm']
+            m = [p for p in v['players'] if (p[3] if len(p) > 3 else 'main') != 'farm' and not isg(p[1])]
             f_ = [p for p in v['players'] if (p[3] if len(p) > 3 else 'main') == 'farm']
             put(E, rr, 1, dt, FMT_DAY, align='center')
             put(E, rr, 2, sum(int(p[2]) for p in m), FMT_M, align='center')
@@ -291,6 +313,17 @@ def main():
         r = r + 3 + len(EV[3])
     # notes block
     notes = [(d['_date'], n) for d in days for n in d.get('notes', [])]
+    for d in days:                           # automatic guest notes
+        for b in BEARS:
+            v = d['bears'].get(str(b))
+            if not v:
+                continue
+            for i, p in enumerate(sorted(v['players'], key=lambda p: -int(p[2]))):
+                if isg(p[1]):
+                    notes.append((d['_date'], {'bear': f'Bear {b}', 'type': 'Guest',
+                                  'note': f"{p[1]} ({p[0]}, rank {i + 1}, {int(p[2]):,}) is a guest from the {GUEST[p[1]]} alliance for this event. "
+                                          f"Included in the mail total, left out of [{TAG}] attendance."}))
+    notes.sort(key=lambda x: x[0])
     E.cell(r, 1, 'Latest notes (full list in "Notes & Incidents")').font = F(sz=13, b=True, color=DARK)
     latest_notes = [n for dt, n in notes if dt == LATEST]
     for i, n in enumerate(latest_notes or [{'bear': '', 'note': 'No incidents in the latest event.'}]):
@@ -335,6 +368,8 @@ def main():
     for b in BEARS:
         for dt in HIST[b]['dates']:
             for p, x in dmg[b][dt].items():
+                if isg(p):
+                    continue
                 q = people[p]; q['n'][b] += 1; q['days'].add(dt); q['tot'] += x; q['best'] = max(q['best'], x)
     order = sorted(people, key=lambda p: (-len(people[p]['days']), -people[p]['tot'], p.lower()))
     nb = len(BEARS)
@@ -386,9 +421,9 @@ def main():
         (pdt, _), (cdt, _) = EV[b][-2], EV[b][-1]
         pv, cu = dmg[b][pdt], dmg[b][cdt]
         rk = lambda d, p: sum(1 for x in d.values() if x > d[p]) + 1
-        for p in sorted([p for p in pv if p not in cu], key=lambda p: -pv[p]):
+        for p in sorted([p for p in pv if p not in cu and not isg(p)], key=lambda p: -pv[p]):
             absent.append((f'Bear {b} · before {shortd(cdt)}', p, pv[p], rk(pv, p), pdt))
-        for p in sorted([p for p in cu if p not in pv], key=lambda p: -cu[p]):
+        for p in sorted([p for p in cu if p not in pv and not isg(p)], key=lambda p: -cu[p]):
             before = any(p in dmg[bb][d] for bb in BEARS for d in HIST[bb]['dates'] if d < cdt)
             new.append((f'Bear {b} · {shortd(cdt)}', p, cu[p], rk(cu, p), 'No (returning)' if before else 'Yes'))
     r = 5
@@ -435,7 +470,9 @@ def main():
                 continue
             v = d['bears'][str(b)]; rng = hcol(b, d['_date']); band = BAND if (r - 5) % 2 else None
             vals = [d['_date'], f'Bear {b}', f"=COUNT({rng})", f"=SUM({rng})", int(v['mail_total']), f"=D{r}-E{r}",
-                    f'=IF(F{r}=0,"✔ Matches",IF(H{r}<>"","ℹ See note","✘ Differs"))', v['excluded']['note'] if v.get('excluded') else '']
+                    f'=IF(F{r}=0,"✔ Matches",IF(H{r}<>"","ℹ See note","✘ Differs"))',
+                    ' '.join(([v['excluded']['note']] if v.get('excluded') else []) +
+                             [f"{p[1]} is a guest from the {GUEST[p[1]]} alliance; counted in the mail total." for p in v['players'] if isg(p[1])])]
             for j, x in enumerate(vals):
                 put(DCs, r, 1 + j, x, [FMT_DAY, None, None, FMT_INT, FMT_INT, FMT_INT, None, None][j], fill=band, align=None if j == 7 else 'center')
             r += 1

@@ -11,7 +11,8 @@ bN.json example (Bear 2):
   "shots": [                                  # Damage Ranking screenshots, in order
     ["/mnt/user-data/uploads/rank1.png", 1, 5],   # file, first rank, last rank taken from it
     # optional 4th value: rank of the first COMPLETE row seen in that screenshot, when it is
-    # lower than the first rank taken (overlap), e.g. [file, 14, 17, 13]
+    # lower than the first rank taken (overlap), e.g. [file, 14, 17, 13]. The row cut off at the
+    # top of the list does NOT count: if the screenshot shows half of 10 and then 11-15, it is 11.
     ["/mnt/user-data/uploads/rank2.png", 6, 9]
   ],
   "own_green": null,                          # or [shot_index, rank] if the screenshot taker's own row is green
@@ -22,13 +23,18 @@ Settings that depend on YOUR cover art (where the date goes) live in <kit>/kit.j
   cx/cy/width are pixels on the 1170 x 1755 cover page.
 
 How it works (no dependence on earlier chats):
-- templates/page_trapN_<R>rows.png is a clean page 2 (art + Success + Battle Overview + band
-  "Trap N Damage Rewards" + header + R rows + bottom). Its row area is resized to the new row count
-  and every row is replaced by the row taken from the screenshots. Only the Rallies/Total lines
+- templates/page_trapN_<R>rows.jpg is a clean page 2 (art + Success + Battle Overview + band
+  "Trap N Damage Rewards" + header + R EMPTY rows + bottom). Its row area is resized to the new row
+  count and every row is filled with the row taken from the screenshots. Keep the template rows empty
+  (no names, damage or rank numbers): if a rank were ever missing it shows as an empty row instead of
+  an old player. R is only the number of sample rows, not a limit. Only the Rallies/Total lines
   are taken from today's mail. The Trap 3 texts (strips) are already baked into the Trap 3 template.
 - Rows: the script finds every rank box (colour (240,218,198) at x=125) in each screenshot,
   keeps only rows fully inside the list, and anchors by the first rank box it sees whose rank is
   known (rank boxes 1-3 are medals, so the first box seen in the top screenshot is rank 4).
+- Safety checks: it stops (STOP) if a rank 1..N is missing or repeated in "shots", and it reads the
+  rank number of every row 4..N (pytesseract, optional) and prints ATENCION / WARNING if one does not
+  match its place, which almost always means a wrong 4th value in "shots".
 - Writes cover + page as a 2-page PDF (1170 px wide, resolution 100) and preview PNGs
   (prev_rows.png, prev_top.png, prev_seams.png) that MUST be looked at before delivering.
 """
@@ -62,6 +68,38 @@ def boxes(a, P):
             if y - s > 100: out.append((s + y - 1) / 2)
             s = None
     return out
+
+def clean_rank_box(page, Ck):
+    """paint over light streaks inside the rank box of row centred at Ck (page coords), keeping the digits"""
+    a = np.array(page).astype(int); y0, y1, x0, x1 = int(Ck - 63), int(Ck + 64), 104, 232
+    box = np.median(a[y0:y1, 110:130].reshape(-1, 3), axis=0)
+    reg = a[y0:y1, x0:x1]; reg[np.abs(reg - box).sum(2) < 45] = box
+    a[y0:y1, x0:x1] = reg
+    return Image.fromarray(a.astype('uint8'))
+
+
+def check_ranks(page, N):
+    """OCR the rank number of rows 4..N. Prints a warning per screenshot block that reads wrong numbers."""
+    try:
+        import pytesseract
+    except ImportError:
+        print('  (rank check skipped: pytesseract not installed)'); return []
+    bad = []
+    for k in range(4, N + 1):
+        Ck = C1 + (k - 1)*DST_PITCH
+        a = np.array(page.crop((105, int(Ck - 45), 245, int(Ck + 45)))).astype(int)
+        m = (a[..., 2] > 222) & (a[..., 0] > 222)                       # white digits
+        b = np.pad(np.where(m, 0, 255).astype('uint8'), 20, constant_values=255)
+        im = Image.fromarray(b).resize((b.shape[1]*2, b.shape[0]*2))
+        r = pytesseract.image_to_string(im, config='--psm 7 -c tessedit_char_whitelist=0123456789').strip()
+        if r and r != str(k) and len(r) == len(str(k)): bad.append((k, r))
+    if bad:
+        print('ATENCION / WARNING: rank numbers read in the page do not match their place ->',
+              ', '.join(f'row {k} shows {r}' for k, r in bad), '-- check the 4th value of each screenshot in "shots".')
+    else:
+        print('  rank check OK')
+    return bad
+
 
 def kit_settings():
     p = os.path.join(KIT, 'kit.json')
@@ -97,6 +135,11 @@ def main(cfg):
     C1 = boxes(np.array(p), DST_PITCH)[0] - 3*DST_PITCH     # first plain rank box on the template = rank 4
     SHIFT = C1 - 1953.0
     shots = cfg['shots']; N = shots[-1][2]
+    # every rank 1..N must come from exactly one screenshot (a gap would leave an empty row)
+    seen = [k for sh in shots for k in range(sh[1], sh[2] + 1)]
+    miss = sorted(set(range(1, N + 1)) - set(seen)); dup = sorted({k for k in seen if seen.count(k) > 1})
+    if miss or dup:
+        sys.exit(f'STOP: ranks missing {miss} / repeated {dup} in "shots". Fix the json before building.')
     Yk = lambda k: int(round(C1 + (k-1)*DST_PITCH + DST_PITCH/2))   # bottom edge of row k
     # 1) resize the row area of the template to N rows
     if N <= NOLD:
@@ -146,6 +189,10 @@ def main(cfg):
                 band = recolor_like(band, clean.crop((0, y0, 1170, y0 + h)))
             bands[k] = band
             out.paste(band.crop((45, 0, 1125, h)), (45, y0))
+            if own and k == own[1] and k >= 4 and im.size != (1170, 2532):
+                out = clean_rank_box(out, Ck)          # recolor_like leaves light streaks in the rank box
+    # 2b) check that the rank number read in each row matches its place (catches a wrong 4th value in "shots")
+    warn = check_ranks(out, N)
     # 3) Rallies / Total lines from today's mail
     m = Image.open(cfg['mail']).convert('RGB'); g = SIZES[m.size]; S = g['S']
     x0, x1, ya, yb = 150, 1020, int(1385 + SHIFT), int(1535 + SHIFT)

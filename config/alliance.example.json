@@ -23,6 +23,9 @@
   "_own_player": "Optional. The Player name of whoever makes the reports. If set, that row is never highlighted (the game shows your own row in green; the PDF recolours it to match the others).",
   "own_player": "IronFox",
 
+  "_guests": "Optional. Players from OTHER alliances who sometimes join your bears (when they cannot do their own): Player name -> their alliance tag. In the day files mark them with 4th value \"guest:TAG\".",
+  "guests": {},
+
   "_languages": "reply_language = language Claude talks to you in; reports are always written in English.",
   "reply_language": "English",
 
