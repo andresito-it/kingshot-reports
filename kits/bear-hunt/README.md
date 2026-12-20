@@ -79,7 +79,8 @@ everyone; you install it once in Claude. It contains the instructions and the sc
 | `data/tier_rewards.json` | The game's damage tiers and rewards (25 tiers, 2.5K to 38.4B). |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it
-as an artifact called **"Bear Hunt Kit"** in your Claude account, so every new chat can use it:
+as an artifact called **"Bear Hunt Kit [TAG]"** (with your alliance tag, e.g. "Bear Hunt Kit [ABC]")
+in your Claude account, so every new chat can use it:
 
 | Path | What it is | Who makes it |
 |---|---|---|
@@ -105,7 +106,7 @@ an example history with invented players, example PDF settings and the Excel the
    - your members (optional — names can also be added as they appear);
    - your 3 covers;
    - the screenshots of one Bear Hunt (mail + ranking) to build the templates.
-3. Claude saves everything in an artifact called **"Bear Hunt Kit"**. From then on, each new chat
+3. Claude saves everything in an artifact called **"Bear Hunt Kit [TAG]"**. From then on, each new chat
    only needs the screenshots.
 
 Already keeping a Bear Hunt Excel? Send it during setup and Claude turns it into `history/` files,

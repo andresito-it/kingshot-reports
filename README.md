@@ -36,7 +36,7 @@ days since August 2026, as of December 20, 2026); the odd cases found on the way
 | 2026-12-04 | **Player Names** add-on (shared list of who is who) + optional MightPulse lookup |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
-**Watch → Custom** at the top of this page.
+**Watch → All Activity** at the top of this page.
 
 ## How it works
 

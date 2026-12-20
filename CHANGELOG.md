@@ -1,8 +1,7 @@
 # Changelog
 
 What was added or changed, newest first. Dates are YYYY-MM-DD.
-To get notified of new events, click **Watch → Custom → Releases** (or **All activity**) at the top of
-the repository page.
+To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
 ## 2026-12-20
 **Excel**
@@ -31,6 +30,11 @@ the repository page.
   missing row is rebuilt from the mail with the new `rebuild_rows.py` helpers. It is a manual, step by
   step procedure, tested on two real bears:
   [`references/missing_from_ranking.md`](skills/kingshot-bear-hunt-report/references/missing_from_ranking.md).
+
+**Kit name**
+- The kit artifact is now called **"Bear Hunt Kit [TAG]"**, with your alliance tag (e.g. "Bear Hunt Kit
+  [ABC]"), so one account can keep a kit per alliance and the skill never touches another artifact that
+  happens to be called "Bear Hunt Kit". A kit made before today keeps working under its old name.
 
 **Examples and docs**
 - Mega Bear example Excel rebuilt (Notes sheet, example notes added to two events).

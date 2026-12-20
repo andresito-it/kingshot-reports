@@ -27,8 +27,13 @@ SKILL/data/tier_rewards.json   the game's damage tiers and rewards
 SKILL/references/missing_from_ranking.md   a player is in the mail but no longer in the Damage Ranking
 ```
 
-**The user's kit** (their alliance only): a Claude artifact called **"Bear Hunt Kit"** (so it is
-there in every chat); if there is none, files the user uploads. Download it to `/home/claude/kit/`,
+**The user's kit** (their alliance only): a Claude artifact called **"Bear Hunt Kit [TAG]"**, with
+the alliance tag in the name (e.g. "Bear Hunt Kit [ABC]"), so it is there in every chat; if there is
+none, files the user uploads. To find it, list the user's artifacts whose title starts with
+"Bear Hunt Kit [": one → use it; several → ask which alliance. A kit made before December 20, 2026 is
+called just "Bear Hunt Kit": use it only if it contains `config/alliance.json`. **Never read or write
+an artifact that has no `config/alliance.json`**, whatever its name: it is not a kit made by this skill.
+Download it to `/home/claude/kit/`,
 keeping the folders (drop any `.txt` added to file names):
 ```
 config/alliance.json       alliance tag, name, kingdom, farm alliance, traps, own player, language
@@ -41,8 +46,8 @@ templates/page_mega_<R>rows.jpg    clean Mega Bear page (optional, only if they 
 covers/cover_mega_*.png            empty Mega Bear cover (optional)
 history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
 ```
-**Never rebuild what is in the kit.** If there is no kit or no `config/alliance.json` → go to
-**First-time setup** at the end.
+**Never rebuild what is in the kit.** If no such kit is found → go to **First-time setup** at the end
+(it creates a new artifact; it never reuses one that already exists).
 
 ## Every bear (PDF)
 
@@ -198,5 +203,6 @@ Guide the user step by step, one question at a time, in their language.
    Run `bear_pdf.py` with those same screenshots to check the alignment, adjust, and show the result.
 5. **Old history** (optional): if the user has an older Bear Hunt Excel, turn every event into
    `history/day_*.json` and check that `build_excel.py` gives the same totals.
-6. **Save everything** in an artifact called "Bear Hunt Kit" (or, if artifacts are not available,
+6. **Save everything** in a NEW artifact called "Bear Hunt Kit [TAG]" with the alliance tag of
+   `config/alliance.json`, e.g. "Bear Hunt Kit [ABC]" (or, if artifacts are not available,
    tell the user which files to keep and upload next time).
