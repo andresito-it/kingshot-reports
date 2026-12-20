@@ -59,3 +59,100 @@ def recolor_like(band, ref):
     # keep the template's own top/bottom card edges
     out[:m0 // 2] = r[:m0 // 2]; out[h - (h - m1) // 2:] = r[h - (h - m1) // 2:]
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
+def _avatar_alpha(dist, lo, span):
+    """matte of an avatar from its distance to the row background: soft at the outer edge, fully solid inside
+    (anything the background cannot reach from the border of the crop, 2 px in from the edge)"""
+    from PIL import ImageDraw, ImageFilter
+    al = np.clip((dist - lo)/span, 0, 1)
+    solid = Image.fromarray(np.pad(((al > 0.5)*255).astype(np.uint8), 1)).copy(); ImageDraw.floodfill(solid, (0, 0), 128)
+    inside = Image.fromarray(((np.array(solid) != 128)*255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
+    return np.where(np.array(inside)[1:-1, 1:-1] > 0, 1.0, al)
+
+
+def own_plain(green, plain):
+    """Green "own" row (rank 4 or lower) -> plain cream row, for any screenshot size.
+    green: the own row, plain: a neighbouring plain row of the same screenshot, both as page bands (1170 px wide,
+    same height). The card, its edges and the rank box come from the plain row; only the rank digits, the avatar
+    (soft matte against the green) and the two text lines (ink lifted from the green, drawn in the plain row's
+    own text colours) are taken from the green row. Cleaner than recolor_like, which darkens the text."""
+    g = np.array(green.convert('RGB')).astype(float); p = np.array(plain.convert('RGB')).astype(float)
+    h = g.shape[0]; s = h/223.0; Y = lambda v: int(round(v*s))
+    GBG = np.median(g[Y(20):Y(27), 500:1000].reshape(-1, 3), axis=0)      # green background
+    PBG = np.median(p[Y(20):Y(27), 500:1000].reshape(-1, 3), axis=0)      # cream background
+    o = p.copy(); o[Y(20):Y(193), 250:1093] = PBG                         # plain card without its content
+    # rank digits: inside of the rank box (same box colour in both rows)
+    bx0, by0, bx1, by1 = 97+8, Y(40)+8, 241-8, Y(184)-8
+    o[by0:by1, bx0:bx1] = g[by0:by1, bx0:bx1]
+    # text lines: ink alpha against the green, drawn with the plain row's text colours
+    def ink(a, bg, tc=None, pct=1.5):
+        d = a - bg
+        if tc is None:
+            dist = np.sqrt((d**2).sum(-1)); tc = a[dist >= np.percentile(dist, 100-pct)].mean(0)
+        v = tc - bg; return np.clip((d*v).sum(-1)/max((v*v).sum(), 1), 0, 1), tc
+    for (ya, yb) in ((Y(50), Y(112)), (Y(116), Y(182))):
+        _, tcp = ink(p[ya:yb, 436:1090], PBG)                              # colour of that line on the plain row
+        al, _ = ink(g[ya:yb, 436:1090], GBG)
+        reg = o[ya:yb, 436:1090]; reg[:] = reg*(1-al[..., None]) + tcp*al[..., None]
+    # avatar: soft matte by distance to the green (only inside the card, where the background is flat green),
+    # holes inside the avatar filled, colours cleaned of the green fringe
+    ax0, ax1, ay0, ay1 = 250, 436, Y(20), Y(203)
+    a = g[ay0:ay1, ax0:ax1]; dist = np.sqrt(((a - GBG)**2).sum(-1))
+    al = _avatar_alpha(dist, 14, 42)
+    fg = np.clip((a - (1-al[..., None])*GBG)/np.maximum(al[..., None], 0.25), 0, 255)
+    reg = o[ay0:ay1, ax0:ax1]; reg[:] = reg*(1-al[..., None]) + fg*al[..., None]
+    return Image.fromarray(np.clip(o, 0, 255).astype('uint8'))
+
+
+def _colbg(a, s=1.0):
+    """background of a card column by column (cards have a left-to-right gradient): median of the rows above the
+    texts; under the avatar (columns 238..446) a straight line between both sides, so a glow or a tall frame
+    does not leak into it"""
+    top = np.median(a[int(round(20*s)):int(round(27*s))], axis=0).copy()
+    l = top[234:240].mean(0); r = top[444:450].mean(0)
+    t = ((np.arange(238, 446) - 238)/(446 - 238))[:, None]; top[238:446] = l*(1 - t) + r*t
+    return top
+
+
+def make_medal_card(band):
+    """empty card of a medal row (rank 1, 2 or 3) from a real row at page scale: the medal and the card stay,
+    the avatar and the texts are wiped with the card's own gradient. Returns (card image, name colour, damage colour).
+    Run once per medal with a sharp screenshot and keep the result in the kit (templates/medal_cards/)."""
+    a = np.array(band.convert('RGB')).astype(float); h = a.shape[0]; s = h/223.0; Y = lambda v: int(round(v*s))
+    bg = _colbg(a, s); cols = []
+    for (ya, yb) in ((Y(50), Y(112)), (Y(116), Y(182))):
+        reg = a[ya:yb, 436:1090]; d = reg - bg[None, 436:1090]; dist = np.sqrt((d**2).sum(-1))
+        cols.append([round(float(v), 1) for v in reg[dist >= np.percentile(dist, 98.5)].mean(0)])
+    a[Y(20):Y(193), 240:1093] = bg[None, 240:1093]
+    # above and below the content area a glow can still show next to the avatar: straight line between both sides, row by row
+    t = ((np.arange(238, 446) - 238)/(446 - 238))[None, :, None]
+    for ya, yb in ((6, Y(20)), (Y(193), h - 6)):
+        l = a[ya:yb, 233:238].mean(1)[:, None, :]; r = a[ya:yb, 446:451].mean(1)[:, None, :]
+        a[ya:yb, 238:446] = l*(1 - t) + r*t
+    return Image.fromarray(np.clip(a, 0, 255).astype('uint8')), cols[0], cols[1]
+
+
+def own_medal(green, card, name_rgb, dmg_rgb):
+    """Green "own" row at rank 1, 2 or 3 -> real gold / silver / bronze row.
+    green: the own row as a page band; card: the empty medal card of that rank (make_medal_card), same size;
+    name_rgb / dmg_rgb: text colours of that medal row. The avatar (soft matte against the green) and the two
+    text lines (ink lifted from the green) are drawn on the card, which keeps its real gradient and medal."""
+    g = np.array(green.convert('RGB')).astype(float)
+    o = np.array(card.convert('RGB')).astype(float)
+    if o.shape[0] > g.shape[0]: o = o[:g.shape[0]]                          # bands are 222 or 223 px high
+    elif o.shape[0] < g.shape[0]: o = np.vstack([o, np.repeat(o[-1:], g.shape[0] - o.shape[0], axis=0)])
+    h = g.shape[0]; s = h/223.0; Y = lambda v: int(round(v*s))
+    gb = _colbg(g, s)                                                       # the green also has a gradient
+    for (ya, yb), tc in (((Y(50), Y(112)), name_rgb), ((Y(116), Y(182)), dmg_rgb)):
+        reg_g = g[ya:yb, 436:1090]; bg = gb[None, 436:1090]; d = reg_g - bg
+        dist = np.sqrt((d**2).sum(-1)); tg = reg_g[dist >= np.percentile(dist, 98.5)].mean(0)      # ink colour on the green
+        v = tg[None, None, :] - bg; al = np.clip((d*v).sum(-1)/np.maximum((v*v).sum(-1), 1), 0, 1)
+        al = np.clip((al - 0.06)/0.88, 0, 1)
+        reg = o[ya:yb, 436:1090]; reg[:] = reg*(1 - al[..., None]) + np.asarray(tc, float)*al[..., None]
+    ax0, ax1, ay0, ay1 = 244, 434, Y(20), Y(203)                           # stops before the text (x 436)
+    a = g[ay0:ay1, ax0:ax1]; bg = gb[None, ax0:ax1]; dist = np.sqrt(((a - bg)**2).sum(-1))
+    al = _avatar_alpha(dist, 30, 36)                                        # tight: no green hairline around light frames
+    fg = np.clip((a - (1 - al[..., None])*bg)/np.maximum(al[..., None], 0.5), 0, 255)
+    reg = o[ay0:ay1, ax0:ax1]; reg[:] = reg*(1 - al[..., None]) + fg*al[..., None]
+    return Image.fromarray(np.clip(o, 0, 255).astype('uint8'))

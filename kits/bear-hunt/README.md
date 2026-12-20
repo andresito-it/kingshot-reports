@@ -11,6 +11,11 @@ Examples: a real Bear PDF with names and avatars hidden, watermarked
 ([`Bear_Hunt_example_watermarked.pdf`](examples/Bear_Hunt_example_watermarked.pdf)), and a sample
 Excel made from invented players ([`examples/`](examples/)).
 
+**Tested on real reports.** This kit comes from a workflow in use since August 2026: 67 Bear Hunt days,
+176 bear PDFs, 67 cumulative Excels and 5 Mega Bears as of December 20, 2026. The cases that broke it on
+the way (new screenshot sizes, players leaving mid-event, guests from other alliances) are handled, and
+listed in the [changelog](../../CHANGELOG.md).
+
 ## Bear 1, 2 and 3
 
 The game gives each alliance **two** Bear Traps. Bear 3 is the extra bear many alliances hit from a
@@ -33,7 +38,8 @@ it **Mega Trap** and keep it apart from your daily Bear Hunt:
 
 - **One PDF** per Mega Bear, same style as the bears, with its own cover.
 - **Mega Bear Hall of Fame** Excel: one sheet per event, champions, podium, personal bests and records
-  of every player who ever took part, names (tags change every event) and a data check.
+  of every player who ever took part, names (tags change every event), a data check and a notes sheet
+  with the highlights of every event.
 
 The mail total can be higher than the ranking (players who left the host alliance before the mail);
 the report shows the difference instead of failing.
@@ -69,6 +75,7 @@ everyone; you install it once in Claude. It contains the instructions and the sc
 | `scripts/build_mega_excel.py` | Rebuilds the Mega Bear Hall of Fame from `history_mega/`. |
 | `scripts/stamp.py` | Writes the date on a cover (gold letters). |
 | `scripts/recolor_own_row.py` | The game shows your own row in green; this makes it look like every other row. |
+| `scripts/rebuild_rows.py` | Only for a rare case: a player who left the alliance before the screenshots is in the mail but not in the ranking. Helpers to rebuild that row from the mail. Explained in `references/missing_from_ranking.md`. |
 | `data/tier_rewards.json` | The game's damage tiers and rewards (25 tiers, 2.5K to 38.4B). |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it
@@ -81,6 +88,7 @@ as an artifact called **"Bear Hunt Kit"** in your Claude account, so every new c
 | `kit.json` | Where the date goes on your covers + file name prefix. [Example](kit.example.json) | Claude (once) |
 | `covers/` | 3 empty covers, one per trap, plus one for the Mega Bear if you do them. [How to make them](covers/README.md) | you (once) |
 | `templates/` | 3 clean ranking pages, one per trap, plus the Mega Bear one. [What they are](templates/README.md) | Claude, from your screenshots (once) |
+| `templates/medal_cards/` | Empty gold, silver and bronze rows. Only used when the person taking the screenshots is in the top 3 (their row is green in the game and has to become a normal medal row). | Claude, from a ranking screenshot, the first time it is needed |
 | `history/` | One JSON per event day: the source of truth for the Excel. [Details](history/README.md) | Claude, every event |
 | `history_mega/` | One JSON per Mega Bear (only if you do them). | Claude, every Mega Bear |
 
@@ -113,7 +121,7 @@ so your past events stay in the report.
 | Tier Rewards | The game's damage tiers and their rewards. |
 | Hist Bear 1 / 2 / 3 | Damage of every player in every event (heat-map colours), with events, attendance %, total, average and best. |
 | Absent & New | Who was in the previous event but not in this one, and who is new or back. |
-| Names | Every in-game name used and the Player it belongs to, with first and last seen. |
+| Names (optional) | Every in-game name used and the Player it belongs to, with first and last seen. |
 | Data Check | For every event and bear: listed damage vs mail total, with status and notes. |
 | Notes & Incidents | Guests, players who left before the mail, rule breakers, odd days. Guest notes are added by themselves. |
 
@@ -126,12 +134,18 @@ split, so your alliance's numbers stay clean.
 
 | Sheet | Contents |
 |---|---|
-| Executive Summary | One row per Mega Bear: host, players, rallies, mail total, listed damage, damage not in the ranking, damage per rally and per player, top damage, champion, players above 9.6B and 19.2B. Change vs the previous event, podium, notes and a chart. |
+| Executive Summary | One row per Mega Bear: host, players, rallies, mail total, listed damage, damage not in the ranking, damage per rally and per player, top damage, champion, players above 9.6B and 19.2B. Change vs the previous event, podium, the latest event's notes and a chart. |
 | Mega Bear &lt;date&gt; | One sheet per event: rank (podium colours), in-game tag, Player, damage, tier, % and cumulative %, gap to #1, previous Mega Bear damage, change, previous rank and movement. Totals vs the mail. |
 | Records | Every player who ever took part: events, personal best and when, tier, best rank, total and average. Champions of every event. |
 | Hist | Damage of every player in every Mega Bear. |
-| Names | Every in-game name used and the Player it belongs to. |
+| Names (optional) | Every in-game name used and the Player it belongs to. |
 | Data Check | Listed ranking vs mail total for every event. |
+| Notes | The notes of every Mega Bear, newest first (records, biggest events, damage missing from the ranking), so the first sheet stays short. |
+
+**The Names sheet is your choice.** By default both Excels keep it when your names live in
+`config/names.json` (it is the only place where you can read the list), and leave it out when you use
+the shared [Player Names](../player-names/) list (it would only be a copy of it). To have it always or
+never, set `"names_sheet"` to `true` or `false` in `config/alliance.json`, or just tell Claude.
 
 ## Rules the reports follow
 
@@ -139,6 +153,8 @@ split, so your alliance's numbers stay clean.
 - Players with 0 damage / unranked are never listed.
 - The listed players must add up **exactly** to the mail total; if a player left the alliance before
   the mail, they stay listed and the difference is explained in Data Check and Notes.
+- If a player left before the **screenshots** (they are in the mail's top 10 but no longer in the
+  ranking), the mail is used for the ranks and damage and their row in the PDF is rebuilt from the mail.
 - One person = one Player name in every sheet, whatever in-game name they use that day.
 - Nobody's row is highlighted (not even yours).
 - Tiers use the game's own ladder.
@@ -149,4 +165,5 @@ The scripts run inside Claude's workspace (Python 3 with Pillow, NumPy, openpyxl
 so there is nothing to install on your side. To run them on your own computer you need the same:
 `pip install pillow numpy openpyxl` and LibreOffice (only for `recalc.py`). Optional:
 `pip install pytesseract` + Tesseract OCR, for the check that reads each row's rank number in the PDF
-(without it the PDF is built the same, only that check is skipped).
+(without it the PDF is built the same, only that check is skipped), and `pip install opencv-python-headless`,
+only for rebuilding the row of a player who is missing from the ranking.

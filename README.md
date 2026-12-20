@@ -10,6 +10,9 @@ number, checks that everything adds up to the in-game totals, and gives you back
   player, name changes and charts.
 
 Built and used every week by an alliance leader, then made generic so any alliance can use it.
+Bear Hunt comes from a workflow that has produced **176 real bear reports and 5 Mega Bears** (67 event
+days since August 2026, as of December 20, 2026); the odd cases found on the way are in the
+[changelog](CHANGELOG.md).
 
 <a href="CHANGELOG.md"><img src="https://img.shields.io/github/last-commit/andresito-it/kingshot-reports?label=last%20update" alt="Last update"></a>
 <a href="https://buymeacoffee.com/andresito.it"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
@@ -28,10 +31,9 @@ Built and used every week by an alliance leader, then made generic so any allian
 
 | Date | |
 |---|---|
+| 2026-12-20 | Bear Hunt: Mega Bear notes on their own sheet, optional Names sheet, more screenshot sizes, cleaner own row, players who left before the screenshots |
 | 2026-12-11 | Bear Hunt: guests from other alliances marked in the Excel, safety checks in the PDF, empty page templates |
 | 2026-12-04 | **Player Names** add-on (shared list of who is who) + optional MightPulse lookup |
-| 2026-12-02 | Bear Hunt: Mega Bear, Android screenshots |
-| 2026-12-02 | First release: Bear Hunt |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → Custom** at the top of this page.
@@ -82,7 +84,8 @@ Nothing here identifies a real alliance or player: every example uses invented n
   and building PDFs and Excels uses a fair amount of usage, so **a paid plan may be needed**.
   A free account is **not guaranteed** to be able to process a full report.
 - Screenshots from a phone in portrait mode (tested with iPhone 1170 × 2532 and 1179 × 2556, and
-  Android 1080 × 2340; other sizes can be added).
+  Android 1080 × 2340; ranking screenshots also 1182 × 2576 and 750 × 1334, mail also 1320 × 2868;
+  other sizes can be added).
 
 ## Repository layout
 

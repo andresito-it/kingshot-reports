@@ -123,7 +123,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', required=True); ap.add_argument('--history', required=True)
     ap.add_argument('--tiers', required=True); ap.add_argument('--out', required=True)
-    a = ap.parse_args()
+    ap.add_argument('--no-names-sheet', action='store_true', help='leave the Names sheet out (names kept in the Player Names list)')
+    a = ap.parse_args(); NO_NAMES = a.no_names_sheet
     cfg = json.load(open(a.config, encoding='utf-8'))
     TAG = cfg['alliance']['tag']; ANAME = cfg['alliance']['name']; KD = cfg['alliance'].get('kingdom')
     FARM = cfg.get('farm_alliance') or None
@@ -441,23 +442,26 @@ def main():
         r += 1
     widths(AN, {'A': 26, 'B': 22, 'C': 24, 'D': 14, 'E': 28})
 
-    # ------------------------------------------------ Names
-    NM = wb.create_sheet('Names')
-    title(NM, 'NAME EQUIVALENCES', 'In-game name → Player name used in these reports. One person = one Player, whatever name they use in the game.')
-    header(NM, 4, ['In-game name', 'Player', 'Bear(s)', 'First seen', 'Last seen', 'Different?'])
-    seen = {}
-    for b in BEARS:
-        for dt, v in EV[b]:
-            for p in v['players']:
-                k_ = (p[0], p[1]); s = seen.setdefault(k_, dict(b=set(), f=dt, l=dt))
-                s['b'].add(b); s['f'] = min(s['f'], dt); s['l'] = max(s['l'], dt)
-    keys = sorted(seen, key=lambda k_: (k_[1].lower(), seen[k_]['f'], k_[0].lower()))
-    for i, k_ in enumerate(keys):
-        r = 5 + i; s = seen[k_]; band = BAND if i % 2 else None
-        for j, v in enumerate([k_[0], k_[1], ', '.join(f'Bear {b}' for b in sorted(s['b'])), s['f'], s['l'], 'Yes' if k_[0] != k_[1] else '']):
-            put(NM, r, 1 + j, v, 'mmm dd' if j in (3, 4) else None, fill=band)
-    NM.freeze_panes = 'A5'
-    widths(NM, {'A': 26, 'B': 22, 'C': 18, 'D': 12, 'E': 12, 'F': 11})
+    # ------------------------------------------------ Names (optional)
+    # Every in-game name and its Player. Left out with --no-names-sheet: when the alliance keeps its names in the
+    # shared Player Names list, this sheet would only be a copy of it.
+    if not NO_NAMES:
+        NM = wb.create_sheet('Names')
+        title(NM, 'NAME EQUIVALENCES', 'In-game name → Player name used in these reports. One person = one Player, whatever name they use in the game.')
+        header(NM, 4, ['In-game name', 'Player', 'Bear(s)', 'First seen', 'Last seen', 'Different?'])
+        seen = {}
+        for b in BEARS:
+            for dt, v in EV[b]:
+                for p in v['players']:
+                    k_ = (p[0], p[1]); s = seen.setdefault(k_, dict(b=set(), f=dt, l=dt))
+                    s['b'].add(b); s['f'] = min(s['f'], dt); s['l'] = max(s['l'], dt)
+        keys = sorted(seen, key=lambda k_: (k_[1].lower(), seen[k_]['f'], k_[0].lower()))
+        for i, k_ in enumerate(keys):
+            r = 5 + i; s = seen[k_]; band = BAND if i % 2 else None
+            for j, v in enumerate([k_[0], k_[1], ', '.join(f'Bear {b}' for b in sorted(s['b'])), s['f'], s['l'], 'Yes' if k_[0] != k_[1] else '']):
+                put(NM, r, 1 + j, v, 'mmm dd' if j in (3, 4) else None, fill=band)
+        NM.freeze_panes = 'A5'
+        widths(NM, {'A': 26, 'B': 22, 'C': 18, 'D': 12, 'E': 12, 'F': 11})
 
     # ------------------------------------------------ Data Check
     DCs = wb.create_sheet('Data Check')

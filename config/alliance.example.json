@@ -26,6 +26,9 @@
   "_guests": "Optional. Players from OTHER alliances who sometimes join your bears (when they cannot do their own): Player name -> their alliance tag. In the day files mark them with 4th value \"guest:TAG\".",
   "guests": {},
 
+  "_names_sheet": "Names sheet in the Excels (every in-game name and its Player). \"auto\": kept when your names live in config/names.json, left out when you use the shared Player Names list (it would be a copy of it). true: always. false: never.",
+  "names_sheet": "auto",
+
   "_languages": "reply_language = language Claude talks to you in; reports are always written in English.",
   "reply_language": "English",
 

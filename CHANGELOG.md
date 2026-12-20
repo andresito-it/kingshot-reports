@@ -4,6 +4,39 @@ What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → Custom → Releases** (or **All activity**) at the top of
 the repository page.
 
+## 2026-12-20
+**Excel**
+- Mega Bear Hall of Fame: **new Notes sheet** with the notes of every event, newest first. The first
+  sheet only keeps the notes of the latest event, so it no longer grows into a long list.
+- **The Names sheet is now optional** in the Bear Hunt and Mega Bear Excels (`"names_sheet"` in
+  `config/alliance.json`: `"auto"`, `true` or `false`). By default it stays when your names live in
+  `config/names.json` and is left out when you use the shared [Player Names](kits/player-names/) list,
+  where it would only be a copy. Nothing changes if you do not use Player Names.
+
+**PDF**
+- **More screenshot sizes**: ranking 1182 × 2576 and 750 × 1334, mail 1320 × 2868. The mail and the
+  ranking can come from different phones.
+- **Own row in green, rank 4 or lower** (any size but 1170 × 2532): rebuilt on a neighbouring normal row,
+  with cleaner text and avatar edges.
+- **Own row in green with a medal** (rank 1 to 3): drawn on an empty gold / silver / bronze card made
+  from a real row, with its real gradient and medal (`bear_pdf.py --medal-card`, once per medal). Before,
+  it came out flat, with a hard edge next to the medal.
+- **Last row of a screenshot**: the part hidden under the bottom bar is repaired up to 36 px (it was a
+  fixed 16 px, and some phones hide more, which left a cut bottom edge).
+- The 4th value of a screenshot (`first complete row`) can also be higher than the first rank taken.
+
+**New case**
+- **A player who left before the screenshots**: they are in the mail's top 10 but no longer in the
+  Damage Ranking, so the rows below show a rank too low. The mail gives the ranks and damage, and the
+  missing row is rebuilt from the mail with the new `rebuild_rows.py` helpers. It is a manual, step by
+  step procedure, tested on two real bears:
+  [`references/missing_from_ranking.md`](skills/kingshot-bear-hunt-report/references/missing_from_ranking.md).
+
+**Examples and docs**
+- Mega Bear example Excel rebuilt (Notes sheet, example notes added to two events).
+- The READMEs now say how much real use the kit has had: 176 bear reports and 5 Mega Bears (67 event
+  days since August 2026) as of December 20, 2026.
+
 ## 2026-12-11
 - Bear Hunt: **guests from other alliances** (players who join your bear for a day because they could
   not do their own). Mark them with `"guest:<tag>"` in the day file (or list them in

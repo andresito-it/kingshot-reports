@@ -21,8 +21,10 @@ Keep messages short. Deliver files loose (never zipped).
 
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
-SKILL/scripts/   bear_pdf.py, build_excel.py, build_mega_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py
+SKILL/scripts/   bear_pdf.py, build_excel.py, build_mega_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py,
+                 rebuild_rows.py (only for the rare case in references/missing_from_ranking.md)
 SKILL/data/tier_rewards.json   the game's damage tiers and rewards
+SKILL/references/missing_from_ranking.md   a player is in the mail but no longer in the Damage Ranking
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Bear Hunt Kit"** (so it is
@@ -64,13 +66,24 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
    1 or 2 bears is fine) and run `python3 SKILL/scripts/check_sums.py /home/claude/kit/history/day_<date>.json`.
    The difference **must be 0**: if not, re-read the digits. If the gap equals exactly one player's
    damage, that player left before the mail: keep them, add `"excluded"` to that bear and a note.
+   The opposite case, the ranking is **short** of the mail and the gap is exactly a player of the mail's
+   top 10 who is not in the ranking (rows below show a rank too low): that player left before the
+   screenshots. Ranks and damage are the mail's; read `SKILL/references/missing_from_ranking.md` before
+   building the PDF.
 4. **PDF**: write `bN.json` (see `bear_pdf.py` header) and run `python3 SKILL/scripts/bear_pdf.py bN.json`.
    Each screenshot is `[file, first rank taken, last rank taken]`, plus an optional 4th value: the
-   rank of the first COMPLETE row of that screenshot, only when it is lower than the first rank taken.
+   rank of the first COMPLETE row of that screenshot, when it is not the first rank taken.
    The row cut off at the top of the list does not count (e.g. a screenshot showing half of 10, then
-   11-15, taking 14-15 → `[file, 14, 15, 11]`).
+   11-15, taking 14-15 → `[file, 14, 15, 11]`). It can also be higher: if the first row taken is cut by
+   a couple of pixels the script counts from the next one, and `ATENCION ... row 11 shows 12` means
+   exactly that → `[file, 11, 15, 12]`.
    If the screenshot taker's own row is green, set `"own_green": [shot_index, rank]` so it is
-   recoloured (nobody is highlighted).
+   turned into a normal row (nobody is highlighted). With a medal (rank 1-3) it is drawn on the kit's
+   empty medal card, `templates/medal_cards/card_rank<N>.png`. If the kit does not have that card yet,
+   make it once from any sharp ranking screenshot that starts at rank 1 and shows that medal on a normal
+   row (not the green one), then save `templates/medal_cards/` to the kit:
+   `python3 SKILL/scripts/bear_pdf.py --medal-card <screenshot> <rank> /home/claude/kit`
+   (without the card the row is recoloured on the template: flat, with a hard edge next to the medal).
    The script stops with `STOP` if a rank is missing or repeated across the screenshots, and prints
    `ATENCION / WARNING` if the rank number read in a row does not match its place (almost always a
    wrong 4th value): fix the json and run it again. **Look at** `prev_rows.png`, `prev_top.png` and
@@ -78,8 +91,10 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
 5. **Save** the updated history file (and any new names) to the kit right away, so the next bear
    can be done in another chat.
 
-Supported screenshot sizes: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340. New size? Measure
-it and add a row to `SIZES` in `bear_pdf.py` (rank box pitch, scale, mail position).
+Supported screenshot sizes: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340; ranking screenshots
+also 1182 × 2576 and 750 × 1334; mail also 1320 × 2868. New size? Measure it and add a row to `SIZES` in
+`bear_pdf.py` (ranking: rank box pitch and scale; mail: scale and position of the Rallies / Total lines).
+The mail and the ranking screenshots can come from different phones.
 
 ## Excel (when the day is complete)
 
@@ -92,9 +107,15 @@ python3 SKILL/scripts/recalc.py "/mnt/user-data/outputs/Bear_Hunt_Event_<...>.xl
 `recalc.py` must print `errors: none` and `fonts: {'Calibri'}`. The Excel is rebuilt from the whole
 history: to fix anything, correct the history JSON and run again.
 
+**Names sheet, yes or no** (`"names_sheet"` in `config/alliance.json`: `"auto"`, `true` or `false`; this
+also applies to the Mega Bear Excel). `"auto"` (or no key): keep the sheet when the names live in
+`config/names.json`, and add `--no-names-sheet` to the `build_excel.py` / `build_mega_excel.py` command
+when the alliance uses the Player Names list (the sheet would only be a copy of it). `true`: always keep
+it. `false`: always add `--no-names-sheet`.
+
 Sheets: Bear 1/2/3 (latest event, % of total, comparison with the previous event, movement, game
 tier), Executive Summary (+ main vs farm for Bear 3, charts), Attendance, Tier Rewards,
-Hist Bear 1/2/3, Absent & New, Names, Data Check, Notes & Incidents.
+Hist Bear 1/2/3, Absent & New, Names (optional, see above), Data Check, Notes & Incidents.
 
 ## Mega Bear (separate report)
 
@@ -108,19 +129,22 @@ its trap to set personal bests. It is **never mixed** with the Bear Hunt history
 2. **History**: write `history_mega/mega_<date>.json` (format: header of `build_mega_excel.py`). The
    ranking may add up to **less** than the mail (damage of players who left the host alliance before the
    mail): write the difference in `"notes"`. It can never add up to more: re-read the digits.
+   `"notes"` also takes one or two highlights of the event (new record, biggest or smallest event,
+   change vs the previous one), written as full sentences with exact figures.
 3. **PDF**: same as a bear, with `"trap": "mega"` in `bN.json` → uses `templates/page_mega_*` and
    `covers/cover_mega_*`, name `Mega_Bear_Event_<Weekday>_<Month>_<DD>_<YYYY> (Mega Bear - FFA).pdf`.
    The screenshot taker's own row is green: set `"own_green": [shot_index, rank]`; for ranks 1-3 it is
-   recoloured to the gold / silver / bronze of the template. Look at the previews.
+   drawn on the kit's medal card (see step 4 of a bear). Look at the previews.
 4. **Excel** (right away, one event = complete):
    ```
    python3 SKILL/scripts/build_mega_excel.py --history /home/claude/kit/history_mega \
            --out "/mnt/user-data/outputs/Mega_Bear_Hall_of_Fame_<Weekday>_<Month>_<D>_<YYYY>.xlsx"
    python3 SKILL/scripts/recalc.py --font Arial "/mnt/user-data/outputs/Mega_Bear_Hall_of_Fame_<...>.xlsx"
    ```
-   Sheets: Executive Summary (one row per event, change vs previous, podium, chart, notes), one sheet per
-   event (rank, tag, Player, damage, tier, %, gap to #1, previous Mega Bear, movement), Records (personal
-   bests + Champions), Hist, Names, Data Check.
+   Sheets: Executive Summary (one row per event, change vs previous, podium, chart, and only the latest
+   event's notes), one sheet per event (rank, tag, Player, damage, tier, %, gap to #1, previous Mega Bear,
+   movement), Records (personal bests + Champions), Hist, Names (optional: same `names_sheet` rule as
+   the Bear Hunt Excel), Data Check, Notes (every note of every event, newest first).
 5. **Save** the history file (and new names) to the kit.
 
 First Mega Bear: the user sends an empty Mega Bear cover; build `templates/page_mega_<R>rows.jpg` like the
@@ -156,7 +180,9 @@ Guide the user step by step, one question at a time, in their language.
 2. **Names**: if they use (or plan to use) more than one event, recommend the **Player Names**
    add-on (`kingshot-player-names`) and set it up instead. Otherwise ask for a member list, or start
    with an empty `config/names.json` (`{"players": {}, "farm_players": [], "lookalikes": []}`) and fill
-   it as names appear.
+   it as names appear. Then set `"names_sheet"` in `config/alliance.json`: leave `"auto"` unless they ask
+   (Names sheet in the Excel without Player Names, none with it); tell them in one line that they can
+   have it either way.
 3. **Covers**: the user makes 3 empty covers (image prompt in the repository, `kits/bear-hunt/covers/README.md`)
    and sends them. Find the empty band for the date, test `SKILL/scripts/stamp.py` on one cover
    (centre and width in pixels of the 1170 × 1755 page), show it, save the values in `kit.json`:

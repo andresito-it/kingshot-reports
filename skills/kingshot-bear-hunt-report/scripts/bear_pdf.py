@@ -52,20 +52,28 @@ LIST_TOP, LIST_BOT = 770, 1865   # visible list on a 1170x2532 screenshot (rows 
 SIZES = {
     (1170, 2532): dict(SX=1.017, SY=1.0152, P=219.4, X0=84.0, S=1.0145, ox=-18.2, ix=0, oy=367.1, iy=0, dy=0),
     (1179, 2556): dict(SX=1.0098, SY=1.0083, P=221.0, X0=84.75, S=1.012, ox=574.5, ix=588, oy=1425, iy=1105, dy=30),
+    # 1182 x 2576 (ranking screenshots only; add S/ox/ix/oy/iy to use a mail of this size)
+    (1182, 2576): dict(SX=1.004, SY=1.004, P=222.0, X0=84.5, lt=850, lb=1962),
+    # 750 x 1334 (small iPhone, ranking screenshots only). bx / bh: column and minimum height used to find the rank boxes.
+    (750, 1334): dict(SX=1.583, SY=1.583, P=140.75, X0=53.05, lt=340, lb=1050, bx=80, bh=60),
+    # 1320 x 2868 (big iPhone, mail only). oy_rel: page y of the middle of the Rallies and Total lines minus C1;
+    # iy: the same point on the mail; ix: centre of the mail; ox: x centre of the Battle Overview box on your template.
+    (1320, 2868): dict(S=0.902, ox=585, ix=660, oy_rel=-486.5, iy=1282.25),
     # Android 1080 x 2340 (measured on Mega Bear screenshots). oy_rel: page y of the Rallies line minus C1.
     (1080, 2340): dict(SX=1.101, SY=1.101, P=202.5, X0=76.4, S=1.101, ox=585, ix=540, oy_rel=-514, iy=972, lt=740, lb=1772),
 }
 # oy values above are for templates with C1 = 1953; other templates are shifted automatically.
 
-def boxes(a, P):
-    """centres of complete rank boxes (non-medal ranks) in a screenshot array"""
-    col = a[:, 125].astype(int)
+def boxes(a, P, x=125, hmin=100):
+    """centres of complete rank boxes (non-medal ranks) in a screenshot array
+    (x = column inside the rank box left of the digits, hmin = minimum box height; see bx / bh in SIZES)"""
+    col = a[:, x].astype(int)
     ok = (abs(col[:, 0]-240) < 6) & (abs(col[:, 1]-218) < 6) & (abs(col[:, 2]-198) < 6)
     out, s = [], None
     for y, v in enumerate(ok):
         if v and s is None: s = y
         if not v and s is not None:
-            if y - s > 100: out.append((s + y - 1) / 2)
+            if y - s > hmin: out.append((s + y - 1) / 2)
             s = None
     return out
 
@@ -76,6 +84,42 @@ def clean_rank_box(page, Ck):
     reg = a[y0:y1, x0:x1]; reg[np.abs(reg - box).sum(2) < 45] = box
     a[y0:y1, x0:x1] = reg
     return Image.fromarray(a.astype('uint8'))
+
+
+def medal_card(shot, rank, kit):
+    """Make the empty gold / silver / bronze card the own green row is drawn on when it has a medal:
+        python3 bear_pdf.py --medal-card SCREENSHOT RANK KIT
+    SCREENSHOT: a sharp Damage Ranking screenshot that starts at rank 1, where the row of that RANK (1, 2 or 3)
+    is a normal medal row (not the green own row). Writes KIT/templates/medal_cards/card_rank<RANK>.png and the
+    text colours in colours.json. Needed once per medal."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from recolor_own_row import make_medal_card
+    im = Image.open(shot).convert('RGB'); g = SIZES[im.size]
+    c = boxes(np.array(im), g['P'], g.get('bx', 125), g.get('bh', 100))[0] - (4 - rank)*g['P']   # first plain box = rank 4
+    h = int(round(DST_PITCH))
+    band = im.transform((1170, h), Image.AFFINE, (1/g['SX'], 0, g['X0'] - 75/g['SX'], 0, 1/g['SY'], c - (h/2)/g['SY']), resample=Image.BICUBIC)
+    card, nc, dc = make_medal_card(band)
+    d = os.path.join(kit, 'templates', 'medal_cards'); os.makedirs(d, exist_ok=True)
+    card.save(os.path.join(d, f'card_rank{rank}.png'))
+    f = os.path.join(d, 'colours.json'); cols = json.load(open(f)) if os.path.exists(f) else {}
+    cols[str(rank)] = {'name': nc, 'damage': dc}; json.dump(cols, open(f, 'w'), indent=1)
+    print('medal card', rank, '->', d)
+
+
+def fix_bottom(band, pb):
+    """last row of a screenshot: the part of its bottom hidden under the bottom bar is taken from the previous
+    plain row pb (below the texts every plain row is the same). Always the last 16 px; up to 36 px when the
+    rows really differ there (some phones hide more). In the extra part the avatar columns get plain card
+    colour instead of the other row's avatar."""
+    a = np.array(band).astype(int); b = np.array(pb).astype(int); h = a.shape[0]; hb = b.shape[0]
+    cols = np.r_[50:240, 450:1120]
+    d = np.abs(a[h-36:][:, cols] - b[hb-36:][:, cols]).mean((1, 2))
+    bad = np.where(d > 6)[0]
+    cut = h - 16 if not len(bad) else min(h - 16, h - 36 + int(bad.min()) - 2)
+    o = a.copy(); o[cut:] = b[hb - (h - cut):]
+    if cut < h - 16:
+        o[cut:h-16, 245:441] = b[hb - (h - cut):hb - 16, 446:447]
+    return Image.fromarray(o.astype('uint8'))
 
 
 def check_ranks(page, N):
@@ -160,8 +204,8 @@ def main(cfg):
         im = Image.open(f).convert('RGB'); g = SIZES[im.size]
         arr = np.array(im)
         lt, lb = g.get('lt', LIST_TOP + g.get('dy', 0)), g.get('lb', LIST_BOT + g.get('dy', 0))
-        cs = [c for c in boxes(arr, g['P']) if c - 0.48*g['P'] > lt and c + 0.48*g['P'] < lb]
-        bx_all = boxes(arr, g['P'])
+        bx_all = boxes(arr, g['P'], g.get('bx', 125), g.get('bh', 100))
+        cs = [c for c in bx_all if c - 0.48*g['P'] > lt and c + 0.48*g['P'] < lb]
         # anchor: in the first screenshot the first box is rank 4 (1-3 are medals);
         # in the others the first COMPLETE row is rank a_
         if a_ == 1:
@@ -181,15 +225,34 @@ def main(cfg):
                                 (1/g['SX'], 0, g['X0'] - 75/g['SX'], 0, 1/g['SY'], csk + (y0-Ck)/g['SY']),
                                 resample=Image.BICUBIC)
             if k == a_ and k > 1: band.paste(bands[k-1].crop((0, 0, 1170, 12)), (0, 0))
-            if k == b_ and k < N and k >= 5 and k-1 in bands:      # last row of a screenshot: its bottom edge
-                pb = bands[k-1]; band.paste(pb.crop((0, pb.height - 16, 1170, pb.height)), (0, h - 16))   # may sit under the bottom bar
-            if own and k == own[1] and (own[1] <= 3 or im.size != (1170, 2532)):
+            if k == b_ and k < N and k >= 5 and k-1 in bands:      # last row of a screenshot: its bottom may sit under the bottom bar
+                band = fix_bottom(band, bands[k-1])
+            plain_done = False
+            if own and k == own[1] and own[1] >= 4 and im.size != (1170, 2532):
+                # own row at rank 4+: rebuild it on a neighbouring plain row of the same screenshot (own_plain)
+                nb = [j for j in (k+1, k-1) if j >= 4 and max(first_full, a_ if a_ > 3 else 4) <= j <= b_]
+                if nb:
+                    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                    from recolor_own_row import own_plain
+                    csn = c_a + (nb[0] - a_)*g['P']
+                    nband = im.transform((1170, h), Image.AFFINE,
+                                         (1/g['SX'], 0, g['X0'] - 75/g['SX'], 0, 1/g['SY'], csn + (y0-Ck)/g['SY']),
+                                         resample=Image.BICUBIC)
+                    band = own_plain(band, nband); plain_done = True
+            mc = os.path.join(KIT, 'templates', 'medal_cards')
+            if own and k == own[1] and k <= 3 and os.path.exists(os.path.join(mc, f'card_rank{k}.png')):
+                # own row with a medal: drawn on the kit's empty gold / silver / bronze card (real gradient and medal)
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                from recolor_own_row import own_medal
+                mcol = json.load(open(os.path.join(mc, 'colours.json')))[str(k)]
+                band = own_medal(band, Image.open(os.path.join(mc, f'card_rank{k}.png')), mcol['name'], mcol['damage']); plain_done = True
+            if own and k == own[1] and not plain_done and (own[1] <= 3 or im.size != (1170, 2532)):
                 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
                 from recolor_own_row import recolor_like
                 band = recolor_like(band, clean.crop((0, y0, 1170, y0 + h)))
             bands[k] = band
             out.paste(band.crop((45, 0, 1125, h)), (45, y0))
-            if own and k == own[1] and k >= 4 and im.size != (1170, 2532):
+            if own and k == own[1] and k >= 4 and im.size != (1170, 2532) and not plain_done:
                 out = clean_rank_box(out, Ck)          # recolor_like leaves light streaks in the rank box
     # 2b) check that the rank number read in each row matches its place (catches a wrong 4th value in "shots")
     warn = check_ranks(out, N)
@@ -229,4 +292,5 @@ def main(cfg):
     for l in log: print('  shot', l)
 
 if __name__ == '__main__':
-    main(json.load(open(sys.argv[1])))
+    if sys.argv[1] == '--medal-card': medal_card(sys.argv[2], int(sys.argv[3]), sys.argv[4])
+    else: main(json.load(open(sys.argv[1])))

@@ -85,7 +85,8 @@ def widths(ws, w):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--history', required=True); ap.add_argument('--out', required=True)
-    a = ap.parse_args()
+    ap.add_argument('--no-names-sheet', action='store_true', help='leave the Names sheet out (names kept in the Player Names list)')
+    a = ap.parse_args(); NO_NAMES = a.no_names_sheet
     EV = []
     for f in sorted(glob.glob(os.path.join(a.history, 'mega_*.json'))):
         e = json.load(open(f, encoding='utf-8')); e['_d'] = datetime.date.fromisoformat(e['date'])
@@ -177,8 +178,10 @@ def main():
     ES.cell(nr, 1, 'Notes').font = F(sz=12, b=True, color=PURPLE)
     notes = ['Player column uses stable Player names (config/names.json); in-game names and tags change every event.',
              'Tiers use the game ladder (38.4B, 19.2B, 9.6B, 4.8B, 2.4B, 1.2B, 635M, …).']
-    for e in EV:
-        notes += [f"{short(e['_d'])}: {n}" for n in e.get('notes', [])]
+    # only the latest event's notes here; every event's notes are on the "Notes" sheet, so this list never grows
+    notes += [f"{short(last_e['_d'])}: {n}" for n in last_e.get('notes', [])]
+    if len(EV) > 1:
+        notes.append('Notes of earlier Mega Bears: see the "Notes" sheet.')
     for i, n in enumerate(notes):
         ES.cell(nr + 1 + i, 1, '• ' + n).font = F(sz=10)
     ch = BarChart(); ch.type = 'col'; ch.title = 'Total damage per Mega Bear'; ch.height = 7.5; ch.width = 16; ch.legend = None
@@ -230,20 +233,22 @@ def main():
     RS.freeze_panes = 'C5'
     widths(RS, {'A': 5, 'B': 22, 'C': 26, 'D': 8, 'E': 18, 'F': 14, 'G': 10, 'H': 10, 'I': 18, 'J': 17, 'K': 3, 'L': 14, 'M': 18, 'N': 17, 'O': 9})
 
-    # ---------------------------------------------------------------- Names
-    NS = wb.create_sheet('Names')
-    title(NS, 'Names', 'Game tag seen in each Mega Bear → stable Player name used in every report.')
-    header(NS, 4, ['Event', 'Game Tag', 'Player', 'Status'])
-    r = 5
-    for e in EV:
-        for p in e['players']:
-            bare = p[0].split(']', 1)[-1].strip()
-            same = bare == p[1]
-            put(NS, r, 1, short(e['_d'])); put(NS, r, 2, p[0]); put(NS, r, 3, p[1])
-            put(NS, r, 4, 'Same as tag' if same else 'Confirmed name change', fill=None if same else 'FFF2CC')
-            r += 1
-    NS.freeze_panes = 'A5'
-    widths(NS, {'A': 12, 'B': 28, 'C': 22, 'D': 26})
+    # ---------------------------------------------------------------- Names (optional)
+    # Left out with --no-names-sheet (names kept in the shared Player Names list).
+    if not NO_NAMES:
+        NS = wb.create_sheet('Names')
+        title(NS, 'Names', 'Game tag seen in each Mega Bear → stable Player name used in every report.')
+        header(NS, 4, ['Event', 'Game Tag', 'Player', 'Status'])
+        r = 5
+        for e in EV:
+            for p in e['players']:
+                bare = p[0].split(']', 1)[-1].strip()
+                same = bare == p[1]
+                put(NS, r, 1, short(e['_d'])); put(NS, r, 2, p[0]); put(NS, r, 3, p[1])
+                put(NS, r, 4, 'Same as tag' if same else 'Confirmed name change', fill=None if same else 'FFF2CC')
+                r += 1
+        NS.freeze_panes = 'A5'
+        widths(NS, {'A': 12, 'B': 28, 'C': 22, 'D': 26})
 
     # ---------------------------------------------------------------- Data Check
     DC = wb.create_sheet('Data Check')
@@ -258,6 +263,21 @@ def main():
                                        [None, None, None, INT, INT, INT, None])):
             put(DC, r, 1 + j, v, f, align=None if j == 6 else 'center')
     widths(DC, {'A': 14, 'B': 9, 'C': 10, 'D': 18, 'E': 18, 'F': 16, 'G': 80})
+
+    # ---------------------------------------------------------------- Notes (every event, newest first)
+    NT = wb.create_sheet('Notes')
+    title(NT, 'Notes', 'Highlights and incidents of every Mega Bear, newest first.')
+    header(NT, 4, ['Event Date', 'Note'])
+    r = 5
+    for k, e in enumerate(reversed(EV)):
+        fill = LAV if k % 2 == 0 else None
+        for n in (e.get('notes') or ['—']):
+            put(NT, r, 1, lab(e['_d']), bold=True, fill=fill, align='center')
+            c = put(NT, r, 2, n, fill=fill); c.alignment = Alignment(wrap_text=True, vertical='center')
+            NT.row_dimensions[r].height = 15 * max(1, -(-len(n) // 125)) + 6
+            r += 1
+    NT.freeze_panes = 'A5'
+    widths(NT, {'A': 16, 'B': 130})
 
     for ws in wb:
         ws.sheet_properties.tabColor = PURPLE if ws.title == 'Executive Summary' else ('B39DDB' if ws.title.startswith('Mega Bear') else '9AA5B1')
