@@ -11,6 +11,28 @@ Examples: a real Bear PDF with names and avatars hidden, watermarked
 ([`Bear_Hunt_example_watermarked.pdf`](examples/Bear_Hunt_example_watermarked.pdf)), and a sample
 Excel made from invented players ([`examples/`](examples/)).
 
+**On a phone?** The GitHub app shows an Excel file as unreadable text. Here is what the example
+Excel looks like:
+
+- A bear sheet:
+
+  ![A bear sheet](examples/previews/bear.png)
+
+- Executive Summary:
+
+  ![Executive Summary](examples/previews/executive_summary.png)
+
+- Attendance:
+
+  ![Attendance](examples/previews/attendance.png)
+
+- Mega Bear Hall of Fame · Executive Summary:
+
+  ![Mega Bear Hall of Fame · Executive Summary](examples/previews/mega_bear_summary.png)
+
+To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
+the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Bear_Hunt_Event_Monday_November_30_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/bear-hunt/examples/Bear_Hunt_Event_Monday_November_30_2026%20%28example%29.xlsx) and [`Mega_Bear_Hall_of_Fame_Wednesday_November_18_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/bear-hunt/examples/Mega_Bear_Hall_of_Fame_Wednesday_November_18_2026%20%28example%29.xlsx).
+
 **Tested on real reports.** This kit comes from a workflow in use since August 2026: 68 Bear Hunt days,
 178 bear PDFs, 68 cumulative Excels and 5 Mega Bears as of December 20, 2026. The cases that broke it on
 the way (new screenshot sizes, players leaving mid-event, guests from other alliances) are handled, and

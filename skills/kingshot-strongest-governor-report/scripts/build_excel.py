@@ -171,6 +171,7 @@ for d in DAYS:
             ('Real cap (1 point over = offender)', f'=Summary!G{sr}', NUM, RED), ('Threshold source', f'=Summary!R{sr}', None, MUTED))):
         ws.cell(10, c, lab).font = F(b=True, sz=8, color=MUTED)
         v = ws.cell(11, c, val); v.font = F(b=True, sz=12, color=col); v.alignment = LEFT
+        ws.merge_cells(start_row=11, start_column=c, end_row=11, end_column=c + 2)   # room for big numbers
         if fmt: v.number_format = fmt
     LIM = '$I$11'
     # KPI cards

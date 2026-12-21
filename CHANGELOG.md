@@ -26,6 +26,11 @@ To get notified of new events, click **Watch → All Activity** at the top of th
   sheet (by alliance, by player with days over, and day by day), and the daily message now gives two
   lists to paste: the whole kingdom grouped by alliance, and your own alliance.
 - Shared settings: `config/alliance.example.json` gets an optional `sister_alliance`.
+
+**Examples readable on a phone**
+- The GitHub app shows Excel files as unreadable text. Each kit's README now shows **pictures of the
+  example Excel** (Bear Hunt, Mega Bear, Tech Contribution, Strongest Governor) and a direct link that
+  downloads the file in the phone's browser.
 - Skill ready to install: [`dist/kingshot-strongest-governor-report.zip`](dist/kingshot-strongest-governor-report.zip).
 
 **New event: [Tech Contribution](kits/tech-contribution/)**

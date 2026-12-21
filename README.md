@@ -36,7 +36,7 @@ days since August 2026, as of December 20, 2026); the odd cases found on the way
 |---|---|
 | 2026-12-21 | **New event: Strongest Governor** (daily PDF + Total and Cross-Kingdom PDFs + weekly Excel; kingdom-wide point-cap compliance by alliance) |
 | 2026-12-21 | **New event: Tech Contribution** (weekly Top 25 mail → PDF + cumulative Excel) |
-| 2026-12-21 | Bear Hunt: the PDF script creates its work folder by itself |
+| 2026-12-21 | Example Excels shown as pictures in every kit, readable on a phone |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

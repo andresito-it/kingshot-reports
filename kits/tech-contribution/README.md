@@ -11,6 +11,24 @@ Examples: a real weekly PDF with names and avatars hidden, watermarked
 ([`Tech_Contribution_example_watermarked.pdf`](examples/Tech_Contribution_example_watermarked.pdf)), and
 a sample Excel made from invented players ([`examples/`](examples/)).
 
+**On a phone?** The GitHub app shows an Excel file as unreadable text. Here is what the example
+Excel looks like:
+
+- Latest Ranking:
+
+  ![Latest Ranking](examples/previews/latest_ranking.png)
+
+- Hall of Fame:
+
+  ![Hall of Fame](examples/previews/hall_of_fame.png)
+
+- Streaks:
+
+  ![Streaks](examples/previews/streaks.png)
+
+To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
+the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Weekly_Alliance_Tech_Contribution_Nov23-29_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/tech-contribution/examples/Weekly_Alliance_Tech_Contribution_Nov23-29_2026%20%28example%29.xlsx).
+
 **Tested on real reports.** This kit comes from a workflow that has produced 18 weekly reports since
 August 2026 (as of December 21, 2026). The first months were made with earlier versions of the process;
 the scripts published here reproduce the latest real week exactly (same stitched page, same figures).

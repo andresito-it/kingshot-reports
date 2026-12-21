@@ -25,6 +25,24 @@ Examples: a real daily PDF with names and avatars hidden, watermarked
 ([`Strongest_Governor_example_watermarked.pdf`](examples/Strongest_Governor_example_watermarked.pdf)), and
 a sample Excel made from invented players and kingdoms ([`examples/`](examples/)).
 
+**On a phone?** The GitHub app shows an Excel file as unreadable text. Here is what the example
+Excel looks like:
+
+- Summary:
+
+  ![Summary](examples/previews/summary.png)
+
+- A day sheet (left part):
+
+  ![A day sheet (left part)](examples/previews/day.png)
+
+- Over the Cap:
+
+  ![Over the Cap](examples/previews/over_the_cap.png)
+
+To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
+the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Strongest_Governor_Week_14-20_December_Complete_Ranking (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/strongest-governor/examples/Strongest_Governor_Week_14-20_December_Complete_Ranking%20%28example%29.xlsx).
+
 **Tested on real reports.** This kit comes from a workflow that has produced the reports of 3 events
 (21 daily PDFs, 3 Total PDFs, 3 Cross-Kingdom PDFs and 3 weekly Excels) since October 2026 (as of
 December 21, 2026). The first events were made with earlier versions of the process; the scripts
