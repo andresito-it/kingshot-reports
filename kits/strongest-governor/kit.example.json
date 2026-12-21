@@ -1,0 +1,25 @@
+{
+  "_readme": "Settings that depend on YOUR cover and YOUR phone. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_mult": "Only if your kingdom has an item-saving cap rule: real cap = daily reward threshold x mult. null = no cap (the cap columns are left out). Copied into each week file.",
+  "mult": 3,
+  "_cover": "Pixels of YOUR cover template. ribbon = [centre_x, top_y, width]; banners = [centre_x, first_text_line_y, text_width] of each small banner, in the order of banner_order in the week file; own_banner = the same for your kingdom; scroll = [centre_x, y, max_width] of the date line.",
+  "cover": {
+    "template": "covers/cover_template.png",
+    "ribbons": {
+      "1": "covers/ribbons/day1.png", "2": "covers/ribbons/day2.png", "3": "covers/ribbons/day3.png",
+      "4": "covers/ribbons/day4.png", "5": "covers/ribbons/day5.png", "6": "covers/ribbons/day6.png",
+      "7": "covers/ribbons/day7.png", "total": "covers/ribbons/total.png", "final": "covers/ribbons/final.png"
+    },
+    "ribbon": [470, 120, 620],
+    "banners": [[90, 1144, 140], [250, 1144, 140], [390, 1144, 140], [550, 1144, 140], [690, 1144, 140]],
+    "own_banner": [470, 1620, 240],
+    "scroll": [470, 1918, 600],
+    "crown": "covers/crown.png",
+    "out_width": 1170
+  },
+  "_rows": "Optional. Only if your screenshots are not iPhone 1170 x 2532 and the cards are not found: see the header of rows.py.",
+  "rows": {
+    "bg": [252, 241, 230], "x": 1090, "card_min": 178, "card_max": 192, "pitch": 219,
+    "list_top": {"stage": 835, "total": 560, "cross": 560}, "list_bottom": 2213
+  }
+}

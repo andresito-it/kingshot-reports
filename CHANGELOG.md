@@ -4,6 +4,26 @@ What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
 ## 2026-12-21
+**New event: [Strongest Governor](kits/strongest-governor/)**
+- **Every day**: a PDF with your cover (date, kingdoms and their kings, the day's title ribbon) and the
+  stage's Kingdom Personal Ranking as one long, clean page (Top 100 + extra positions). Your own green row
+  is recoloured like the others.
+- **End of the event**: the Total Results PDF, the Cross-Kingdom PDF (kingdom ranking + personal ranking)
+  and a weekly Excel: Summary, one sheet per day, Final Results, Cross-Kingdom Personal, player / alliance
+  trackers, week rewards and notes.
+- **Points per action, daily targets and rewards are always asked** to you (the game's Tips, targets and
+  Rewards screens): they change with the age of the server, so nothing is fixed in the skill.
+- **Optional point cap**: some kingdoms agree to cap the points (threshold × 3, × 4…) to save items for
+  the KVK preparation. With a cap, everyone over it is flagged; without one, the cap columns are left out.
+- The cover is a template you make once, in steps (empty base, then each fixed part); the script writes
+  what changes every day. The method and prompts are in the kit's [covers guide](kits/strongest-governor/covers/README.md).
+- Lesson from real use: the Excel must go through `recalc.py` before delivering, or phone previews show
+  an empty Summary.
+- Comes from 3 real events since October 2026 (21 daily PDFs, 6 final PDFs, 3 Excels, as of December 21,
+  2026). The published scripts reproduce the latest real event (same daily page, same Excel figures).
+- Shared settings: `config/alliance.example.json` gets an optional `sister_alliance`.
+- Skill ready to install: [`dist/kingshot-strongest-governor-report.zip`](dist/kingshot-strongest-governor-report.zip).
+
 **New event: [Tech Contribution](kits/tech-contribution/)**
 - Weekly report of the **Alliance Tech Contribution mail** (the Top 25 the game sends every Monday):
   a PDF with your cover and the whole Top 25 as one stitched page, and a cumulative Excel with the latest

@@ -29,6 +29,12 @@
   "_names_sheet": "Names sheet in the Excels (every in-game name and its Player). \"auto\": kept when your names live in config/names.json, left out when you use the shared Player Names list (it would be a copy of it). true: always. false: never.",
   "names_sheet": "auto",
 
+  "_sister_alliance": "Optional (Strongest Governor and other kingdom rankings). A sister alliance of yours, shown in its own small table and in the over-limit counts. Tags are case-sensitive. null if none.",
+  "sister_alliance": {
+    "tag": "Exa",
+    "name": "Example Junior"
+  },
+
   "_languages": "reply_language = language Claude talks to you in; reports are always written in English.",
   "reply_language": "English",
 
