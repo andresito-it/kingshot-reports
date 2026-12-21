@@ -11,8 +11,8 @@ Examples: a real Bear PDF with names and avatars hidden, watermarked
 ([`Bear_Hunt_example_watermarked.pdf`](examples/Bear_Hunt_example_watermarked.pdf)), and a sample
 Excel made from invented players ([`examples/`](examples/)).
 
-**Tested on real reports.** This kit comes from a workflow in use since August 2026: 67 Bear Hunt days,
-176 bear PDFs, 67 cumulative Excels and 5 Mega Bears as of December 20, 2026. The cases that broke it on
+**Tested on real reports.** This kit comes from a workflow in use since August 2026: 68 Bear Hunt days,
+178 bear PDFs, 68 cumulative Excels and 5 Mega Bears as of December 20, 2026. The cases that broke it on
 the way (new screenshot sizes, players leaving mid-event, guests from other alliances) are handled, and
 listed in the [changelog](../../CHANGELOG.md).
 

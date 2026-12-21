@@ -275,7 +275,7 @@ def main(cfg):
                author='kingshot-reports by andresito-it', creator='kingshot-reports by andresito-it',
                subject='Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports')
     # 5) previews to check
-    wd = cfg.get('workdir', '/tmp'); t = int(C1 - DST_PITCH/2)
+    wd = cfg.get('workdir', '/tmp'); os.makedirs(wd, exist_ok=True); t = int(C1 - DST_PITCH/2)
     half = (N + 1)//2
     pv = Image.new('RGB', (1170, int(half*DST_PITCH/2) + 2), 'white')
     pv.paste(out.crop((0, t, 1170, t + int(half*DST_PITCH))).resize((585, int(half*DST_PITCH/2))), (0, 0))

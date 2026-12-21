@@ -10,7 +10,7 @@ number, checks that everything adds up to the in-game totals, and gives you back
   player, name changes and charts.
 
 Built and used every week by an alliance leader, then made generic so any alliance can use it.
-Bear Hunt comes from a workflow that has produced **176 real bear reports and 5 Mega Bears** (67 event
+Bear Hunt comes from a workflow that has produced **178 real bear reports and 5 Mega Bears** (68 event
 days since August 2026, as of December 20, 2026); the odd cases found on the way are in the
 [changelog](CHANGELOG.md).
 
@@ -31,9 +31,9 @@ days since August 2026, as of December 20, 2026); the odd cases found on the way
 
 | Date | |
 |---|---|
+| 2026-12-21 | Bear Hunt: the PDF script creates its work folder by itself |
 | 2026-12-20 | Bear Hunt: Mega Bear notes on their own sheet, optional Names sheet, more screenshot sizes, cleaner own row, players who left before the screenshots |
 | 2026-12-11 | Bear Hunt: guests from other alliances marked in the Excel, safety checks in the PDF, empty page templates |
-| 2026-12-04 | **Player Names** add-on (shared list of who is who) + optional MightPulse lookup |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

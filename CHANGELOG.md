@@ -3,6 +3,12 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-21
+**PDF**
+- `bear_pdf.py` stopped right at the end, when saving the preview images, if the `workdir` folder named
+  in the json did not exist yet (seen on a real Bear 1). It now creates the folder by itself.
+- Real-use figures updated: 178 bear PDFs over 68 event days as of December 20, 2026.
+
 ## 2026-12-20
 **Excel**
 - Mega Bear Hall of Fame: **new Notes sheet** with the notes of every event, newest first. The first
