@@ -11,9 +11,14 @@ kingdoms competing) into:
   daily targets, rewards), Final Results, Cross-Kingdom Personal, Player / alliance trackers, week
   rewards and notes.
 
+**A kingdom report.** Every governor of your kingdom's ranking is read, whatever their alliance, so the
+report is most useful to whoever follows a kingdom-wide rule: alliance leaders, a NAP chat between the
+alliances. Your own alliance is only highlighted, to check your members too.
+
 **Optional point cap.** Some kingdoms agree an item-saving rule (save items for the KVK preparation): a
 real point cap = the daily reward threshold × a multiplier (×3, ×4…). If yours does, everyone above it,
-even by 1 point, is flagged and you get your alliance's list ready to copy. If it doesn't, the cap
+even by 1 point, is flagged: an **Over the Cap** sheet by alliance, by player and by day, and two lists
+ready to paste every day (the whole kingdom grouped by alliance, and your alliance alone). If it doesn't, the cap
 columns and cards are simply left out.
 
 Examples: a real daily PDF with names and avatars hidden, watermarked
@@ -96,6 +101,7 @@ There are **no page templates** in this kit: the ranking pages are your screensh
 |---|---|
 | Summary | Day by day: stage, threshold, multiplier, real cap, #1 of the day, Top 100 total, #100 / #200 cut-offs, your alliance's players, points and share, players over the cap. Top 100 points by alliance per day, the kingdoms' final ranking, charts, Top 10 of the week and your alliance's Top 10. |
 | Day 1 … Day 7 | The stage's ranking (Top 100 + extra positions) with gap to #1, rank in alliance and, with a cap rule, % of the cap and "Over limit" / "Within"; points by alliance; your sister alliance and your own alliance's members; on the right, points per action (with speedup hours to reach the cap), the daily targets and the stage's ranking rewards. |
+| Over the Cap | Only with a cap rule. By alliance: players over the cap, times over, total excess and day by day; every player over the cap, most days first; and the full list day by day. Your alliance in gold. |
 | Final Results | Cross-Kingdom kingdom ranking, Top 10 + cut-offs of the personal ranking, your kingdom's governors in the Cross-Kingdom Top 100, and your kingdom's Total ranking with each player's days over the cap. |
 | Cross-Kingdom Personal | All the governors of the Cross-Kingdom Top 100 + cut-offs, Top 100 by kingdom and your kingdom by alliance. |
 | Player Tracker | Every player of your kingdom's daily rankings: points and rank per day, days listed, week points, best rank, days over the cap. |

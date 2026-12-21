@@ -678,6 +678,61 @@ for i, (k, v) in enumerate(notes):
     b = ws.cell(r, 3, v); b.font = F(sz=9, color=TXT); b.alignment = Alignment(wrap_text=True, vertical='top')
     ws.row_dimensions[r].height = 15 * max(1, len(v) // 120 + 1)
 
+# ------------------------------------------------------------------ Over the Cap (kingdom-wide compliance: who passed the real cap, by alliance)
+if CAP:
+    ws = wb.create_sheet('Over the Cap'); page(ws)
+    banner(ws, 'OVER THE CAP · KINGDOM-WIDE COMPLIANCE', f'Every governor of the daily Top 100 above the real cap (threshold × {MULT}), by alliance and by day · values', 2, 13)
+    widths(ws, {'A': 2, 'B': 8, 'C': 22, 'D': 11, 'E': 11, 'F': 14, **{L(c): 7 for c in range(7, 14)}, 'N': 3})
+    OV = []   # (day, rank, tag, name, points, cap, excess)
+    for d in DAYS:
+        if not d['thr']: continue
+        cap = d['thr'] * d['mult']
+        for rk, tg, nm, p in d['data']:
+            if rk <= 100 and p > cap: OV.append((d['n'], rk, tg, nm, p, cap, p - cap))
+    def tagfill(t): return LGOLD if t == TAG else None
+    # 1 · by alliance
+    section(ws, 5, 2, 13, 'BY ALLIANCE · WEEK (who passed the cap, how often and by how much)')
+    headers(ws, 6, 2, ['Tag', 'Alliance', 'Players\nover', 'Times\nover', 'Total\nexcess'] + [f'D{d["n"]}' for d in DAYS], 30)
+    tags = sorted({o[2] for o in OV}, key=lambda t: (-sum(1 for o in OV if o[2] == t), t))
+    for i, t in enumerate(tags):
+        r = 7 + i; f_ = tagfill(t); mine = [o for o in OV if o[2] == t]
+        put(ws, r, 2, t, align=CENTER, bold=True, f=f_); put(ws, r, 3, ALLIANCES.get(t, '?'), f=f_)
+        put(ws, r, 4, len({o[3] for o in mine}), align=CENTER, f=f_); put(ws, r, 5, len(mine), align=CENTER, bold=True, color=RED, f=f_)
+        put(ws, r, 6, sum(o[6] for o in mine), NUM, f=f_)
+        for j, d in enumerate(DAYS):
+            put(ws, r, 7 + j, sum(1 for o in mine if o[0] == d['n']) or '', align=CENTER, f=f_)
+    r = 7 + len(tags)
+    put(ws, r, 2, 'TOTAL', bold=True, f=HEAD); put(ws, r, 3, '', f=HEAD)
+    put(ws, r, 4, len({(o[2], o[3]) for o in OV}), align=CENTER, bold=True, f=HEAD); put(ws, r, 5, len(OV), align=CENTER, bold=True, f=HEAD)
+    put(ws, r, 6, sum(o[6] for o in OV), NUM, bold=True, f=HEAD)
+    for j, d in enumerate(DAYS): put(ws, r, 7 + j, sum(1 for o in OV if o[0] == d['n']) or '', align=CENTER, bold=True, f=HEAD)
+    # 2 · repeat offenders
+    r0 = r + 3
+    section(ws, r0, 2, 13, 'PLAYERS OVER THE CAP · most days first')
+    headers(ws, r0 + 1, 2, ['Tag', 'Player', 'Days\nover', 'Total\nexcess', 'Worst day\n(excess)'] + [f'D{d["n"]}' for d in DAYS], 30)
+    pl = {}
+    for o in OV: pl.setdefault((o[2], o[3]), []).append(o)
+    keys = sorted(pl, key=lambda k: (-len(pl[k]), -sum(o[6] for o in pl[k])))
+    for i, k in enumerate(keys):
+        r = r0 + 2 + i; f_ = tagfill(k[0]); os_ = pl[k]; w = max(os_, key=lambda o: o[6])
+        put(ws, r, 2, k[0], align=CENTER, f=f_); put(ws, r, 3, k[1], f=f_)
+        put(ws, r, 4, len(os_), align=CENTER, bold=True, color=RED if len(os_) > 1 else TXT, f=f_)
+        put(ws, r, 5, sum(o[6] for o in os_), NUM, f=f_); put(ws, r, 6, f'Day {w[0]} (+{w[6]:,})', align=CENTER, f=f_)
+        for j, d in enumerate(DAYS):
+            put(ws, r, 7 + j, '●' if any(o[0] == d['n'] for o in os_) else '', align=CENTER, color=RED, f=f_)
+    # 3 · day by day
+    r1 = r0 + 3 + len(keys) + 1
+    section(ws, r1, 2, 8, 'DAY BY DAY · every governor over the cap')
+    headers(ws, r1 + 1, 2, ['Day', 'Player', 'Tag', 'Rank', 'Points', 'Real cap', 'Excess'])
+    for i, o in enumerate(sorted(OV, key=lambda o: (o[0], o[2] != TAG, o[2], o[1]))):
+        r = r1 + 2 + i; f_ = tagfill(o[2])
+        put(ws, r, 2, f'Day {o[0]}', align=CENTER, f=f_); put(ws, r, 3, o[3], f=f_); put(ws, r, 4, o[2], align=CENTER, f=f_)
+        put(ws, r, 5, o[1], align=CENTER, f=f_); put(ws, r, 6, o[4], NUM, f=f_); put(ws, r, 7, o[5], NUM, f=f_); put(ws, r, 8, o[6], NUM, bold=True, color=RED, f=f_)
+    if not OV:
+        put(ws, 7, 2, 'Nobody passed the cap this week.', italic=True, color=MUTED)
+    ws.cell(r1 + 3 + len(OV), 2, 'Your alliance in gold. Only the daily Top 100 is checked (extra positions such as #200 are below every cap).').font = F(i=True, sz=8, color=MUTED)
+    ws.freeze_panes = 'A5'
+
 # ------------------------------------------------------------------ fill in the alliance tokens (§TAG§ ...) everywhere
 TOK = {'§TAG§': TAG, '§SIS§': SIS, '§SISN§': SISN.upper(), '§AN§': AN, '§KD§': str(KD)}
 def sub(s):
@@ -733,6 +788,7 @@ if not CAP:
         if str(fr.cell(r, 2).value or '').startswith('Days over limit'): fr.cell(r, 2).value = None
 TR = f'{TAG} Tracker'
 _order = ['Summary'] + [f'Day {d["n"]}' for d in DAYS] + ['Final Results', 'Cross-Kingdom Personal', 'Player Tracker', TR, 'Alliance Tracker', 'Week Rewards & Info', 'Notes & Sources']
+if CAP: _order.insert(_order.index('Final Results'), 'Over the Cap')
 wb._sheets = [wb[x] for x in _order]
 wb.active = 0
 CREDIT = 'kingshot-reports by andresito-it'

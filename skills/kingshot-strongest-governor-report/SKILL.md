@@ -12,12 +12,17 @@ governor of the kingdom earns points; each day has a personal-reward threshold a
    one long, tidy page (Top 100 + extra positions such as #200).
 2. **End of the event**: the **Total Results** PDF (Total tab of your kingdom), the **Cross-Kingdom**
    PDF (Kingdom ranking page + Personal ranking page) and the **weekly Excel** (Summary, one sheet per
-   day, Final Results, Cross-Kingdom Personal, trackers, rewards, notes).
+   day, Over the Cap, Final Results, Cross-Kingdom Personal, trackers, rewards, notes).
 
 **Point cap (optional).** Some kingdoms agree an item-saving rule (save items for the KVK
 preparation): a real point cap = the personal-reward threshold × a multiplier (×3, ×4…), and the report
 flags everyone over it, even by 1 point. Many kingdoms have no such rule: then `"mult"` is `null` and
 every cap column, card and message is left out. Never assume a cap: ask at setup.
+
+This is a **kingdom** report, not an alliance one: every governor of the kingdom's ranking is read, and
+the cap is checked for all the alliances. It is most useful to whoever follows the kingdom's rule (the
+alliance leaders, a NAP chat). The user's own alliance is only highlighted, so they can also check
+their own members.
 
 Talk to the user in the `reply_language` of `config/alliance.json`. Reports are always in English.
 Keep messages short. Deliver files loose (never zipped).
@@ -91,8 +96,10 @@ The user sends the screenshots of **Kingdom Personal Ranking → Stage tab** of 
    (ask the user for the **Cross-Kingdom → Kingdom** screenshot when the kings change).
 7. **PDF**: `python3 SKILL/scripts/make_pdf.py "<name>.pdf" cover.png page.png`.
    Name: `Strongest_Governor_Day_N_<Weekday>_<Month>_<D>_<YYYY> (<Stage>).pdf`.
-8. **Message**: threshold, #1 of the day, #100 / #200 cut-offs and, only with a cap rule, the real cap
-   and who is over it (the user's alliance as an easy-to-copy list). The Excel is only delivered at the end.
+8. **Message**: threshold, #1 of the day, #100 / #200 cut-offs and, only with a cap rule, two
+   easy-to-copy code blocks: the **whole kingdom grouped by alliance** (for the kingdom / NAP chat, e.g.
+   `[ABC] 3: Name1 (+120,000), Name2 (+45,000)` per alliance, most offenders first) and **the user's own
+   alliance** alone (name and excess, one per line). The Excel is only delivered at the end.
 9. **Save** the week file to the kit.
 
 ## End of the event
@@ -116,7 +123,8 @@ The user sends Day 7, the **Total** tab (Top 100 + extra positions such as #200,
   **Always run `recalc.py` and deliver that file**: without it phone previews (Discord, WhatsApp, Files)
   show an empty Summary. It must print `errors: none` and `fonts: {'Calibri'}`. Look at the Summary, one
   Day sheet and Final Results (render to PDF with LibreOffice) before delivering.
-- Message: your kingdom's place in the kingdom ranking, the Total #1, the user's rank only if asked,
+- Message: the week's **Over the Cap** summary as a code block (per alliance: players and times over;
+  then the user's alliance, player by player with days over), your kingdom's place in the kingdom ranking, the Total #1, the user's rank only if asked,
   how many of your kingdom's governors are in the Cross-Kingdom Top 100.
 
 ## Notes

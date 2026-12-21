@@ -21,6 +21,10 @@ To get notified of new events, click **Watch → All Activity** at the top of th
   an empty Summary.
 - Comes from 3 real events since October 2026 (21 daily PDFs, 6 final PDFs, 3 Excels, as of December 21,
   2026). The published scripts reproduce the latest real event (same daily page, same Excel figures).
+- **A kingdom report, not an alliance one** (pointed out right after publishing): the cap is checked for
+  every alliance of the kingdom, which is what alliance leaders and a NAP chat need. New **Over the Cap**
+  sheet (by alliance, by player with days over, and day by day), and the daily message now gives two
+  lists to paste: the whole kingdom grouped by alliance, and your own alliance.
 - Shared settings: `config/alliance.example.json` gets an optional `sister_alliance`.
 - Skill ready to install: [`dist/kingshot-strongest-governor-report.zip`](dist/kingshot-strongest-governor-report.zip).
 

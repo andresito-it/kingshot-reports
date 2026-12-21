@@ -26,7 +26,7 @@ days since August 2026, as of December 20, 2026); the odd cases found on the way
 |---|---|---|
 | [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel. Also the server-wide **Mega Bear**: PDF + Hall of Fame Excel | ✅ Available |
 | [Tech Contribution](kits/tech-contribution/) | Weekly PDF with the Top 25 of the Alliance Tech Contribution mail + cumulative Excel (Hall of Fame, streaks, charts, history) | ✅ Available |
-| [Strongest Governor](kits/strongest-governor/) | One PDF per day (cover with kingdoms and kings + the stage's Kingdom Personal Ranking as one page), Total and Cross-Kingdom PDFs, weekly Excel (days, trackers, alliances, rewards, optional point cap) | ✅ Available |
+| [Strongest Governor](kits/strongest-governor/) | One PDF per day (cover with kingdoms and kings + the stage's Kingdom Personal Ranking as one page), Total and Cross-Kingdom PDFs, weekly Excel for the whole kingdom (days, trackers, alliances, rewards, optional point cap with compliance by alliance) | ✅ Available |
 | [Player Names](kits/player-names/) *(support add-on)* | One shared list of who is who for every report: fixed name per person, all the names they have used, farms, Game ID. Optional MightPulse lookup | ✅ Available · recommended with more than one event |
 | More events (KVK, Alliance Brawl, Alliance Mobilization, Swordland, Tri-Alliance Clash…) | — | 🔜 Coming one by one |
 
@@ -34,7 +34,7 @@ days since August 2026, as of December 20, 2026); the odd cases found on the way
 
 | Date | |
 |---|---|
-| 2026-12-21 | **New event: Strongest Governor** (daily PDF + Total and Cross-Kingdom PDFs + weekly Excel) |
+| 2026-12-21 | **New event: Strongest Governor** (daily PDF + Total and Cross-Kingdom PDFs + weekly Excel; kingdom-wide point-cap compliance by alliance) |
 | 2026-12-21 | **New event: Tech Contribution** (weekly Top 25 mail → PDF + cumulative Excel) |
 | 2026-12-21 | Bear Hunt: the PDF script creates its work folder by itself |
 
