@@ -4,7 +4,20 @@ What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
 ## 2026-12-21
-**PDF**
+**New event: [Tech Contribution](kits/tech-contribution/)**
+- Weekly report of the **Alliance Tech Contribution mail** (the Top 25 the game sends every Monday):
+  a PDF with your cover and the whole Top 25 as one stitched page, and a cumulative Excel with the latest
+  ranking, Hall of Fame, streaks, charts, a summary of every week and the history of ranks and points.
+- One command per week (`run_week.py`): it checks the data (points from high to low, multiples of 120,
+  nobody twice), saves the week in your history and builds both files. A week that is not comparable can
+  be marked as **not counted**: it gets its own sheet and stays out of the statistics.
+- Works with the shared [Player Names](kits/player-names/) list or with `config/names.json`; the Names
+  sheet is optional, as in Bear Hunt.
+- Comes from 18 real weekly reports since August 2026 (as of December 21, 2026). The published scripts
+  reproduce the latest real week exactly: same stitched page, same figures.
+- Skill ready to install: [`dist/kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip).
+
+**Bear Hunt PDF**
 - `bear_pdf.py` stopped right at the end, when saving the preview images, if the `workdir` folder named
   in the json did not exist yet (seen on a real Bear 1). It now creates the folder by itself.
 - Real-use figures updated: 178 bear PDFs over 68 event days as of December 20, 2026.

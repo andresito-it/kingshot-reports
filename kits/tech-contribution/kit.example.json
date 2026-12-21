@@ -1,0 +1,16 @@
+{
+  "_readme": "Settings that depend on YOUR cover and YOUR phone. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_cover_stamp": "Where the week is written on the cover, in pixels of your cover image: centre (cx, cy) and text width.",
+  "cover_stamp": {
+    "cx": 836,
+    "cy": 830,
+    "width": 560
+  },
+  "_file_prefix": "Start of every file name, e.g. Weekly_Alliance_Tech_Contribution_Dec7-13_2026.pdf",
+  "file_prefix": "Weekly_Alliance_Tech_Contribution",
+  "_mail": "Optional. zones = top,bottom,arrow_top,arrow_bottom of the mail screenshots (see mail_stitch.py); crop = rows cut off the top and bottom of the strip for the PDF page. Leave it out for iPhone 1170 x 2532.",
+  "mail": {
+    "zones": [290, 2300, 1210, 1365],
+    "crop": [450, 57]
+  }
+}

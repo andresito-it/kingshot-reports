@@ -1,0 +1,9 @@
+{
+  "_readme": "Example of the week.json Claude writes for run_week.py. Fields starting with _ are comments.",
+  "kit": "/home/claude/kit",
+  "start": "2026-11-23",
+  "shots": ["mail_1.png", "mail_2.png", "mail_3.png", "mail_4.png", "mail_5.png", "mail_6.png"],
+  "top": [["Snow·Rider", 228120], ["Quill", 214560], ["MariGOLDen", 203400]],
+  "_top": "...25 rows in the real file, in the order of the mail",
+  "names": {"Snow·Rider": "Rider", "MariGOLDen": "Marigold"}
+}

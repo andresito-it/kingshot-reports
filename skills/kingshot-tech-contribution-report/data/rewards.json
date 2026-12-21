@@ -1,0 +1,11 @@
+{
+  "_readme": "Rewards of the weekly Alliance Tech Contribution ranking mail (Top 25), as shown in the game. Each entry: ranks from..to, gems, coins. Change it here if the game changes them.",
+  "rewards": [
+    {"from": 1, "to": 1, "gems": 1500, "coins": 10000},
+    {"from": 2, "to": 2, "gems": 1000, "coins": 5000},
+    {"from": 3, "to": 3, "gems": 500, "coins": 2500},
+    {"from": 4, "to": 25, "gems": 250, "coins": 2500}
+  ],
+  "_points_step": "Every tech contribution is worth a fixed number of points, so weekly totals are multiples of this number. A total that is not a multiple is almost always a misread digit. 0 = no check.",
+  "points_step": 120
+}

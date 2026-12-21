@@ -9,3 +9,5 @@ kits/*/templates/*.png
 __pycache__/
 *.pyc
 .DS_Store
+kits/*/history/week_*.json
+kits/*/covers/cover_*.jpg
