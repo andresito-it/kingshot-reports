@@ -10,8 +10,8 @@ number, checks that everything adds up to the in-game totals, and gives you back
   player, name changes and charts.
 
 Built and used every week by an alliance leader, then made generic so any alliance can use it.
-Bear Hunt comes from a workflow that has produced **178 real bear reports and 5 Mega Bears** (68 event
-days since August 2026, as of December 20, 2026); the odd cases found on the way are in the
+Bear Hunt comes from a workflow that has produced **181 real bear reports and 5 Mega Bears** (69 event
+days since August 2026, as of December 22, 2026); the odd cases found on the way are in the
 [changelog](CHANGELOG.md). Tech Contribution comes from **18 real weekly reports** since August 2026, and Strongest Governor from
 **3 real events** (21 daily PDFs, 6 final PDFs and 3 Excels) since October 2026 (as of December 21, 2026).
 
@@ -34,9 +34,9 @@ days since August 2026, as of December 20, 2026); the odd cases found on the way
 
 | Date | |
 |---|---|
+| 2026-12-22 | Bear Hunt Excel: a player who changed name no longer gets two rows (`--names`) |
 | 2026-12-21 | **New event: Strongest Governor** (daily PDF + Total and Cross-Kingdom PDFs + weekly Excel; kingdom-wide point-cap compliance by alliance) |
 | 2026-12-21 | **New event: Tech Contribution** (weekly Top 25 mail → PDF + cumulative Excel) |
-| 2026-12-21 | Example Excels shown as pictures in every kit, readable on a phone |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

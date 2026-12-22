@@ -3,6 +3,17 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-22
+**Bear Hunt Excel**
+- In a real report, one person had two rows in the history because earlier events were saved under an old
+  name. `build_excel.py` has a new option, `--names`, that shows every old label under today's Player while
+  building, so attendance and totals stay together. It prints what it changed and never touches your
+  history files; if both names have damage in the same bear it stops, because they are two accounts.
+- The skill now passes `--names` every time, with `config/names.json` or with the shared
+  [Player Names](kits/player-names/) list. Skill to install again:
+  [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip).
+- Real-use figures updated: 181 bear PDFs over 69 event days as of December 22, 2026.
+
 ## 2026-12-21
 **New event: [Strongest Governor](kits/strongest-governor/)**
 - **Every day**: a PDF with your cover (date, kingdoms and their kings, the day's title ribbon) and the

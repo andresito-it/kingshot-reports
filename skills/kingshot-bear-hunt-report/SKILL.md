@@ -106,11 +106,18 @@ The mail and the ranking screenshots can come from different phones.
 ```
 python3 SKILL/scripts/build_excel.py --config /home/claude/kit/config/alliance.json \
         --history /home/claude/kit/history --tiers SKILL/data/tier_rewards.json \
+        --names /home/claude/kit/config/names.json \
         --out "/mnt/user-data/outputs/Bear_Hunt_Event_<Weekday>_<Month>_<DD>_<YYYY>.xlsx"
 python3 SKILL/scripts/recalc.py "/mnt/user-data/outputs/Bear_Hunt_Event_<...>.xlsx"
 ```
 `recalc.py` must print `errors: none` and `fonts: {'Calibri'}`. The Excel is rebuilt from the whole
 history: to fix anything, correct the history JSON and run again.
+
+**Always pass `--names`**, so a person saved under an old label does not end up with two rows. With
+`config/names.json`, pass that file. With the Player Names list, make the file first (it is only for the
+script, do not save it to the kit): `python3 <player-names skill>/scripts/players.py map players.csv /tmp/names.json`.
+The script prints each old label it replaced: tell the user in one line. If it stops with "a Player appears
+twice", both names have damage in the same bear, so they are two accounts: ask the user.
 
 **Names sheet, yes or no** (`"names_sheet"` in `config/alliance.json`: `"auto"`, `true` or `false`; this
 also applies to the Mega Bear Excel). `"auto"` (or no key): keep the sheet when the names live in

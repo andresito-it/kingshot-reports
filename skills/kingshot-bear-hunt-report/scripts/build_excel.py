@@ -2,7 +2,8 @@
 
 usage:
     python3 build_excel.py --config <kit>/config/alliance.json --history <kit>/history \
-                           --tiers <skill>/data/tier_rewards.json --out Bear_Hunt_Event_<...>.xlsx
+                           --tiers <skill>/data/tier_rewards.json --out Bear_Hunt_Event_<...>.xlsx \
+                           --names <kit>/config/names.json
     python3 recalc.py Bear_Hunt_Event_<...>.xlsx          # fills in formula results + Calibri check
 
 Why rebuild instead of editing last time's Excel?
@@ -26,6 +27,10 @@ History file format (history/day_YYYY-MM-DD.json), one per event day:
   },
   "notes": [{"bear": "Bear 1", "type": "Incident", "note": "..."}]          # optional
 }
+--names (recommended): {"players": {"in-game or old name": "Player"}}. If the history still shows a person under an
+old label, that label is replaced by today's Player while building, so one person never gets two rows. It prints
+every label it changed; the history files are not touched. If both labels have damage in the same bear, it stops.
+
 A day can contain 1, 2 or 3 bears. Players with 0 damage / unranked are never listed.
 
 Guests: a player from ANOTHER alliance who joins your bear for a day (because they could not do their own)
@@ -101,8 +106,17 @@ def widths(ws, w):
 
 
 # ---------------------------------------------------------------- data
-def load(history_dir):
-    days = []
+def old_labels(names_file):
+    """Old label -> today's Player, from names.json. A name that is itself a Player is never replaced."""
+    if not names_file:
+        return {}
+    m = json.load(open(names_file, encoding='utf-8')).get('players', {})
+    current = set(m.values())
+    return {k: v for k, v in m.items() if k != v and k not in current}
+
+
+def load(history_dir, renames=None):
+    days = []; renames = renames or {}; changed = {}
     for f in sorted(glob.glob(os.path.join(history_dir, 'day_*.json'))):
         d = json.load(open(f, encoding='utf-8'))
         d['_date'] = datetime.date.fromisoformat(d['date'])
@@ -111,10 +125,17 @@ def load(history_dir):
             exc = int(v['excluded']['damage']) if v.get('excluded') else 0
             assert s - exc == int(v['mail_total']), \
                 f"{os.path.basename(f)} Bear {b}: players add up to {s - exc:,} but the mail says {int(v['mail_total']):,}"
+            for p in v['players']:
+                if p[1] in renames:
+                    changed[p[1]] = changed.get(p[1], 0) + 1; p[1] = renames[p[1]]
+            if v.get('excluded') and v['excluded'].get('player') in renames:
+                v['excluded']['player'] = renames[v['excluded']['player']]
             names = [p[1] for p in v['players']]
             assert len(names) == len(set(names)), f"{os.path.basename(f)} Bear {b}: a Player appears twice"
         days.append(d)
     assert days, 'no history files found'
+    for old, n in sorted(changed.items()):
+        print(f'old label in the history: {old} -> {renames[old]} ({n} results)')
     days.sort(key=lambda d: d['_date'])
     return days
 
@@ -124,13 +145,14 @@ def main():
     ap.add_argument('--config', required=True); ap.add_argument('--history', required=True)
     ap.add_argument('--tiers', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--no-names-sheet', action='store_true', help='leave the Names sheet out (names kept in the Player Names list)')
+    ap.add_argument('--names', help='names.json: people under an old label in the history are shown under their Player')
     a = ap.parse_args(); NO_NAMES = a.no_names_sheet
     cfg = json.load(open(a.config, encoding='utf-8'))
     TAG = cfg['alliance']['tag']; ANAME = cfg['alliance']['name']; KD = cfg['alliance'].get('kingdom')
     FARM = cfg.get('farm_alliance') or None
     FTAG = FARM['tag'] if FARM else None
     TRAPS = cfg.get('traps', {"1": "Capped", "2": "Capped", "3": "FFA"})
-    days = load(a.history)
+    days = load(a.history, old_labels(a.names))
 
     # per bear: ordered list of (date, bear data)
     EV = {b: [(d['_date'], d['bears'][str(b)]) for d in days if str(b) in d['bears']] for b in (1, 2, 3)}
