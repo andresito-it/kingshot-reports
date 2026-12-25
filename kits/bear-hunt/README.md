@@ -190,3 +190,6 @@ so there is nothing to install on your side. To run them on your own computer yo
 `pip install pytesseract` + Tesseract OCR, for the check that reads each row's rank number in the PDF
 (without it the PDF is built the same, only that check is skipped), and `pip install opencv-python-headless`,
 only for rebuilding the row of a player who is missing from the ranking.
+
+Screenshots tested: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340; ranking screenshots also
+1182 × 2576 and 750 × 1334, mail also 1320 × 2868. Other sizes can be added.

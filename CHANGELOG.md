@@ -14,6 +14,7 @@ To get notified of new events, click **Watch → All Activity** at the top of th
   - Known limits: only iPhone 1170 × 2532 screens, and a recording with two passes may need still frames.
   - Coming later: rebuilding a building that nobody captured on screen from its battle report.
 - Real-use figures updated: Bear Hunt, 184 bear reports in 70 event days.
+- Shorter main page: the details of each event (real-use figures, screen sizes, setup phrase) are now only on its own page.
 
 ## 2026-12-22
 **Bear Hunt Excel**
