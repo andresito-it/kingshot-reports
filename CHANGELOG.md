@@ -3,6 +3,18 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-25
+
+- **New event: [Sanctuary & Fortress](kits/sanc-fort/)**, version 1. One PDF per captured building (garrison and
+  rally side by side, plus the Contribution Ranking) and one Excel per day with every building.
+  - Works from a **screen recording** or from **screenshots**; removes the iPhone floating button, the
+    countdowns and the captain's "−" buttons.
+  - Troops are checked against the totals of the game before the Excel is written.
+  - Join rules (first heroes, formation, full march) are optional and set by each alliance.
+  - Known limits: only iPhone 1170 × 2532 screens, and a recording with two passes may need still frames.
+  - Coming later: rebuilding a building that nobody captured on screen from its battle report.
+- Real-use figures updated: Bear Hunt, 184 bear reports in 70 event days.
+
 ## 2026-12-22
 **Bear Hunt Excel**
 - In a real report, one person had two rows in the history because earlier events were saved under an old

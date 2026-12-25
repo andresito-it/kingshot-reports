@@ -1,0 +1,1225 @@
+{
+ "date": "2026-11-27",
+ "sources": "garrison and rally screenshots, Contribution Ranking, battle report (Fortress No. 1)",
+ "names": {
+  "IronFox": "IronFox",
+  "Luna·Turkey": "LunaVale",
+  "Koda the Pilgrim": "Koda",
+  "Pixel": "Pixel"
+ },
+ "buildings": [
+  {
+   "name": "Sanctuary 3",
+   "power": 79220170,
+   "capacity": 1050000,
+   "squad": 803450,
+   "rally": {
+    "captain": "IronFox",
+    "coords": "X:412, Y:388",
+    "team": "12/15",
+    "sent": 803500
+   },
+   "players": [
+    {
+     "player": "IronFox",
+     "leader": true,
+     "heroes": [
+      "Amane",
+      "Petra",
+      "Alcar"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       34996
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "LunaVale",
+     "leader": false,
+     "heroes": [
+      "Amane"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34998
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Bramble",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34994
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Koda",
+     "leader": false,
+     "heroes": [
+      "Chenko"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34996
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "NightOwl",
+     "leader": false,
+     "heroes": [],
+     "hero_levels": "-/-/-",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       34994
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Saffron",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       41997
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       42000
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Tundra",
+     "leader": false,
+     "heroes": [
+      "Chenko",
+      "Zoe",
+      "Gordon"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34998
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Pixel",
+     "leader": false,
+     "heroes": [
+      "Gordon"
+     ],
+     "hero_levels": "78/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34997
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Marlowe",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo",
+      "Howard",
+      "Jaeger"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       34994
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Juniper",
+     "leader": false,
+     "heroes": [
+      "Chenko"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       30998
+      ],
+      [
+       "Apex Cavalry",
+       12400
+      ],
+      [
+       "Apex Archer",
+       18600
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       31000
+      ],
+      [
+       "Apex Cavalry",
+       12400
+      ],
+      [
+       "Apex Archer",
+       18600
+      ]
+     ]
+    },
+    {
+     "player": "Echo7",
+     "leader": false,
+     "heroes": [
+      "Amane"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       20494
+      ],
+      [
+       "Hardy Cavalry",
+       9000
+      ],
+      [
+       "Hardy Archer",
+       12000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       20500
+      ],
+      [
+       "Hardy Cavalry",
+       9000
+      ],
+      [
+       "Hardy Archer",
+       12000
+      ]
+     ]
+    },
+    {
+     "player": "Thistle",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo",
+      "Howard",
+      "Diana"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Apex Infantry",
+       41994
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       42000
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    }
+   ],
+   "contribution": {
+    "LunaVale": [
+     1,
+     2401113
+    ],
+    "Tundra": [
+     2,
+     2365546
+    ],
+    "Marlowe": [
+     3,
+     2168544
+    ],
+    "Thistle": [
+     4,
+     2140105
+    ],
+    "Juniper": [
+     5,
+     1963351
+    ],
+    "Saffron": [
+     6,
+     1939124
+    ],
+    "Bramble": [
+     7,
+     1923271
+    ],
+    "Pixel": [
+     8,
+     1831810
+    ],
+    "Koda": [
+     9,
+     1801174
+    ],
+    "NightOwl": [
+     10,
+     1778945
+    ],
+    "IronFox": [
+     11,
+     1719129
+    ],
+    "Echo7": [
+     12,
+     1181453
+    ]
+   },
+   "contribution_joined_after": [
+    [
+     13,
+     "Harbor",
+     412300
+    ]
+   ]
+  },
+  {
+   "name": "Fortress No. 1",
+   "power": 86060249,
+   "capacity": 1120000,
+   "squad": 872822,
+   "rally": {
+    "captain": "LunaVale",
+    "coords": "X:640, Y:771",
+    "team": "13/15",
+    "sent": 873500
+   },
+   "players": [
+    {
+     "player": "LunaVale",
+     "leader": true,
+     "heroes": [
+      "Amane",
+      "Petra",
+      "Alcar"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       34966
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Bolt",
+     "leader": false,
+     "heroes": [
+      "Amane"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34931
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Wren",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo",
+      "Helga",
+      "Hilde"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34939
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Quartz",
+     "leader": false,
+     "heroes": [
+      "Chenko",
+      "Helga",
+      "Fahd"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34933
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Sable",
+     "leader": false,
+     "heroes": [],
+     "hero_levels": "-/-/-",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       34955
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Otter",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       41959
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       42000
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Maple",
+     "leader": false,
+     "heroes": [
+      "Chenko",
+      "Petra"
+     ],
+     "hero_levels": "80/80/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34965
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Rook",
+     "leader": false,
+     "heroes": [
+      "Gordon"
+     ],
+     "hero_levels": "78/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34939
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Cinder",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo",
+      "Jaeger"
+     ],
+     "hero_levels": "80/80/-",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       30942
+      ],
+      [
+       "Apex Cavalry",
+       12400
+      ],
+      [
+       "Apex Archer",
+       18600
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       31000
+      ],
+      [
+       "Apex Cavalry",
+       12400
+      ],
+      [
+       "Apex Archer",
+       18600
+      ]
+     ]
+    },
+    {
+     "player": "Harbor",
+     "leader": false,
+     "heroes": [
+      "Chenko"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Apex Infantry",
+       20466
+      ],
+      [
+       "Hardy Cavalry",
+       9000
+      ],
+      [
+       "Hardy Archer",
+       12000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       20500
+      ],
+      [
+       "Hardy Cavalry",
+       9000
+      ],
+      [
+       "Hardy Archer",
+       12000
+      ]
+     ]
+    },
+    {
+     "player": "IronFox",
+     "leader": false,
+     "heroes": [
+      "Amane",
+      "Quinn",
+      "Helga"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Apex Infantry",
+       34938
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Koda",
+     "leader": false,
+     "heroes": [
+      "Yeonwoo",
+      "Zoe",
+      "Howard"
+     ],
+     "hero_levels": "80/80/80",
+     "garrison": [
+      [
+       "Apex Infantry",
+       41961
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Apex Infantry",
+       42000
+      ],
+      [
+       "Apex Cavalry",
+       7000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    },
+    {
+     "player": "Saffron",
+     "leader": false,
+     "heroes": [
+      "Chenko"
+     ],
+     "hero_levels": "80/-/-",
+     "garrison": [
+      [
+       "Truegold Infantry",
+       34928
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ],
+     "rally": [
+      [
+       "Truegold Infantry",
+       35000
+      ],
+      [
+       "Apex Cavalry",
+       14000
+      ],
+      [
+       "Apex Archer",
+       21000
+      ]
+     ]
+    }
+   ],
+   "contribution": {
+    "Wren": [
+     1,
+     2415401
+    ],
+    "LunaVale": [
+     2,
+     2322239
+    ],
+    "Sable": [
+     3,
+     2264048
+    ],
+    "Koda": [
+     4,
+     2237887
+    ],
+    "Otter": [
+     5,
+     2179270
+    ],
+    "Maple": [
+     6,
+     2167111
+    ],
+    "Bolt": [
+     7,
+     2161341
+    ],
+    "Cinder": [
+     8,
+     2112936
+    ],
+    "IronFox": [
+     9,
+     2078242
+    ],
+    "Rook": [
+     10,
+     2063212
+    ],
+    "Quartz": [
+     11,
+     1943547
+    ],
+    "Saffron": [
+     12,
+     1730962
+    ],
+    "Harbor": [
+     13,
+     1466451
+    ]
+   },
+   "contribution_joined_after": [],
+   "battle": {
+    "time_utc": "12:04",
+    "captain": "LunaVale",
+    "opponent": "Rebels",
+    "result": "Victory",
+    "troops_sent": 873500,
+    "enemy_squad": 345000,
+    "injured": 222,
+    "lightly_injured": 456,
+    "survivors": 872822,
+    "enemy_injured": 121000,
+    "enemy_lightly_injured": 224000,
+    "power_lost": 21018,
+    "enemy_power_lost": 14490000,
+    "players": [
+     [
+      "LunaVale",
+      70000,
+      9704,
+      11,
+      23,
+      69966,
+      1054
+     ],
+     [
+      "Bolt",
+      70000,
+      9696,
+      23,
+      46,
+      69931,
+      2139
+     ],
+     [
+      "Wren",
+      70000,
+      9696,
+      20,
+      41,
+      69939,
+      1891
+     ],
+     [
+      "Quartz",
+      70000,
+      9696,
+      22,
+      45,
+      69933,
+      2077
+     ],
+     [
+      "Sable",
+      70000,
+      9696,
+      15,
+      30,
+      69955,
+      1395
+     ],
+     [
+      "Otter",
+      70000,
+      9696,
+      13,
+      28,
+      69959,
+      1271
+     ],
+     [
+      "Maple",
+      70000,
+      9696,
+      11,
+      24,
+      69965,
+      1085
+     ],
+     [
+      "Rook",
+      70000,
+      9696,
+      20,
+      41,
+      69939,
+      1891
+     ],
+     [
+      "Cinder",
+      62000,
+      8588,
+      19,
+      39,
+      61942,
+      1798
+     ],
+     [
+      "Harbor",
+      41500,
+      5748,
+      11,
+      23,
+      41466,
+      1054
+     ],
+     [
+      "IronFox",
+      70000,
+      9696,
+      20,
+      42,
+      69938,
+      1922
+     ],
+     [
+      "Koda",
+      70000,
+      9696,
+      13,
+      26,
+      69961,
+      1209
+     ],
+     [
+      "Saffron",
+      70000,
+      9696,
+      24,
+      48,
+      69928,
+      2232
+     ]
+    ]
+   }
+  }
+ ],
+ "highlights": [
+  [
+   "Today",
+   [
+    "2 buildings captured with 1,676,272 troops garrisoned.",
+    "4 players are in both buildings: IronFox, LunaVale, Koda, Saffron."
+   ]
+  ],
+  [
+   "Sanctuary 3",
+   [
+    "12 of 15 governors; the rebels hurt only 50 troops.",
+    "Pixel sent Gordon as first hero (not in the alliance rule)."
+   ]
+  ],
+  [
+   "Fortress No. 1",
+   [
+    "13 of 15 governors; 678 troops hurt by the rebels, all infantry.",
+    "Rook sent Gordon as first hero (not in the alliance rule)."
+   ]
+  ]
+ ]
+}

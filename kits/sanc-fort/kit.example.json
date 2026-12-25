@@ -1,0 +1,39 @@
+{
+  "_readme": "Settings of YOUR alliance and YOUR covers. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_rules": "The values below are ONLY AN EXAMPLE, not official or recommended rules. Put your own, or null for each rule you don't have (many alliances have none): its columns and rows are then left out of the Excel.",
+  "rules": {
+    "_first_heroes": "Heroes a joiner may send in the FIRST slot (only the first hero of each joiner counts). Sending no hero is accepted too.",
+    "first_heroes": [
+      "Chenko",
+      "Amane",
+      "Yeonwoo"
+    ],
+    "_formation": "Infantry / cavalry / archers, in %, asked from everyone. Must add up to 100.",
+    "formation": [
+      50,
+      20,
+      30
+    ],
+    "_troops_per_player": "Full march of one player: used for the Status column (OK, Slightly short, Low troops).",
+    "troops_per_player": 70000
+  },
+  "_covers": "One cover per type of building. contested = optional covers for a building fought against another alliance: tag of the winner -> file.",
+  "covers": {
+    "sanctuary": "covers/cover_sanctuary.jpg",
+    "fortress": "covers/cover_fortress.jpg",
+    "contested": {}
+  },
+  "_title_bar_colour": "Only for still frames taken from a recording: brown of the title bar.",
+  "title_bar_colour": {
+    "screenshot": [
+      83,
+      59,
+      28
+    ],
+    "recording": [
+      72,
+      52,
+      28
+    ]
+  }
+}

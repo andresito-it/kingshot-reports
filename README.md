@@ -10,10 +10,12 @@ number, checks that everything adds up to the in-game totals, and gives you back
   player, name changes and charts.
 
 Built and used every week by an alliance leader, then made generic so any alliance can use it.
-Bear Hunt comes from a workflow that has produced **181 real bear reports and 5 Mega Bears** (69 event
-days since August 2026, as of December 22, 2026); the odd cases found on the way are in the
+Bear Hunt comes from a workflow that has produced **184 real bear reports and 5 Mega Bears** (70 event
+days since August 2026, as of December 25, 2026); the odd cases found on the way are in the
 [changelog](CHANGELOG.md). Tech Contribution comes from **18 real weekly reports** since August 2026, and Strongest Governor from
 **3 real events** (21 daily PDFs, 6 final PDFs and 3 Excels) since October 2026 (as of December 21, 2026).
+Sanctuary & Fortress comes from **10 real battle days** (46 building PDFs and 10 Excels) since October 2026
+(as of December 25, 2026).
 
 <a href="CHANGELOG.md"><img src="https://img.shields.io/github/last-commit/andresito-it/kingshot-reports?label=last%20update" alt="Last update"></a>
 <a href="https://buymeacoffee.com/andresito.it"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
@@ -27,6 +29,7 @@ days since August 2026, as of December 22, 2026); the odd cases found on the way
 | [Bear Hunt](kits/bear-hunt/) | One PDF per trap (Trap 1, 2, 3) + cumulative Excel. Also the server-wide **Mega Bear**: PDF + Hall of Fame Excel | ✅ Available |
 | [Tech Contribution](kits/tech-contribution/) | Weekly PDF with the Top 25 of the Alliance Tech Contribution mail + cumulative Excel (Hall of Fame, streaks, charts, history) | ✅ Available |
 | [Strongest Governor](kits/strongest-governor/) | One PDF per day (cover with kingdoms and kings + the stage's Kingdom Personal Ranking as one page), Total and Cross-Kingdom PDFs, weekly Excel for the whole kingdom (days, trackers, alliances, rewards, optional point cap with compliance by alliance) | ✅ Available |
+| [Sanctuary & Fortress](kits/sanc-fort/) | One PDF per captured building (garrison and rally side by side + Contribution Ranking) from a screen recording or screenshots, and one Excel per day: troops, heroes, join rules, contribution, losses, rewards | ✅ Available · version 1 |
 | [Player Names](kits/player-names/) *(support add-on)* | One shared list of who is who for every report: fixed name per person, all the names they have used, farms, Game ID. Optional MightPulse lookup | ✅ Available · recommended with more than one event |
 | More events (KVK, Alliance Brawl, Alliance Mobilization, Swordland, Tri-Alliance Clash…) | — | 🔜 Coming one by one |
 
@@ -34,9 +37,9 @@ days since August 2026, as of December 22, 2026); the odd cases found on the way
 
 | Date | |
 |---|---|
+| 2026-12-25 | **New event: Sanctuary & Fortress**, version 1 (garrison + rally PDF per building + daily Excel) |
 | 2026-12-22 | Bear Hunt Excel: a player who changed name no longer gets two rows (`--names`) |
 | 2026-12-21 | **New event: Strongest Governor** (daily PDF + Total and Cross-Kingdom PDFs + weekly Excel; kingdom-wide point-cap compliance by alliance) |
-| 2026-12-21 | **New event: Tech Contribution** (weekly Top 25 mail → PDF + cumulative Excel) |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.
@@ -81,7 +84,9 @@ Nothing here identifies a real alliance or player: every example uses invented n
    [`kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip) and
    *"First-time setup of the Tech Contribution kit"*, or
    [`kingshot-strongest-governor-report.zip`](dist/kingshot-strongest-governor-report.zip) and
-   *"First-time setup of the Strongest Governor kit"*.
+   *"First-time setup of the Strongest Governor kit"*, or
+   [`kingshot-sanc-fort-report.zip`](dist/kingshot-sanc-fort-report.zip) and *"First-time setup of the
+   Sanc & Fort kit"*.
 6. Using more than one event? Also install [`kingshot-player-names.zip`](dist/kingshot-player-names.zip)
    and write *"First-time setup of Player Names"*.
 
@@ -94,7 +99,7 @@ Nothing here identifies a real alliance or player: every example uses invented n
 - Screenshots from a phone in portrait mode (tested with iPhone 1170 × 2532 and 1179 × 2556, and
   Android 1080 × 2340; ranking screenshots also 1182 × 2576 and 750 × 1334, mail also 1320 × 2868;
   other sizes can be added). Tech Contribution mail and Strongest Governor rankings: tested with iPhone
-  1170 × 2532.
+  1170 × 2532. Sanctuary & Fortress: only iPhone 1170 × 2532 for now (recordings or screenshots).
 
 ## Repository layout
 
