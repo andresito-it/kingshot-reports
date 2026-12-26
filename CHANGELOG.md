@@ -3,6 +3,18 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-26
+
+- **New event: [Tri-Alliance Clash](kits/tri-alliance/)**. A combatants page per legion before the battle, one PDF per
+  legion (cover, full result, mail, combatants) and one Excel per battle day. Works with one legion or two.
+  - Combatants and substitutes are shown in two blocks, and the count is checked against the one of the game.
+  - The Merit rankings are joined by rank number, so no player is repeated or lost.
+  - The Excel shows who signed up and did not show, compares every player with the previous battle and keeps the
+    participation history. It is built from one JSON file per battle, never from an old Excel.
+  - Known limit: only iPhone 1170 × 2532 screens.
+  - Skill ready to install: [`dist/kingshot-tri-alliance-report.zip`](dist/kingshot-tri-alliance-report.zip).
+- Real-use figures updated: Bear Hunt, 186 bear reports.
+
 ## 2026-12-25
 
 - **New event: [Sanctuary & Fortress](kits/sanc-fort/)**, version 1. One PDF per captured building (garrison and

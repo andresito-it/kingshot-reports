@@ -1,0 +1,23 @@
+{
+  "_readme": "Settings of YOUR cover templates. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_cover": "Pixels of the FINISHED cover (width below; the template is scaled to it). name = [centre_x, centre_y, max_width], points = [centre_x, centre_y], banner = [centre_x, top_y, width], legion = [centre_x, centre_y, text size], date = [centre_x, centre_y, text width].",
+  "cover": {
+    "_templates": "One per position of your island on the event screen. Only the ones you have.",
+    "templates": {
+      "left": "covers/cover_left.png",
+      "right": "covers/cover_right.png",
+      "bottom": "covers/cover_bottom.png"
+    },
+    "width": 1170,
+    "slots": {
+      "left": {"name": [361, 830, 261], "points": [361, 859], "banner": [361, 569, 105]},
+      "right": {"name": [828, 830, 261], "points": [828, 859], "banner": [832, 569, 105]},
+      "bottom": {"name": [591, 1138, 306], "points": [591, 1168], "banner": [585, 893, 105]}
+    },
+    "legion": [585, 1254, 40],
+    "date": [585, 1480, 660],
+    "_medals": "Optional: your own pictures for ranks 1, 2, 3 and for the points. null = plain medals, no coin.",
+    "medals": null,
+    "coin": null
+  }
+}

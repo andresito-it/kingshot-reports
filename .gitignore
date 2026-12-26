@@ -12,3 +12,4 @@ __pycache__/
 kits/*/history/week_*.json
 kits/*/covers/cover_*.jpg
 kits/*/heroes/
+kits/*/history/battle_*.json

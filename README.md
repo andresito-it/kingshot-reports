@@ -24,17 +24,18 @@ Open an event to see examples, what to send and how to set it up.
 | [Tech Contribution](kits/tech-contribution/) | Weekly Top 25 PDF + cumulative Excel | [ZIP](dist/kingshot-tech-contribution-report.zip) |
 | [Strongest Governor](kits/strongest-governor/) | Daily PDF + final PDFs + weekly Excel for the whole kingdom | [ZIP](dist/kingshot-strongest-governor-report.zip) |
 | [Sanctuary & Fortress](kits/sanc-fort/) *(version 1)* | PDF per captured building + daily Excel | [ZIP](dist/kingshot-sanc-fort-report.zip) |
+| [Tri-Alliance Clash](kits/tri-alliance/) | Combatants page, PDF per legion + battle Excel | [ZIP](dist/kingshot-tri-alliance-report.zip) |
 | [Player Names](kits/player-names/) *(add-on)* | One list of who is who, shared by every event. Recommended with more than one event | [ZIP](dist/kingshot-player-names.zip) |
 
-🔜 Coming one by one: KVK, Alliance Brawl, Alliance Mobilization, Swordland, Tri-Alliance Clash…
+🔜 Coming one by one: KVK, Alliance Brawl, Alliance Mobilization, Swordland…
 
 ## What's new
 
 | Date | |
 |---|---|
+| 2026-12-26 | **New event: Tri-Alliance Clash** |
 | 2026-12-25 | **New event: Sanctuary & Fortress**, version 1 |
 | 2026-12-22 | Bear Hunt Excel: a player who changed name no longer gets two rows (`--names`) |
-| 2026-12-21 | **New event: Strongest Governor** |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.
