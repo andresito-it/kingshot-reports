@@ -1,0 +1,43 @@
+{
+ "start": "2026-09-28",
+ "end": "2026-10-03",
+ "alliance_rank": 4,
+ "alliance_points": 364839,
+ "league": "Legendary",
+ "minimum": 5000,
+ "max_missions": 69,
+ "roster": 26,
+ "personal": [
+  ["IronFox", 68, 69, 51507],
+  ["Ember", 65, 65, 36185],
+  ["NorthWind", 61, 61, 34624],
+  ["Sprout", 56, 56, 28502],
+  ["Moonbeam", 51, 53, 26966],
+  ["Quill", 43, 44, 25481],
+  ["Rider", 38, 38, 21095],
+  ["Copperpot", 36, 36, 16943],
+  ["Marigold", 35, 35, 15106],
+  ["Bramble", 29, 30, 14464],
+  ["Thistle", 30, 30, 14056],
+  ["Juniper", 26, 26, 13209],
+  ["Falconer", 14, 15, 9627],
+  ["Pebble", 13, 14, 8594],
+  ["Oakheart", 14, 15, 7715],
+  ["Saffron", 17, 17, 7222],
+  ["Winterbell", 10, 11, 7098],
+  ["Tinker", 18, 18, 5141],
+  ["Lanternjack", 12, 14, 4319],
+  ["Foxglove", 11, 11, 3862],
+  ["Barley", 13, 13, 3574],
+  ["Hazelnut", 8, 8, 3571],
+  ["Stormcrow", 12, 12, 3479],
+  ["Dandelion", 8, 8, 2499]
+ ],
+ "alliances": [],
+ "non_participants": [
+  ["Cobalt", "Visitor", "Joined during the event"],
+  ["Biscuitry", "Inactive", ""]
+ ],
+ "left": null,
+ "notes": ""
+}

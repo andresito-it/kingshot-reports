@@ -3,6 +3,24 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-27
+
+- **New event: [Alliance Mobilization](kits/alliance-mobilization/)**. One PDF per edition (cover, results screen and both
+  rankings as one long page) and one cumulative Excel.
+  - The screenshots are joined by the rank they show, so no player is repeated or lost, and your own green card is
+    recoloured like the others.
+  - The players are added up and compared with the alliance total. When someone left with points, the Excel says so.
+  - The minimum is optional and can change every edition. Three reasons for not taking part, and farm accounts with
+    points never appear as below the minimum.
+  - The Excel is built from one JSON file per edition, so it grows by itself, and it can be a draft while the member list
+    is missing.
+  - Known limit: only iPhone 1170 × 2532 screens.
+  - Skill ready to install: [`dist/kingshot-alliance-mobilization-report.zip`](dist/kingshot-alliance-mobilization-report.zip).
+- **Bear Hunt and Tech Contribution**, fix: `recalc.py` took a player whose name starts with "Er" for a formula error and
+  stopped a correct Excel. Now it only looks for real errors. Skills to install again:
+  [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip) and
+  [`dist/kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip).
+
 ## 2026-12-26
 
 - **New event: [Tri-Alliance Clash](kits/tri-alliance/)**. A combatants page per legion before the battle, one PDF per

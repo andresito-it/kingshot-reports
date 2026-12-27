@@ -80,7 +80,7 @@ zo.close(); zi.close()
 
 wb = openpyxl.load_workbook(src, data_only=True)
 bad = [(ws.title, c.coordinate, c.value) for ws in wb for row in ws.iter_rows() for c in row
-       if isinstance(c.value, str) and c.value[:2] in ('#N', '#V', '#R', '#D', 'Er')]
+       if isinstance(c.value, str) and re.match(r'#(N/A|VALUE!|REF!|NAME\?|DIV/0!|NUM!|NULL!)|Err:\d', c.value)]
 fonts = {c.font.name for ws in openpyxl.load_workbook(src) for row in ws.iter_rows() for c in row if c.value is not None}
 print('sheets:', wb.sheetnames)
 print('errors:', bad or 'none')

@@ -1,0 +1,11 @@
+{
+  "_readme": "Settings that depend on YOUR alliance. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_file_prefix": "Start of every file name, e.g. Alliance_Mobilization_November_23-28_2026.pdf",
+  "file_prefix": "Alliance_Mobilization",
+  "_usual_minimum": "Points you usually ask every member for. Claude asks again every edition. null = no minimum.",
+  "usual_minimum": 7000,
+  "_max_missions": "Most missions one player can do (free + bought). Used for the last column of the Leaderboard.",
+  "max_missions": 69,
+  "_visitors": "Farm accounts and usual visitors (Player names). With points they count as participants, never as below the minimum.",
+  "visitors": ["baby moonbeam", "baby quill"]
+}

@@ -1,0 +1,43 @@
+{
+ "start": "2026-10-26",
+ "end": "2026-10-31",
+ "alliance_rank": 3,
+ "alliance_points": 381130,
+ "league": "Legendary",
+ "minimum": 7000,
+ "max_missions": 69,
+ "roster": 26,
+ "personal": [
+  ["IronFox", 69, 69, 49467],
+  ["EmberQueen", 69, 69, 41195, "Ember"],
+  ["NorthWind", 66, 67, 37217],
+  ["Captain Sprout", 60, 62, 30567, "Sprout"],
+  ["Quill", 51, 51, 27609],
+  ["Moonbeam", 54, 54, 25525],
+  ["Rider", 46, 46, 24420],
+  ["Marigold", 38, 38, 19253],
+  ["Thistle", 31, 31, 15555],
+  ["Bramble", 31, 31, 15256],
+  ["Copperpot", 27, 27, 14434],
+  ["Juniper", 19, 20, 9500],
+  ["Pebble", 13, 15, 8719],
+  ["Saffron", 16, 17, 8637],
+  ["Falconer", 20, 20, 8309],
+  ["Oakheart", 15, 15, 8192],
+  ["Tinker", 7, 7, 5706],
+  ["Foxglove", 8, 8, 5225],
+  ["Winterbell", 8, 8, 4784],
+  ["Barley", 6, 6, 4053],
+  ["Lanternjack", 12, 13, 3927],
+  ["Stormcrow", 3, 4, 2948],
+  ["Dandelion", 10, 11, 2796],
+  ["Cobalt", 12, 14, 2731],
+  ["Biscuitry", 3, 3, 2391]
+ ],
+ "alliances": [],
+ "non_participants": [
+  ["Hazelnut", "Inactive", ""]
+ ],
+ "left": "Pebblestone",
+ "notes": ""
+}
