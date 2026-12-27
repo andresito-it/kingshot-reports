@@ -33,8 +33,8 @@ Excel looks like:
 To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
 the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Bear_Hunt_Event_Monday_November_30_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/bear-hunt/examples/Bear_Hunt_Event_Monday_November_30_2026%20%28example%29.xlsx) and [`Mega_Bear_Hall_of_Fame_Wednesday_November_18_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/bear-hunt/examples/Mega_Bear_Hall_of_Fame_Wednesday_November_18_2026%20%28example%29.xlsx).
 
-**Tested on real reports.** This kit comes from a workflow in use since August 2026: 70 Bear Hunt days,
-186 bear PDFs, 70 cumulative Excels and 5 Mega Bears as of December 26, 2026. The cases that broke it on
+**Tested on real reports.** This kit comes from a workflow in use since August 2026: 71 Bear Hunt days,
+187 bear PDFs, 71 cumulative Excels and 5 Mega Bears as of December 27, 2026. The cases that broke it on
 the way (new screenshot sizes, players leaving mid-event, guests from other alliances) are handled, and
 listed in the [changelog](../../CHANGELOG.md).
 
@@ -98,6 +98,7 @@ everyone; you install it once in Claude. It contains the instructions and the sc
 | `scripts/stamp.py` | Writes the date on a cover (gold letters). |
 | `scripts/recolor_own_row.py` | The game shows your own row in green; this makes it look like every other row. |
 | `scripts/rebuild_rows.py` | Only for a rare case: a player who left the alliance before the screenshots is in the mail but not in the ranking. Helpers to rebuild that row from the mail. Explained in `references/missing_from_ranking.md`. |
+| `scripts/covered_row.py` | Only when no screenshot shows a row clean (a game message on top of it, or a halo around a glowing avatar): rebuilds it with real pieces of the same day. Explained in `references/covered_row.md`. |
 | `data/tier_rewards.json` | The game's damage tiers and rewards (25 tiers, 2.5K to 38.4B). |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it

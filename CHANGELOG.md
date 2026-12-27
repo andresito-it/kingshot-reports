@@ -20,6 +20,15 @@ To get notified of new events, click **Watch → All Activity** at the top of th
   stopped a correct Excel. Now it only looks for real errors. Skills to install again:
   [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip) and
   [`dist/kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip).
+- **Bear Hunt**, fixes from a real report day (install the skill again:
+  [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip)):
+  - A game message ("Troops have returned to the city.") covered a player in the only screenshot. The row can now be
+    rebuilt from the mail and the other rows with the new `covered_row.py`.
+  - A row cut at the top in every screenshot can be completed (`fix_top`), and the last player of the ranking is no longer
+    left with a cut card or a piece of the bottom bar.
+  - Your own green row now gets exactly the same colours as the others on every screenshot size, with no leftovers of the
+    neighbour's avatar frame. Avatars with a glow no longer keep a greenish halo (`covered_row.py`).
+- Real-use figures updated: Bear Hunt, 71 days and 187 bear reports.
 
 ## 2026-12-26
 

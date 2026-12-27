@@ -213,7 +213,9 @@ def main(cfg):
         else:
             c_a = cs[0] + (a_ - first_full)*g['P']
         own = cfg.get('own_green') if cfg.get('own_green') and cfg['own_green'][0] == si else None
-        if own and own[1] >= 4 and im.size == (1170, 2532):
+        # a plain neighbour of the own row in this screenshot -> own_plain (any size); recolor only when there is none
+        has_nb = bool(own) and any(j >= 4 and max(first_full, a_ if a_ > 3 else 4) <= j <= b_ for j in (own[1]+1, own[1]-1))
+        if own and own[1] >= 4 and im.size == (1170, 2532) and not has_nb:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             from recolor_own_row import recolor
             im = recolor(im, c_a + (own[1] - a_)*g['P'])
@@ -225,10 +227,11 @@ def main(cfg):
                                 (1/g['SX'], 0, g['X0'] - 75/g['SX'], 0, 1/g['SY'], csk + (y0-Ck)/g['SY']),
                                 resample=Image.BICUBIC)
             if k == a_ and k > 1: band.paste(bands[k-1].crop((0, 0, 1170, 12)), (0, 0))
-            if k == b_ and k < N and k >= 5 and k-1 in bands:      # last row of a screenshot: its bottom may sit under the bottom bar
+            # last row of a screenshot: its bottom may sit under the bottom bar (the very last row only when it is really cut)
+            if k == b_ and k >= 5 and k-1 in bands and (k < N or csk + 0.5*g['P'] > lb):
                 band = fix_bottom(band, bands[k-1])
             plain_done = False
-            if own and k == own[1] and own[1] >= 4 and im.size != (1170, 2532):
+            if own and k == own[1] and own[1] >= 4 and has_nb:
                 # own row at rank 4+: rebuild it on a neighbouring plain row of the same screenshot (own_plain)
                 nb = [j for j in (k+1, k-1) if j >= 4 and max(first_full, a_ if a_ > 3 else 4) <= j <= b_]
                 if nb:
@@ -254,6 +257,16 @@ def main(cfg):
             out.paste(band.crop((45, 0, 1125, h)), (45, y0))
             if own and k == own[1] and k >= 4 and im.size != (1170, 2532) and not plain_done:
                 out = clean_rank_box(out, Ck)          # recolor_like leaves light streaks in the rank box
+    # 2a) optional "patch_rows": {"6": "row6.png"}: a finished row band (1170 px wide, page scale) replaces that row,
+    #     for a row covered by a game message or an avatar with a glow on the green row (see covered_row.py)
+    for r, pf in cfg.get('patch_rows', {}).items():
+        yr = int(round(C1 + (int(r)-1)*DST_PITCH - DST_PITCH/2)); pb = Image.open(pf).convert('RGB')
+        out.paste(pb.crop((45, 0, 1125, pb.height)), (45, yr))
+    #     optional "fix_top": [[row, donor, px]]: the row was cut at the top of the list in every screenshot;
+    #     its first px pixels come from a donor plain row (one with the same avatar frame, or with no tall frame)
+    for r, dn, px in cfg.get('fix_top', []):
+        yr, yd = (int(round(C1 + (k-1)*DST_PITCH - DST_PITCH/2)) for k in (r, dn))
+        out.paste(out.crop((45, yd, 1125, yd + px)), (45, yr))
     # 2b) check that the rank number read in each row matches its place (catches a wrong 4th value in "shots")
     warn = check_ranks(out, N)
     # 3) Rallies / Total lines from today's mail
@@ -263,6 +276,7 @@ def main(cfg):
     mb = m.transform((x1-x0, yb-ya), Image.AFFINE,
                      (1/S, 0, (x0-g['ox'])/S + g['ix'], 0, 1/S, (ya-oy)/S + g['iy']), resample=Image.BICUBIC)
     out.paste(mb, (x0, ya))
+    if cfg.get('save_page'): out.save(cfg['save_page'])      # lossless page, the input of covered_row.py
     # 4) cover + PDF
     cover = stamp_cover(trap, datetxt)
     mega = tag(trap) == 'mega'

@@ -82,6 +82,8 @@ def own_plain(green, plain):
     GBG = np.median(g[Y(20):Y(27), 500:1000].reshape(-1, 3), axis=0)      # green background
     PBG = np.median(p[Y(20):Y(27), 500:1000].reshape(-1, 3), axis=0)      # cream background
     o = p.copy(); o[Y(20):Y(193), 250:1093] = PBG                         # plain card without its content
+    # above / below the content area the neighbour's tall avatar frame can show (drips, points): card colour of column 446 there
+    for ya, yb in ((0, Y(20)), (Y(193), h)): o[ya:yb, 245:441] = p[ya:yb, 446:447]
     # rank digits: inside of the rank box (same box colour in both rows)
     bx0, by0, bx1, by1 = 97+8, Y(40)+8, 241-8, Y(184)-8
     o[by0:by1, bx0:bx1] = g[by0:by1, bx0:bx1]
@@ -98,9 +100,11 @@ def own_plain(green, plain):
     # avatar: soft matte by distance to the green (only inside the card, where the background is flat green),
     # holes inside the avatar filled, colours cleaned of the green fringe
     ax0, ax1, ay0, ay1 = 250, 436, Y(20), Y(203)
-    a = g[ay0:ay1, ax0:ax1]; dist = np.sqrt(((a - GBG)**2).sum(-1))
+    a = g[ay0:ay1, ax0:ax1]; rb = np.repeat(GBG[None, None], ay1-ay0, axis=0)
+    rb[Y(188)-ay0:] = np.median(g[Y(188):ay1, 600:1000], axis=1)[:, None, :]      # the green darkens towards the bottom edge
+    dist = np.sqrt(((a - rb)**2).sum(-1))
     al = _avatar_alpha(dist, 14, 42)
-    fg = np.clip((a - (1-al[..., None])*GBG)/np.maximum(al[..., None], 0.25), 0, 255)
+    fg = np.clip((a - (1-al[..., None])*rb)/np.maximum(al[..., None], 0.25), 0, 255)
     reg = o[ay0:ay1, ax0:ax1]; reg[:] = reg*(1-al[..., None]) + fg*al[..., None]
     return Image.fromarray(np.clip(o, 0, 255).astype('uint8'))
 

@@ -22,9 +22,11 @@ Keep messages short. Deliver files loose (never zipped).
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
 SKILL/scripts/   bear_pdf.py, build_excel.py, build_mega_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py,
-                 rebuild_rows.py (only for the rare case in references/missing_from_ranking.md)
+                 rebuild_rows.py (only for the rare case in references/missing_from_ranking.md),
+                 covered_row.py (only for a row a screenshot does not show clean, references/covered_row.md)
 SKILL/data/tier_rewards.json   the game's damage tiers and rewards
 SKILL/references/missing_from_ranking.md   a player is in the mail but no longer in the Damage Ranking
+SKILL/references/covered_row.md   a game message covers a row, or the green own row has an avatar with a glow
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Bear Hunt Kit [TAG]"**, with
@@ -89,6 +91,11 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
    row (not the green one), then save `templates/medal_cards/` to the kit:
    `python3 SKILL/scripts/bear_pdf.py --medal-card <screenshot> <rank> /home/claude/kit`
    (without the card the row is recoloured on the template: flat, with a hard edge next to the medal).
+   A row that is **cut at the top** in every screenshot (name and damage visible, card or avatar frame
+   not complete): add `"fix_top": [[row, donor, px]]`, e.g. `[[6, 8, 41]]`: its first `px` pixels come from
+   another plain row, one with the same avatar frame. A row **covered by a game message** ("Troops have
+   returned to the city."), or a halo around the avatar of the green own row (frames with a glow): read
+   `SKILL/references/covered_row.md`. A cleaner screenshot is always better: ask for it if it is still possible.
    The script stops with `STOP` if a rank is missing or repeated across the screenshots, and prints
    `ATENCION / WARNING` if the rank number read in a row does not match its place (almost always a
    wrong 4th value): fix the json and run it again. **Look at** `prev_rows.png`, `prev_top.png` and
