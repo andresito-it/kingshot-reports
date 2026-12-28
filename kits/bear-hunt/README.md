@@ -183,6 +183,17 @@ never, set `"names_sheet"` to `true` or `false` in `config/alliance.json`, or ju
 - Nobody's row is highlighted (not even yours).
 - Tiers use the game's own ladder.
 
+## Which phones work?
+
+**iPhone and Android.** Measured on real screenshots of these sizes:
+
+- Whole report: 1170 × 2532 and 1179 × 2556 (iPhone), 1080 × 2340 (Android).
+- Only the ranking: 1182 × 2576 and 750 × 1334. Only the mail: 1320 × 2868.
+
+**With any other phone it can work too**, but the first time Claude has to measure where the rows are on your screenshots
+and add that size (`SIZES` in `scripts/bear_pdf.py`). If the page does not come out right, open an [issue](https://github.com/andresito-it/kingshot-reports/issues)
+with the model of your phone and a screenshot with the names covered.
+
 ## Requirements (technical)
 
 The scripts run inside Claude's workspace (Python 3 with Pillow, NumPy, openpyxl and LibreOffice),
@@ -192,5 +203,4 @@ so there is nothing to install on your side. To run them on your own computer yo
 (without it the PDF is built the same, only that check is skipped), and `pip install opencv-python-headless`,
 only for rebuilding the row of a player who is missing from the ranking.
 
-Screenshots tested: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340; ranking screenshots also
-1182 × 2576 and 750 × 1334, mail also 1320 × 2868. Other sizes can be added.
+Screen sizes: see [Which phones work?](#which-phones-work).

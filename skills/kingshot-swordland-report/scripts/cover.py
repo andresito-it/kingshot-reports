@@ -104,7 +104,7 @@ def gold(base, t, cx, cy, maxw, size):
 def make(kitfile, c, out):
     kit = json.load(open(kitfile, encoding='utf-8'))['cover']; root = os.path.dirname(os.path.abspath(kitfile)); ev = c['event']; g = kit[ev]; B = SCREEN[ev]
     im = Image.open(os.path.join(root, kit['templates'][ev])).convert('RGBA'); W = kit.get('width', 1024); im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS); u = W / 1024
-    if Image.open(c['screen']).size != (1170, 2532): raise SystemExit('"screen" must be an iPhone screenshot of 1170 x 2532')
+    if Image.open(c['screen']).size != (1170, 2532): raise SystemExit('"screen" is not 1170 x 2532: run fit_screen.py on it first (SKILL.md, "Other phones")')
     if g.get('shield'):
         own = (kit.get('shields') or {}).get(c.get('tier')); s = Image.open(os.path.join(root, own)).convert('RGBA') if own else shield(c['screen'], B['shield'])
         cx, top, w = g['shield']; s = s.resize((w, round(s.height * w / s.width)), Image.LANCZOS); front = g.get('front') and im.crop(g['front']); im.alpha_composite(s, (round(cx - w / 2), top))

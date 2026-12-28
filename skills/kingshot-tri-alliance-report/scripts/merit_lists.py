@@ -24,7 +24,7 @@ PITCH = 219.4
 def load(cfg, name):
     im = Image.open(os.path.join(cfg.get('dir', ''), name)).convert('RGB')
     if im.size != (1170, 2532):
-        raise SystemExit(f'{name}: {im.size[0]} x {im.size[1]}. Only iPhone screens of 1170 x 2532 are supported.')
+        raise SystemExit(f'{name}: {im.size[0]} x {im.size[1]}. run fit_screen.py on it first (SKILL.md, "Other phones")')
     return np.array(im)
 
 

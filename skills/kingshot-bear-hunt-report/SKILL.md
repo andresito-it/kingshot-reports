@@ -103,8 +103,8 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
 5. **Save** the updated history file (and any new names) to the kit right away, so the next bear
    can be done in another chat.
 
-Supported screenshot sizes: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340; ranking screenshots
-also 1182 × 2576 and 750 × 1334; mail also 1320 × 2868. New size? Measure it and add a row to `SIZES` in
+Screenshot sizes already measured: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340; ranking screenshots
+also 1182 × 2576 and 750 × 1334; mail also 1320 × 2868. Another phone is not a reason to refuse: measure it and add a row to `SIZES` in
 `bear_pdf.py` (ranking: rank box pitch and scale; mail: scale and position of the Rallies / Total lines).
 The mail and the ranking screenshots can come from different phones.
 

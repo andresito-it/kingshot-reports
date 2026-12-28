@@ -18,7 +18,7 @@ A0, A1 = 1205, 1355                                          # rows of the side 
 
 def load(base, f):
     im = Image.open(os.path.join(base, f)).convert('RGB')
-    if im.size != (1170, 2532): raise SystemExit(f'{f}: {im.size[0]} x {im.size[1]}, only iPhone screenshots of 1170 x 2532 are supported')
+    if im.size != (1170, 2532): raise SystemExit(f'{f}: {im.size[0]} x {im.size[1]}, run fit_screen.py on it first (SKILL.md, "Other phones")')
     return np.asarray(im).astype(np.int16)
 
 

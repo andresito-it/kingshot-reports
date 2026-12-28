@@ -23,8 +23,9 @@ Keep messages short. Deliver files loose (never zipped).
 ```
 SKILL/scripts/  combatants.py (sign-up page), cover.py (cover from the user's template),
                 merit_lists.py (stitches the Merit rankings), result_page.py, mail_page.py, make_pdf.py,
-                ocr_cards.py (second reading of the numbers), build_excel.py, recalc.py
+                ocr_cards.py (second reading of the numbers), build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/battle.example.json   a battle with invented players: every field the Excel reads
+SKILL/data/screens.npz   colours of the fixed parts of each screen, for fit_screen.py
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Tri-Alliance Kit [TAG]"**, with the alliance
@@ -126,7 +127,27 @@ python3 SKILL/scripts/recalc.py --font Arial "Tri-Alliance_Clash_Battle_Report_<
 - Points are final when the battle ends; "Event Ends In" on the event screen is only the event closing.
 - The user's own account is one more player: never highlighted.
 - If a legion did not play, make the report with the other one.
-- Only iPhone screenshots of 1170 × 2532 are supported: the scripts say so and stop.
+- Screenshots of another size: see "Other phones".
+
+## Other phones
+
+The scripts measure on 1170 × 2532 (rows and columns below). **Never refuse a report because of the phone**: tell the
+user it may need a small adjustment, and try. When the screenshots have another size, before any other script:
+```
+python3 SKILL/scripts/fit_screen.py fit *.png
+```
+- It scales them, recognises each screen (combatants, best_legion, mvp, point_details, merit_squad, merit_alliance, mail, event_screen)
+  and moves it to its place. Use the files of `fit/` from then on.
+- "NOT SURE": look at that one. Try `--screen <name>`, or line it up by hand, one kind of screen at a time, with
+  `--at SEEN:REFERENCE` (a line seen at row SEEN of the scaled image must go to row REFERENCE). Rows of reference:
+  combatants list 1093 to 1890 · Merit lists 834 to 1784 · mail 280 (under the top bar) to 2300 (over the Delete button) ·
+  Point Details: list from 511 to 2076 · event screen: top of the two upper banners 820, of the lower one 1183.
+- Save what you measure by hand in `kit.json` → `"phones": {"1080x2400": {"<kind of screen>": "SEEN:REFERENCE"}}` and use it next time.
+- Look at `fit/check.png` (ruler every 100 rows), and at the pages with more care than usual the first time.
+- Longer phones show a few more rows of a list than the scripts read: if a card is missing, ask for more overlap.
+- If a zone still does not fit, change that number in your working copy of the script, for this phone only, and tell the
+  user what you did. If it cannot be solved, suggest an issue in the repository with the phone model and a screenshot
+  with the names covered.
 
 ## Final message
 Short: result of each legion (place, points, gap), the MVP, who signed up and did not show, and only what needs the

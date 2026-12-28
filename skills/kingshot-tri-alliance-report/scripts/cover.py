@@ -76,7 +76,7 @@ def medal(rank, h, pics):
 
 def cut_banner(board, slot):
     g = cv2.imread(board)
-    if g is None or g.shape[:2] != (2532, 1170): raise SystemExit('board: an iPhone screenshot of 1170 x 2532 is needed to cut the banners (or give "banner" files)')
+    if g is None or g.shape[:2] != (2532, 1170): raise SystemExit('board: not 1170 x 2532, run fit_screen.py on it first (SKILL.md, "Other phones"), or give "banner" files')
     x0, y0, x1, y1 = BOX[slot]; c = g[y0:y1, x0:x1].copy(); h, w = c.shape[:2]; m = np.full((h, w), cv2.GC_PR_BGD, np.uint8)
     m[:8] = m[:, :6] = m[:, -6:] = cv2.GC_BGD
     m[int(h * .08):int(h * .8), int(w * .1):int(w * .9)] = cv2.GC_PR_FGD; m[int(h * .15):int(h * .7), int(w * .2):int(w * .8)] = cv2.GC_FGD

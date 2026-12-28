@@ -3,7 +3,7 @@
 
     python3 ranking_page.py shot1.png shot2.png [shot3.png ...] --out CR_S8.png [--keep-own-row]
 
-Any number of iPhone screenshots (1170x2532) of the same ranking, in any order. The script
+Any number of screenshots (1170x2532) of the same ranking, in any order. The script
   - puts them in scroll order and joins them without visible cuts; a row that was being pressed in one
     screenshot, or a notification drawn over the list, is taken from any other screenshot that shows the
     same rows clean (two different rows pressed in two screenshots are both fixed). If no other screenshot
@@ -196,7 +196,7 @@ def main():
     a = ap.parse_args()
     ims = [np.asarray(Image.open(f).convert('RGB')) for f in a.shots]
     for f, im in zip(a.shots, ims):
-        if im.shape[:2] != (2532, 1170): raise SystemExit(f'{f}: expected a 1170x2532 screenshot, got {im.shape[1]}x{im.shape[0]}')
+        if im.shape[:2] != (2532, 1170): raise SystemExit(f'{f}: expected a 1170x2532 screenshot, got {im.shape[1]}x{im.shape[0]}: run fit_screen.py on it first (SKILL.md, "Other phones")')
     R = stitch(ims).copy()
     if not a.keep_own_row: own_row(R)
     Image.fromarray(R).save(a.out); print('->', a.out, R.shape[1], 'x', R.shape[0])

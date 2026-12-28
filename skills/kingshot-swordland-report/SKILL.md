@@ -26,8 +26,9 @@ Keep messages short. Deliver files loose (never zipped).
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
 SKILL/scripts/  combatants.py (cards, sign-up page, Power Ranking), cover.py, result_page.py, mail_page.py,
-                make_pdf.py, build_excel.py, recalc.py
+                make_pdf.py, build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/battle.example.json   a battle with invented players: every field the Excel reads
+SKILL/data/screens.npz           colours of the fixed parts of each screen, for fit_screen.py
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Swordland Kit [TAG]"**, with the alliance tag in
@@ -129,7 +130,25 @@ python3 SKILL/scripts/recalc.py --font Arial "Swordland_Showdown_Battle_Report_<
 - The user's own account is one more player: never highlighted.
 - KO Rewards and the Swordshrine time are not part of Total Points: the game shows them apart.
 - If a legion did not play, make the report with the other one.
-- Only iPhone screenshots of 1170 × 2532 are supported: the scripts say so and stop.
+- Screenshots of another size: see "Other phones".
+
+## Other phones
+
+The scripts measure on 1170 × 2532 (rows and columns below). **Never refuse a report because of the phone**: tell the
+user it may need a small adjustment, and try. When the screenshots have another size, before any other script:
+```
+python3 SKILL/scripts/fit_screen.py fit *.png
+```
+- It scales them, recognises each screen (combatants, splash, result, mvp, mail, showdown_main, summit_main) and moves it
+  to its place. Use the files of `fit/` from then on.
+- "NOT SURE": look at that one. Try `--screen <name>`, or line it up by hand with `--at SEEN:REFERENCE`: the list of the
+  mail goes from row 245 (under the top bar) to 2299 (over the Delete button); the list of combatants from 850 to 2090.
+- Save what you measure by hand in `kit.json` → `"phones": {"1080x2400": {"mail": "SEEN:REFERENCE"}}` and use it next time.
+- Look at `fit/check.png` (ruler every 100 rows), and at the pages with more care than usual the first time.
+- Longer phones show a few more rows of a list than the scripts read: if a card is missing, ask for more overlap.
+- If a zone still does not fit, change that number in your working copy of the script, for this phone only, and tell the
+  user what you did. If it cannot be solved, suggest an issue in the repository with the phone model and a screenshot
+  with the names covered.
 
 ## Final message
 Short: result of each legion, the MVP, who signed up and did not score, big changes of the Power Ranking, and only what

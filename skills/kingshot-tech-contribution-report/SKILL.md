@@ -110,7 +110,7 @@ Top 8 of the Hall of Fame), Weekly Summary (one row per week), Rank History, Poi
 - The user's own account is one more player: never highlighted.
 - Rewards changed in the game? Copy `SKILL/data/rewards.json` to the kit as `data/rewards.json`, update
   it from the mail (the icons next to each rank) and save the kit; `run_week.py` uses the kit's copy.
-- Screenshots: tested with iPhone 1170 × 2532. Any other size is scaled to 1170 wide and
+- Screenshots: measured on iPhone 1170 × 2532. Never refuse another phone: any other size is scaled to 1170 wide and
   `mail_stitch.py` warns: measure once, on a screenshot scaled to 1170 wide, the first and last row of
   the part that scrolls and the rows covered by the two side arrows of the mail viewer, and save them in
   `kit.json` → `"mail": {"zones": [top, bottom, arrow_top, arrow_bottom], "crop": [top_crop, bottom_crop]}`

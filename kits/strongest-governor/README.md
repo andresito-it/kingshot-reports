@@ -137,10 +137,18 @@ There are **no page templates** in this kit: the ranking pages are your screensh
 - Nobody's row is highlighted (not even yours).
 - Points per action, targets and rewards are always the ones your server shows: nothing is assumed.
 
+## Which phones work?
+
+**You don't need an iPhone.** The scripts were measured on the author's phone (screenshots of 1170 × 2532), so with that
+size they work as they are. With **any other phone, iPhone or Android, it may work at the first try or it may need a small
+adjustment**: other sizes are scaled to that width by themselves, and if the parts of the screen are not where the
+scripts expect them, Claude measures them once during setup and keeps the numbers in your kit (`kit.json` → `rows`).
+
+Look at the pages of your first report with care. If something is cut wrong, tell Claude what you see and it
+adjusts it; if it still fails, open an [issue](https://github.com/andresito-it/kingshot-reports/issues) with the model of your phone and a screenshot with the names covered.
+
 ## Requirements (technical)
 
 The scripts run inside Claude's workspace (Python 3 with Pillow, NumPy, openpyxl and LibreOffice), so
 there is nothing to install on your side. To run them on your own computer:
-`pip install pillow numpy openpyxl fonttools` and LibreOffice (only for `recalc.py`). Screenshots tested:
-iPhone 1170 × 2532. Other sizes are scaled to that width; if the cards are not found, the zones of the
-screen are measured once during setup (`kit.json` → `rows`).
+`pip install pillow numpy openpyxl fonttools` and LibreOffice (only for `recalc.py`).

@@ -22,7 +22,7 @@ for what a finished page looks like.
 
 Technical spec (what `bear_pdf.py` expects):
 
-- Width **1170 px**. Screenshots supported: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340.
+- Width **1170 px**. Screenshots of [several phones](../README.md#which-phones-work) work, and others can be added.
 - Row pitch **222.83 px**, rows from x = 45 to x = 1125. The script finds the rows by itself (it looks
   for the first plain rank box, rank 4), so the art on top can be any height.
 - Everything above the ranking (art, Success, Battle Overview, "Rallies" / "Total Alliance Damage"

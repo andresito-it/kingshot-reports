@@ -44,7 +44,10 @@ def header(crop, label):                    # the rank header of the screenshot 
 
 
 def read(files, folder):
-    ss=[np.array(Image.open(os.path.join(folder, f)).convert('RGB'))[Y0:Y1,X0:X1] for f in files]; pos=[0]
+    ims=[np.array(Image.open(os.path.join(folder, f)).convert('RGB')) for f in files]
+    for f,im in zip(files,ims):
+        if im.shape[:2]!=(2532,1170): raise SystemExit(f'{f}: {im.shape[1]} x {im.shape[0]}. run fit_screen.py on it first (SKILL.md, "Other phones")')
+    ss=[im[Y0:Y1,X0:X1] for im in ims]; pos=[0]
     for f,a,b in zip(files[1:],ss,ss[1:]):
         a16,b16=a[:,200:].astype(np.int16),b[:,200:].astype(np.int16)      # avatars are animated: compare from x=200
         c=sorted((float(np.abs(a16[d:]-b16[:H-d]).mean()),d) for d in range(40,H-20)); pos.append(pos[-1]+c[0][1])

@@ -35,7 +35,7 @@ PITCH = {'garrison': 182, 'rally': 165}; LAST2 = {'garrison': 635, 'rally': 597}
 def load(p):
     im = cv2.imread(p)
     if im is None: raise SystemExit(f'{p}: cannot be read')
-    if im.shape[:2] != (2532, 1170): raise SystemExit(f'{p}: expected 1170x2532, got {im.shape[1]}x{im.shape[0]}')
+    if im.shape[:2] != (2532, 1170): raise SystemExit(f'{p}: expected 1170x2532, got {im.shape[1]}x{im.shape[0]}: run fit_screen.py on it first (SKILL.md, "Other phones")')
     return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
 

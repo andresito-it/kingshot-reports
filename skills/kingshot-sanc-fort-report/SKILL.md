@@ -24,8 +24,10 @@ report yet: say so and make the report with what there is (see "Something is mis
 ```
 SKILL/scripts/  video_cards.py (recording -> images; uses assistivetouch.py, rally_header_*.py),
                 shots_cards.py (screenshots -> images), rally_fix.py, ranking_page.py,
-                make_pdf.py, build_excel.py (the day's Excel from day.json), recalc.py
+                make_pdf.py, build_excel.py (the day's Excel from day.json), recalc.py,
+                fit_screen.py (other phones)
 SKILL/data/day.example.json   a day with invented players: every field the Excel reads
+SKILL/data/screens.npz   colours of the fixed parts of each screen, for fit_screen.py
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Sanc & Fort Kit [TAG]"**, with the
@@ -155,6 +157,26 @@ Short: files, 3–5 facts (troops lost, low troops, wrong first heroes, players 
 only what needs the user (names or heroes to confirm). Save the day file, new names and hero portraits to
 the kit.
 
+## Other phones
+
+The scripts measure on 1170 × 2532 (rows and columns below). **Never refuse a report because of the phone**: tell the
+user it may need a small adjustment, and try. When the screenshots have another size, before any other script:
+```
+python3 SKILL/scripts/fit_screen.py fit *.png
+```
+- It scales them, recognises each screen (garrison, rally, ranking, battle_details, mail)
+  and moves it to its place. Use the files of `fit/` from then on.
+- "NOT SURE": look at that one. Try `--screen <name>`, or line it up by hand, one kind of screen at a time, with
+  `--at SEEN:REFERENCE` (a line seen at row SEEN of the scaled image must go to row REFERENCE). Rows of reference:
+  garrison list 664 to 2246 · rally list from 984 · Contribution Ranking list 360 to 2215 · Battle Details list 584 to 2110.
+- Save what you measure by hand in `kit.json` → `"phones": {"1080x2400": {"<kind of screen>": "SEEN:REFERENCE"}}` and use it next time.
+- Look at `fit/check.png` (ruler every 100 rows), and at the pages with more care than usual the first time.
+- Longer phones show a few more rows of a list than the scripts read: if a card is missing, ask for more overlap.
+- If a zone still does not fit, change that number in your working copy of the script, for this phone only, and tell the
+  user what you did. If it cannot be solved, suggest an issue in the repository with the phone model and a screenshot
+  with the names covered.
+- A recording of another size is scaled by `video_cards.py` itself; if the cards are not found, work from still frames.
+
 ---
 
 ## First-time setup
@@ -173,7 +195,6 @@ Guide the user step by step, one question at a time, in their language.
 4. **Covers**: one for Sanctuaries and one for Fortresses, landscape 16:9 (`kits/sanc-fort/covers/README.md`
    of the repository has the prompt).
 5. **First building**: do it slowly and check the images on their phone's screen size: the scripts are
-   measured on an iPhone 1170 × 2532. For another size, say that it is not supported yet and invite them to
-   open an issue with a screenshot whose names are covered.
+   measured on 1170 × 2532. For another size, follow "Other phones".
 6. **Save everything** in a NEW artifact called "Sanc & Fort Kit [TAG]" with the alliance tag (or, if
    artifacts are not available, tell the user which files to keep and upload next time).

@@ -131,7 +131,7 @@ The user sends Day 7, the **Total** tab (Top 100 + extra positions such as #200,
 
 - The user's own account is one more player: never highlighted. If `own_player` is set in
   `config/alliance.json`, the Excel notes show that name.
-- Screens: tested with iPhone 1170 × 2532. Other sizes are scaled to 1170 wide; if `rows.py` finds no
+- Screens: measured on iPhone 1170 × 2532. Never refuse another phone: any other size is scaled to 1170 wide; if `rows.py` finds no
   cards or wrong ones, measure once on a screenshot scaled to 1170 wide (card background colour and its
   x, card height, pitch, top and bottom of the list) and save them in `kit.json` → `"rows"` (keys: see
   the header of `rows.py`).

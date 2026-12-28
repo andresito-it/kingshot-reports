@@ -5,6 +5,11 @@ To get notified of new events, click **Watch → All Activity** at the top of th
 
 ## 2026-12-28
 
+- **Any phone, not only iPhone.** Tri-Alliance, Alliance Mobilization, Sanctuary & Fortress and Swordland used to stop with
+  screenshots of any size but 1170 × 2532. A new script, `fit_screen.py`, scales them, recognises which screen each one is
+  and moves it to its place. Tested with simulated sizes of other phones, not yet with a real one: Claude helps when it is
+  not sure. Install those four skills again.
+  - Every event's page has a new "Which phones work?" section.
 - **New event: [Swordland](kits/swordland/)**, Showdown and Summit League. A Power Ranking of the alliance before the
   battle, one PDF per legion (cover, result and MVP, mail, who signed up) and one Excel per battle day.
   - Sign-ups and powers are checked against the game: the number of Join and Substitute, and the power of the legion.
@@ -12,7 +17,7 @@ To get notified of new events, click **Watch → All Activity** at the top of th
     the last ranking, and keeps one participation history for both events. It is built from one JSON file per battle.
   - Your personal rewards are cut from the mail, and no game art is included: shields and banners come from your own
     screenshots.
-  - Known limit: only iPhone 1170 × 2532 screens.
+  - Measured on one phone (1170 × 2532); see "Which phones work?" on its page.
   - Skill ready to install: [`dist/kingshot-swordland-report.zip`](dist/kingshot-swordland-report.zip).
 - **Swordland**, Summit League cover checked with a real event screen (install the skill again:
   [`dist/kingshot-swordland-report.zip`](dist/kingshot-swordland-report.zip)). The tip of the shield covered the name of the
@@ -45,7 +50,7 @@ To get notified of new events, click **Watch → All Activity** at the top of th
     points never appear as below the minimum.
   - The Excel is built from one JSON file per edition, so it grows by itself, and it can be a draft while the member list
     is missing.
-  - Known limit: only iPhone 1170 × 2532 screens.
+  - Measured on one phone (1170 × 2532); see "Which phones work?" on its page.
   - Skill ready to install: [`dist/kingshot-alliance-mobilization-report.zip`](dist/kingshot-alliance-mobilization-report.zip).
 - **Bear Hunt and Tech Contribution**, fix: `recalc.py` took a player whose name starts with "Er" for a formula error and
   stopped a correct Excel. Now it only looks for real errors. Skills to install again:
@@ -69,7 +74,7 @@ To get notified of new events, click **Watch → All Activity** at the top of th
   - The Merit rankings are joined by rank number, so no player is repeated or lost.
   - The Excel shows who signed up and did not show, compares every player with the previous battle and keeps the
     participation history. It is built from one JSON file per battle, never from an old Excel.
-  - Known limit: only iPhone 1170 × 2532 screens.
+  - Measured on one phone (1170 × 2532); see "Which phones work?" on its page.
   - Skill ready to install: [`dist/kingshot-tri-alliance-report.zip`](dist/kingshot-tri-alliance-report.zip).
 - Real-use figures updated: Bear Hunt, 186 bear reports.
 
@@ -81,7 +86,7 @@ To get notified of new events, click **Watch → All Activity** at the top of th
     countdowns and the captain's "−" buttons.
   - Troops are checked against the totals of the game before the Excel is written.
   - Join rules (first heroes, formation, full march) are optional and set by each alliance.
-  - Known limits: only iPhone 1170 × 2532 screens, and a recording with two passes may need still frames.
+  - Known limits: measured on one phone (1170 × 2532), and a recording with two passes may need still frames.
   - Coming later: rebuilding a building that nobody captured on screen from its battle report.
 - Real-use figures updated: Bear Hunt, 184 bear reports in 70 event days.
 - Shorter main page: the details of each event (real-use figures, screen sizes, setup phrase) are now only on its own page.

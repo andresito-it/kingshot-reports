@@ -35,9 +35,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2026-12-28 | Any phone can be tried now, iPhone or Android: the scripts adapt the screenshots |
 | 2026-12-28 | **New event: Swordland** (Showdown and Summit League) |
 | 2026-12-28 | Tech Contribution: complete kit page in your language, and the cover is now optional |
-| 2026-12-27 | Bear Hunt: rows covered or cut in a screenshot can be rebuilt |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.
@@ -84,8 +84,9 @@ Nothing here identifies a real alliance or player: every example uses invented n
 - These reports were built and tested with **Claude Pro and Max** plans. Reading many screenshots
   and building PDFs and Excels uses a fair amount of usage, so **a paid plan may be needed**.
   A free account is **not guaranteed** to be able to process a full report.
-- Screenshots from a phone in portrait mode. The screen sizes tested are on each event's page; iPhone
-  1170 × 2532 works with all of them.
+- Screenshots from **any phone, iPhone or Android**, in portrait mode. The scripts were measured on an iPhone
+  (1170 × 2532); with other phones they may work at once or need a small adjustment that Claude makes with you the
+  first time. See "Which phones work?" on each event's page.
 
 ## Repository layout
 

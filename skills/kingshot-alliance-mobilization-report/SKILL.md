@@ -18,7 +18,7 @@ Keep messages short. Deliver files loose (never zipped).
 
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
-SKILL/scripts/   ranking_pages.py, check_rows.py, make_pdf.py, build_excel.py, recalc.py
+SKILL/scripts/   ranking_pages.py, check_rows.py, make_pdf.py, build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/      edition.example.json (every field the Excel reads), rewards.example.json (optional sheet)
 ```
 
@@ -109,8 +109,27 @@ Editions, Rewards (optional), Names (optional).
 ## Rules
 - The ranking is final once the event is in "Tally Stage". Before that, say that the points can still change.
 - The user's own account is one more player: never highlighted.
-- Only iPhone screenshots of 1170 × 2532 are supported: the script says so and stops.
+- Screenshots of another size: see "Other phones".
 - Save the new edition file and any new names to the kit right away.
+
+## Other phones
+
+The scripts measure on 1170 × 2532 (rows and columns below). **Never refuse a report because of the phone**: tell the
+user it may need a small adjustment, and try. When the screenshots have another size, before any other script:
+```
+python3 SKILL/scripts/fit_screen.py fit *.png
+```
+- It scales them, recognises each screen (results, personal, alliance)
+  and moves it to its place. Use the files of `fit/` from then on.
+- "NOT SURE": look at that one. Try `--screen <name>`, or line it up by hand, one kind of screen at a time, with
+  `--at SEEN:REFERENCE` (a line seen at row SEEN of the scaled image must go to row REFERENCE). Rows of reference:
+  both rankings: the list goes from 1016 to 1863, the title band ends at 548.
+- Save what you measure by hand in `kit.json` → `"phones": {"1080x2400": {"<kind of screen>": "SEEN:REFERENCE"}}` and use it next time.
+- Look at `fit/check.png` (ruler every 100 rows), and at the pages with more care than usual the first time.
+- Longer phones show a few more rows of a list than the scripts read: if a card is missing, ask for more overlap.
+- If a zone still does not fit, change that number in your working copy of the script, for this phone only, and tell the
+  user what you did. If it cannot be solved, suggest an issue in the repository with the phone model and a screenshot
+  with the names covered.
 
 ## Final message
 Short: the alliance's place and points against the previous edition, the podium, how many met the minimum, and only what

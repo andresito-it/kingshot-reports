@@ -137,10 +137,19 @@ that week is kept on its own sheet and left out of every statistic; streaks cont
   one week ago.
 - Nobody's row is highlighted (not even yours).
 
+## Which phones work?
+
+**You don't need an iPhone.** The scripts were measured on the author's phone (screenshots of 1170 × 2532), so with that
+size they work as they are. With **any other phone, iPhone or Android, it may work at the first try or it may need a small
+adjustment**: other sizes are scaled to that width by themselves, and if the parts of the screen are not where the
+scripts expect them, Claude measures them once during setup and keeps the numbers in your kit (`kit.json` → `mail`).
+
+Look at the pages of your first report with care. If something is cut wrong, tell Claude what you see and it
+adjusts it; if it still fails, open an [issue](https://github.com/andresito-it/kingshot-reports/issues) with the model of your phone and a screenshot with the names covered.
+
 ## Requirements (technical)
 
 The scripts run inside Claude's workspace (Python 3 with Pillow, NumPy, OpenCV, openpyxl, img2pdf, pypdf
 and LibreOffice), so there is nothing to install on your side. To run them on your own computer:
 `pip install pillow numpy opencv-python-headless openpyxl img2pdf pypdf` and LibreOffice (only for
-`recalc.py`). Mail screenshots tested: iPhone 1170 × 2532. Other sizes are scaled to that width and the
-zones of the screen are measured once during setup (`kit.json` → `mail`).
+`recalc.py`).

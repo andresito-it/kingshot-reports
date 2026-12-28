@@ -73,6 +73,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/ranking_pages.py` | Screenshots → the results page and one long page with both rankings, with a check sheet of each. Your own green card is recoloured like the others. |
 | `scripts/check_rows.py` | Second reading of missions and points, to catch a misread digit, and compares the sum with the alliance total. |
 | `scripts/make_pdf.py` | Cover + pages → PDF. |
+| `scripts/fit_screen.py` | Screenshots of another phone → the size and position the other scripts expect. |
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. It stops if something does not add up. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
 | `data/edition.example.json` | An edition with invented players: every field the Excel reads. |
@@ -132,6 +133,20 @@ Every alliance is different. These are only how the author's alliance does it:
 
 ## Known limits
 
-- Only iPhone screenshots of 1170 × 2532.
 - If someone leaves the alliance with points, the game stops showing them: the players add up to less than the alliance.
   The Excel says so, and names the person only if you know who it was.
+
+## Which phones work?
+
+**You don't need an iPhone.** The scripts were measured on the author's phone (screenshots of 1170 × 2532), so with that
+size they work as they are. With **any other phone, iPhone or Android, it may work at the first try or it may need a small
+adjustment**: the game draws everything in proportion to the width of the screen, but the notch and the length of the
+screen move things up or down.
+
+`scripts/fit_screen.py` takes care of that by itself: it scales your screenshots, recognises which screen each one is
+(results and both rankings) and moves it to its place. It says so when it is
+not sure. So far it has been tested with **simulated** sizes of other phones (1179 × 2556, 1290 × 2796, 1080 × 2340,
+1080 × 2400 and 1440 × 3200), not yet with screenshots of a real one. In long lists, overlap your screenshots by a whole card.
+
+Look at the pages of your first report with care. If something is cut wrong, tell Claude what you see and it
+adjusts it; if it still fails, open an [issue](https://github.com/andresito-it/kingshot-reports/issues) with the model of your phone and a screenshot with the names covered.

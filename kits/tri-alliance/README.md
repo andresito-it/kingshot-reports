@@ -85,6 +85,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/result_page.py` | Best Legion, MVP, Point Details and both lists → one long page. |
 | `scripts/mail_page.py` | The mail → one page, without buttons or your personal rewards. |
 | `scripts/make_pdf.py` | Cover + pages → PDF. |
+| `scripts/fit_screen.py` | Screenshots of another phone → the size and position the other scripts expect. |
 | `scripts/ocr_cards.py` | Second reading of the numbers, to catch a misread digit. |
 | `scripts/build_excel.py` | The Excel. It stops if the buildings do not add up to the total of the game. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
@@ -137,9 +138,23 @@ There are **no page templates** in this kit ([why](templates/README.md)).
 
 ## Known limits
 
-- Only **iPhone screens of 1170 × 2532**. Other sizes are not supported yet.
 - The banners on the cover are cut from your event screen: if a button covers one, Claude may ask for another
   screenshot or a picture of the banner.
+
+## Which phones work?
+
+**You don't need an iPhone.** The scripts were measured on the author's phone (screenshots of 1170 × 2532), so with that
+size they work as they are. With **any other phone, iPhone or Android, it may work at the first try or it may need a small
+adjustment**: the game draws everything in proportion to the width of the screen, but the notch and the length of the
+screen move things up or down.
+
+`scripts/fit_screen.py` takes care of that by itself: it scales your screenshots, recognises which screen each one is
+(combatants, Best Legion, MVP, Point Details, both Merit rankings, mail and event screen) and moves it to its place. It says so when it is
+not sure. So far it has been tested with **simulated** sizes of other phones (1179 × 2556, 1290 × 2796, 1080 × 2340,
+1080 × 2400 and 1440 × 3200), not yet with screenshots of a real one. In long lists, overlap your screenshots by a whole card.
+
+Look at the pages of your first report with care. If something is cut wrong, tell Claude what you see and it
+adjusts it; if it still fails, open an [issue](https://github.com/andresito-it/kingshot-reports/issues) with the model of your phone and a screenshot with the names covered.
 
 ## Requirements (technical)
 
