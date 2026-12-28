@@ -113,6 +113,7 @@ in your Claude account, so every new chat can use it:
 | `covers/` | 3 empty covers, one per trap, plus one for the Mega Bear if you do them. [How to make them](covers/README.md) | you (once) |
 | `templates/` | 3 clean ranking pages, one per trap, plus the Mega Bear one. [What they are](templates/README.md) | Claude, from your screenshots (once) |
 | `templates/medal_cards/` | Empty gold, silver and bronze rows. Only used when the person taking the screenshots is in the top 3 (their row is green in the game and has to become a normal medal row). | Claude, from a ranking screenshot, the first time it is needed |
+| `data/tier_rewards.json` | Only if the game changed the tiers or their rewards | Claude (once) |
 | `history/` | One JSON per event day: the source of truth for the Excel. [Details](history/README.md) | Claude, every event |
 | `history_mega/` | One JSON per Mega Bear (only if you do them). | Claude, every Mega Bear |
 
@@ -153,6 +154,12 @@ so your past events stay in the report.
 own) stay in the ranking, because they count in the mail total. They keep their real name, their row is
 shaded lavender with "GUEST · TAG", and they are left out of Attendance, Absent & New and the main / farm
 split, so your alliance's numbers stay clean.
+
+## Rewards
+
+The Excel has a Tier Rewards sheet from the start, with the 25 damage tiers of the game and what each one gives. If the game
+changes them, send Claude the **Personal Damage Rewards** panel and it saves your own copy in your kit
+(`data/tier_rewards.json`). **Optional:** if you don't want the sheet, say so once and it is left out.
 
 ## The Mega Bear Hall of Fame, sheet by sheet
 

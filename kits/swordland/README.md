@@ -86,6 +86,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/build_excel.py` | The Excel. It stops if the numbers do not add up to the ones of the game. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
 | `data/battle.example.json` | A battle with invented players: every field the Excel reads. |
+| `data/rewards_showdown.example.json`, `data/rewards_summit.example.json` | Rewards seen in the game, for the optional Rewards sheet. Check them against yours. |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it as
 an artifact called **"Swordland Kit [TAG]"** (with your alliance tag, e.g. "Swordland Kit [ABC]") in
@@ -97,6 +98,7 @@ your Claude account, so every new chat can use it:
 | `config/names.json` | Every in-game name → the Player it belongs to. [Example](../../config/names.example.json). Not needed if you use the [Player Names](../player-names/) add-on (recommended with more than one event) | Claude, growing every battle |
 | `kit.json` | Your cover templates and where each text goes. [Example](kit.example.json) | Claude, measuring with you (once) |
 | `covers/` | One template for each event you play. [How to make them](covers/README.md) | you (once) |
+| `data/rewards_showdown.json`, `data/rewards_summit.json` | Optional: your Rewards screens | Claude (once) |
 | `history/` | One JSON file per battle day: the source of truth for the Excel. [Details](history/README.md) | Claude, every battle |
 
 There are **no page templates** in this kit ([why](templates/README.md)).
@@ -123,7 +125,15 @@ There are **no page templates** in this kit ([why](templates/README.md)).
 | L1 / L2 Players | Personal ranking, everyone who signed up with "Scored?" and points per 1K power, and the change of each player since the previous battle. |
 | Participation | One column per battle and legion, Showdown and Summit League together: battles played, sign-ups, sign-ups with 0 points, total and average. |
 | Power Ranking | Every member by power, change of power and position since the last one, who is new, who left, and visitors apart. |
+| Rewards | Optional: what each tier, place and bracket gives. See below. |
 | Names | Optional: in-game name of each player. |
+
+## Rewards
+
+**Optional.** The Excel can have a Rewards sheet with what each tier, place and bracket gives. To add it, tell Claude
+*"add the rewards"*. It starts from the values one alliance saw in the game in 2026, one file for Showdown and another for the
+Summit League, and corrects them with your own **Rules → Rewards** screens. Without that, the Excel simply has no such sheet.
+These are the general tables of the game: the rewards you received yourself never appear.
 
 ## Rules the reports follow
 
@@ -137,7 +147,8 @@ There are **no page templates** in this kit ([why](templates/README.md)).
 
 - The Summit League uses the same pages and Excel. Its **cover** was checked with a real event screen; the result and mail
   pages have only been run on a real Showdown with these published scripts.
-- The final report of a Summit League season (qualifier, championship, leaderboard) and the reward tables are not included.
+- **Coming later:** the final report of a Summit League season (qualifier, championship, leaderboard). It will be optional. It
+  needs the screens of a whole season, so it will be prepared and tested when the next one ends. The weekly reports do not need it.
 
 ## Which phones work?
 

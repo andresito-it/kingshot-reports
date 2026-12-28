@@ -5,6 +5,13 @@ To get notified of new events, click **Watch → All Activity** at the top of th
 
 ## 2026-12-28
 
+- **Rewards, clearer in the events that have them.** Their pages have a new "Rewards" section: what the Excel shows, how to change
+  it and what is optional. Install the skills of Swordland, Sanctuary & Fortress and Bear Hunt again.
+  - **Swordland**: new optional Rewards sheet, with the values seen in the game for Showdown and for the Summit League.
+  - **Sanctuary & Fortress**: the rewards and coordinates are now in a file you can correct (`data/rewards.json`), not inside the
+    script, and the sheet can be left out.
+  - **Bear Hunt**: the Tier Rewards sheet can be left out.
+- **Swordland**: the final report of a Summit League season is planned for a later version.
 - **Any phone, not only iPhone.** Tri-Alliance, Alliance Mobilization, Sanctuary & Fortress and Swordland used to stop with
   screenshots of any size but 1170 × 2532. A new script, `fit_screen.py`, scales them, recognises which screen each one is
   and moves it to its place. Tested with simulated sizes of other phones, not yet with a real one: Claude helps when it is

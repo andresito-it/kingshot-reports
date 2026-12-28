@@ -28,6 +28,7 @@ Keep messages short. Deliver files loose (never zipped).
 SKILL/scripts/  combatants.py (cards, sign-up page, Power Ranking), cover.py, result_page.py, mail_page.py,
                 make_pdf.py, build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/battle.example.json   a battle with invented players: every field the Excel reads
+SKILL/data/rewards_showdown.example.json, rewards_summit.example.json   values for the optional Rewards sheet
 SKILL/data/screens.npz           colours of the fixed parts of each screen, for fit_screen.py
 ```
 
@@ -41,6 +42,7 @@ config/alliance.json            alliance tag, name, kingdom, own player, languag
 config/names.json               in-game name -> Player (only without Player Names)
 kit.json                        cover templates and where each text goes
 covers/                         cover_showdown.png, cover_summit.png, optional shield pictures
+data/rewards_showdown.json, data/rewards_summit.json   optional: adds a Rewards sheet
 history/battle_YYYY-MM-DD.json  one file per battle day: source of truth for the Excel
 ```
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
@@ -120,11 +122,17 @@ python3 SKILL/scripts/recalc.py --font Arial "Swordland_Showdown_Battle_Report_<
   `python3 <player-names skill>/scripts/players.py map players.csv /tmp/names.json`.
 - Add `--no-names-sheet` according to `"names_sheet"` in `config/alliance.json` (`"auto"`: leave the sheet out when the
   Player Names list is used).
+- **Rewards sheet (optional)**: if the kit has `data/rewards_showdown.json` (or `data/rewards_summit.json`, by the event of the
+  battle), add `--rewards kit/data/rewards_<event>.json`. No file, no sheet: do not ask about it every time.
 - Earlier `battle_*.json` files of the folder are the history. If the user has old Excels, a past battle can be just
   `{"date": ..., "legions": {"1": {"scores": {"Player": points}}}}`.
 - The script stops when the categories do not add up to the total, the ranking is out of order, a player is twice or an
   MVP is not in the ranking. Look at the screenshot again: **never change a number to make it fit.**
 - Render it to PDF with LibreOffice and look at the Overview, one Battle and one Players sheet.
+
+## Not included yet
+The final report of a Summit League season (qualifier, championship, leaderboard) is planned for a later version. If the user
+asks, say so; the weekly reports do not need it.
 
 ## Rules
 - The user's own account is one more player: never highlighted.
@@ -169,6 +177,9 @@ Guide the user step by step, one question at a time, in their language.
    the repository has the prompts). Measure where the texts go, write `kit.json` (example:
    `kits/swordland/kit.example.json`), run `cover.py` and show it until the user likes it. No game logos.
 4. **Previous battles** (optional): from an old Excel or PDF, write `battle_*.json` files, even with only the points.
-5. **First battle**: do it slowly and check every page on their screenshots.
-6. **Save everything** in a NEW artifact called "Swordland Kit [TAG]" with the alliance tag (or, if artifacts are not
+5. **Rewards** (optional, ask once): copy the example of the event they play from `SKILL/data/` to the kit without `.example` and
+   correct it with their own Rules > Rewards screens. If the account has a bonus on Relic Coins, write the amount without it.
+   They can also add it any later day.
+6. **First battle**: do it slowly and check every page on their screenshots.
+7. **Save everything** in a NEW artifact called "Swordland Kit [TAG]" with the alliance tag (or, if artifacts are not
    available, tell the user which files to keep and upload next time).

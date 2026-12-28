@@ -35,9 +35,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2026-12-28 | Rewards explained on the event pages, and a new optional Rewards sheet for Swordland |
 | 2026-12-28 | Any phone can be tried now, iPhone or Android: the scripts adapt the screenshots |
 | 2026-12-28 | **New event: Swordland** (Showdown and Summit League) |
-| 2026-12-28 | Tech Contribution: complete kit page in your language, and the cover is now optional |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

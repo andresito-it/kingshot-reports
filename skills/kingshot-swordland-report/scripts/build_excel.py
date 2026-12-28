@@ -1,7 +1,7 @@
 """Swordland Excel of one battle day (one or two legions), built from history/battle_YYYY-MM-DD.json files.
 
 usage:  python3 build_excel.py kit/history/battle_2026-12-06.json "Swordland_Showdown_Battle_Report_December_6_2026.xlsx" \\
-               --config kit/config/alliance.json --names kit/config/names.json [--no-names-sheet]
+               --config kit/config/alliance.json --names kit/config/names.json [--no-names-sheet] [--rewards rewards.json]
 then:   python3 recalc.py --font Arial "<file>.xlsx"
 
 Every other battle_*.json in the same folder with an EARLIER date is the history, Showdown and Summit League together:
@@ -33,6 +33,8 @@ An old battle without all the data can be just {"date": ..., "legions": {"1": {"
 
 The script stops if control + gathering + loot is not the total of the game, the ranking is not in order, a player is
 twice or an MVP is not in the ranking.
+
+rewards.json (optional sheet): {"note": "...", "tables": [{"title": "...", "columns": ["Place", "Gems", ...], "rows": [["1", 100, ...], ...]}]}
 """
 import argparse, glob, json, os
 from datetime import date
@@ -44,7 +46,7 @@ from openpyxl.utils import get_column_letter as CL
 
 ap = argparse.ArgumentParser()
 ap.add_argument('battle'); ap.add_argument('out'); ap.add_argument('--config', required=True); ap.add_argument('--names')
-ap.add_argument('--no-names-sheet', action='store_true'); ARG = ap.parse_args()
+ap.add_argument('--rewards'); ap.add_argument('--no-names-sheet', action='store_true'); ARG = ap.parse_args()
 CREDIT = 'kingshot-reports by andresito-it'
 ABOUT = 'Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports'
 NAVY = '1F3864'
@@ -336,9 +338,23 @@ if PWR:
     r += 2 + len(pr)
 band(ov, r, 'Tabs', 4); tb = ' / '.join(LL)
 for i, (a, b) in enumerate([(f'{tb} Battle', 'Result, points by category, MVPs, comparison with the previous battle'), (f'{tb} Players', 'Personal Relic Points, sign-ups and who scored, player-by-player comparison'), ('Participation', 'Points per battle for every member')]
-                           + ([('Power Ranking', 'Every member by power, and the change since the last one')] if PWR else []) + ([] if ARG.no_names_sheet else [('Names', 'In-game name of each Player in this battle')])):
+                           + ([('Power Ranking', 'Every member by power, and the change since the last one')] if PWR else []) + ([('Rewards', 'What each place, tier or bracket gives')] if ARG.rewards else []) + ([] if ARG.no_names_sheet else [('Names', 'In-game name of each Player in this battle')])):
     ov.cell(r + 1 + i, 1, a).font = fnt(bold=True); ov.cell(r + 1 + i, 2, b).font = fnt()
 widths(ov, {'A': 38, 'B': 32, 'C': 32, 'D': 18})
+
+# ---------------------------------------------------------------- Rewards (optional: only with --rewards)
+RWD = json.load(open(ARG.rewards, encoding='utf-8')) if ARG.rewards else None
+if RWD:
+    wr = wb.create_sheet('Rewards'); nc = max(len(t['columns']) for t in RWD['tables']); title(wr, '🎁 Rewards', RWD.get('note', '')); r = 4
+    for t in RWD['tables']:
+        band(wr, r, t['title'], nc); hdr(wr, r + 1, 1, t['columns']); r += 2
+        for x in t['rows']:
+            if len(x) != len(t['columns']): stop(f'rewards, "{t["title"]}": the row {x} does not have {len(t["columns"])} values')
+            for c, v in enumerate(x, 1): put(wr, r, c, '—' if v is None else v, NUM if isinstance(v, (int, float)) else None, inp=True, align='center' if c > 1 else None)
+            r += 1
+        r += 1
+    widths(wr, {'A': 16, 'B': 22, **{CL(c): 17 for c in range(3, nc + 1)}}); wr.freeze_panes = 'A4'
+    wr.page_setup.orientation = 'landscape'; wr.page_setup.fitToWidth = 1; wr.page_setup.fitToHeight = 0; wr.sheet_properties.pageSetUpPr.fitToPage = True
 
 # ---------------------------------------------------------------- Names (left out when the alliance keeps the Player Names list)
 if not ARG.no_names_sheet:

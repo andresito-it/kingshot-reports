@@ -1,0 +1,72 @@
+{
+ "_readme": "OPTIONAL. Copy to data/rewards_showdown.json in your kit to add a Rewards sheet. These are the values one alliance saw in the game: check them against your own Rules > Rewards screens, the game can change them. Any number of tables, with your own columns.",
+ "note": "Swordland Showdown, as seen in the game in 2026. Relic Coins without the personal bonus some accounts have (+10%). Stone of the Master tier is an estimate.",
+ "tables": [
+  {
+   "title": "Alliance Rewards (every alliance member)",
+   "columns": ["Tier", "Outcome", "Relic Coins", "100 Gems (x)", "Advanced Teleporter", "Gold Key", "Bread 10K (x)", "Wood 10K (x)", "Stone 10K (x)"],
+   "rows": [
+    ["Royal", "Legion wins", 4000, 12, 2, 8, 160, 160, 32],
+    ["Royal", "Legion loses", 3000, 6, 1, 4, 80, 80, 16],
+    ["Master", "Legion wins", 3200, 10, 2, 7, 128, 128, 26],
+    ["Master", "Legion loses", 2400, 5, 1, 4, 64, 64, 13],
+    ["Diamond", "Legion wins", 2500, 8, 2, 5, 100, 100, 20],
+    ["Diamond", "Legion loses", 1875, 4, 1, 3, 50, 50, 10],
+    ["Gold", "Legion wins", 2000, 6, 2, 4, 80, 80, 16],
+    ["Gold", "Legion loses", 1500, 3, 1, 2, 40, 40, 8]
+   ]
+  },
+  {
+   "title": "Personal Rewards — Winning Legion Bonus",
+   "columns": ["Tier", "Personal Relic Points", "Relic Coins", "100 Gems (x)", "Mythic General Hero Shard", "Lucky Hero Gear Chest", "1h Training Speedup (x)", "5,000 Hero XP (x)"],
+   "rows": [
+    ["Royal", "2,000 - 19,999", 4800, 8, 4, 8, 8, 80],
+    ["Royal", "20,000 - 41,999", 9600, 16, 8, 12, 16, 90],
+    ["Royal", "42,000 - 89,999", 14400, 24, 12, 16, 24, 100],
+    ["Royal", "90,000 - 179,999", 19200, 32, 16, 20, 32, 110],
+    ["Royal", "180,000+", 24000, 40, 20, 24, 40, 120],
+    ["Master", "2,000 - 19,999", 3840, 7, 4, 7, 7, 64],
+    ["Master", "20,000 - 41,999", 7680, 13, 7, 10, 13, 72],
+    ["Master", "42,000 - 89,999", 11520, 20, 10, 13, 20, 80],
+    ["Master", "90,000 - 179,999", 15360, 26, 13, 16, 26, 88],
+    ["Master", "180,000+", 19200, 32, 16, 20, 32, 96],
+    ["Diamond", "2,000 - 19,999", 3000, 5, 3, 5, 5, 50],
+    ["Diamond", "20,000 - 41,999", 6000, 10, 5, 8, 10, 57],
+    ["Diamond", "42,000 - 89,999", 9000, 15, 8, 10, 15, 63],
+    ["Diamond", "90,000 - 179,999", 12000, 20, 10, 13, 20, 69],
+    ["Diamond", "180,000+", 15000, 25, 13, 15, 25, 75],
+    ["Gold", "2,000 - 19,999", 2400, 4, 2, 4, 4, 40],
+    ["Gold", "20,000 - 41,999", 4800, 8, 4, 6, 8, 45],
+    ["Gold", "42,000 - 89,999", 7200, 12, 6, 8, 12, 50],
+    ["Gold", "90,000 - 179,999", 9600, 16, 8, 10, 16, 55],
+    ["Gold", "180,000+", 12000, 20, 10, 12, 20, 60]
+   ]
+  },
+  {
+   "title": "Personal Rewards — Losing Legion Bonus",
+   "columns": ["Tier", "Personal Relic Points", "Relic Coins", "100 Gems (x)", "Mythic General Hero Shard", "Lucky Hero Gear Chest", "1h Training Speedup (x)", "5,000 Hero XP (x)"],
+   "rows": [
+    ["Royal", "2,000 - 19,999", 2400, 4, 2, 4, 4, 30],
+    ["Royal", "20,000 - 41,999", 4800, 8, 4, 8, 8, 40],
+    ["Royal", "42,000 - 89,999", 7200, 12, 6, 12, 12, 50],
+    ["Royal", "90,000 - 179,999", 9600, 16, 8, 16, 16, 60],
+    ["Royal", "180,000+", 12000, 20, 10, 20, 20, 70],
+    ["Master", "2,000 - 19,999", 1920, 4, 2, 4, 4, 24],
+    ["Master", "20,000 - 41,999", 3840, 7, 4, 7, 7, 32],
+    ["Master", "42,000 - 89,999", 5760, 10, 5, 10, 10, 40],
+    ["Master", "90,000 - 179,999", 7680, 13, 7, 13, 13, 48],
+    ["Master", "180,000+", 9600, 16, 8, 16, 16, 56],
+    ["Diamond", "2,000 - 19,999", 1500, 3, 2, 3, 3, 19],
+    ["Diamond", "20,000 - 41,999", 3000, 5, 3, 5, 5, 25],
+    ["Diamond", "42,000 - 89,999", 4500, 8, 4, 8, 8, 32],
+    ["Diamond", "90,000 - 179,999", 6000, 10, 5, 10, 10, 38],
+    ["Diamond", "180,000+", 7500, 13, 7, 13, 13, 44],
+    ["Gold", "2,000 - 19,999", 1200, 2, 1, 2, 2, 15],
+    ["Gold", "20,000 - 41,999", 2400, 4, 2, 4, 4, 20],
+    ["Gold", "42,000 - 89,999", 3600, 6, 3, 6, 6, 25],
+    ["Gold", "90,000 - 179,999", 4800, 8, 4, 8, 8, 30],
+    ["Gold", "180,000+", 6000, 10, 5, 10, 10, 35]
+   ]
+  }
+ ]
+}

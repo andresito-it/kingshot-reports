@@ -84,6 +84,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/build_excel.py` | The day's Excel. It stops if the troops do not add up to the totals of the game. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
 | `data/day.example.json` | A day with invented players: every main field the Excel reads. |
+| `data/rewards.json` | Chests, building rewards, coordinates and rebel troops of one kingdom. |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it as
 an artifact called **"Sanc & Fort Kit [TAG]"** (with your alliance tag, e.g. "Sanc & Fort Kit [ABC]") in
@@ -96,6 +97,7 @@ your Claude account, so every new chat can use it:
 | `kit.json` | Your join rules (or none) and which cover goes with each building. [Example](kit.example.json) | you answer, Claude writes it (once) |
 | `covers/` | A cover for Sanctuaries and one for Fortresses. [How to make them](covers/README.md) | you (once) |
 | `heroes/` | Hero portraits cut from your own screenshots, so Claude recognises them next time. None are included here | Claude, after you confirm each name |
+| `data/rewards.json` | Only if your kingdom's rewards or coordinates are different | Claude (once) |
 | `history/` | One JSON file per day: the source of truth for the Excel. [Details](history/README.md) | Claude, every day |
 
 There are **no page templates** in this kit ([why](templates/README.md)).
@@ -128,6 +130,12 @@ There are **no page templates** in this kit ([why](templates/README.md)).
 | Troop Detail | Every troop line; the other sheets are calculated from it. |
 | Players | With two or more buildings: who was in each one. |
 | Names | Optional: in-game name of each player. |
+
+## Rewards
+
+The Excel has a Rewards sheet from the start, with the chests, the reward and coordinates of each building and the rebel
+troops **of one kingdom**. Claude checks them with you the first time; if yours are different, it saves your own copy in your
+kit (`data/rewards.json`). **Optional:** if you don't want the sheet, say so once and it is left out.
 
 ## Rules the reports follow
 

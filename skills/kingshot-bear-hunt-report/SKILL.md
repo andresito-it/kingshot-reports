@@ -178,6 +178,8 @@ sentence (ask the user for clean text strips, or edit the trap number), and add 
   note in Data Check and Notes & Incidents, and leaves them out of Attendance, Absent & New and the
   main / farm split. No manual note needed.
 - Other notes for a day: `"notes": [{"bear": "Bear 2", "type": "Event", "note": "..."}]`.
+- The Tier Rewards sheet is optional: if the user does not want it, save `"rewards_sheet": false` in `kit.json` and add
+  `--no-rewards-sheet` to `build_excel.py`.
 - Tier rewards changed in the game? Re-read the Personal Damage Rewards panel and update a copy of
   `tier_rewards.json` in the kit (`data/`), and pass it with `--tiers`.
 

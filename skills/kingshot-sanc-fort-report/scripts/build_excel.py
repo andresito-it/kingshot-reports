@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build_excel.py - Garrison_Report_Sanc_Fort_<date>.xlsx from one day file.
 
-    python3 build_excel.py day.json [out.xlsx] [--kit kit.json] [--no-names-sheet]
+    python3 build_excel.py day.json [out.xlsx] [--kit kit.json] [--no-names-sheet] [--rewards kit/data/rewards.json] [--no-rewards-sheet]
     python3 recalc.py --font Arial out.xlsx                       # must end with errors: none, fonts: {'Arial'}
 
 Everything that changes from day to day lives in day.json (invented example: data/day.example.json): buildings,
@@ -44,13 +44,14 @@ day.json
   battle_time_note   line under the Battle Reports tables (mail time -> UTC)
   rewards_status  {building: text} for buildings fought but not won today (optional)
 """
-import sys, json, datetime, argparse
+import sys, os, json, datetime, argparse
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.formatting.rule import DataBarRule, CellIsRule, FormulaRule
 CREDIT='kingshot-reports by andresito-it'; ABOUT='Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports'
 _ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
 _ap.add_argument("day"); _ap.add_argument("out",nargs="?"); _ap.add_argument("--kit"); _ap.add_argument("--no-names-sheet",action="store_true")
+_ap.add_argument("--rewards",help="your data/rewards.json; without it, the one of the skill"); _ap.add_argument("--no-rewards-sheet",action="store_true")
 ARGS=_ap.parse_args()
 DAY=json.load(open(ARGS.day,encoding="utf-8"))
 RULES=(json.load(open(ARGS.kit,encoding="utf-8")).get("rules") or {}) if ARGS.kit else {}
@@ -68,9 +69,8 @@ def troop(name):
     return (name,t)
 PALETTE=["D9822B","2A9D8F","7B5EA7","C0504D","4F81BD","9BBB59","8064A2","F79646"]
 # Fixed map coordinates (Battle > Ruins). The rally header shows its own coordinates: those go in Rally vs Garrison.
-COORDS={"Fortress No. 1":"X:597, Y:800","Fortress No. 2":"X:400, Y:597","Fortress No. 3":"X:597, Y:400","Fortress No. 4":"X:800, Y:597",
- "Sanctuary 1":"X:237, Y:828","Sanctuary 2":"X:237, Y:606","Sanctuary 3":"X:237, Y:348","Sanctuary 4":"X:366, Y:237","Sanctuary 5":"X:588, Y:237","Sanctuary 6":"X:846, Y:237",
- "Sanctuary 7":"X:957, Y:348","Sanctuary 8":"X:957, Y:606","Sanctuary 9":"X:957, Y:828","Sanctuary 10":"X:846, Y:957","Sanctuary 11":"X:606, Y:957","Sanctuary 12":"X:366, Y:957"}
+RWD=json.load(open(ARGS.rewards or os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","data","rewards.json"),encoding="utf-8"))
+COORDS={b[0]:b[1] for b in RWD["buildings"]}
 B={}; CONTRIB={}; HERB={}; EXTRA={}; BATTLE={}; RNOTE={}
 JA="Joined after the capture — not in the rally or the garrison"
 for i,b in enumerate(DAY["buildings"]):
@@ -288,10 +288,7 @@ pl.freeze_panes="B5"
 # ---------- Rewards ----------
 rws=wb.create_sheet("Rewards")
 title(rws,"Rewards — Sanctuary & Fortress Battle",f"{DATE} · Generic chests are the same for every Sanctuary and every Fortress (Fortress gives more chests). Each building also has its own allocatable reward.")
-CH=[("Warrior's Chest","Victory · Participation","Each governor who defeated the Rebels",1,2,[("100 Gems",4),("1h Training Speedup",10),("1h Healing Speedup",10),("5,000 Hero XP",5)]),
-    ("Ally's Chest","Victory · Alliance","All members of the alliance that defeated the Rebels",1,2,[("100 Gems",2),("5m Construction Speedup",60),("5m Research Speedup",60),("1K Bread",400),("1K Wood",400),("1K Stone",80),("1K Iron",20)]),
-    ("Ruler's Chest","Victory · Allocatable","Allocated by the alliance",40,100,[("Platinum Key",2),("5m General Speedup",10),("1K Bread",200),("1K Wood",200),("1K Stone",40),("1K Iron",10)]),
-    ("Controller's Chest","Control · Alliance","Members of the alliance that controls the building",1,2,[("Gold Key",1),("Platinum Key",2),("5,000 Hero XP",2)])]
+CH=[(x["name"],x["section"],x["who"],x["per_sanctuary"],x["per_fortress"],x["items"]) for x in RWD["chests"]]
 r=4; rws.cell(r,1,"Generic chests").font=F(bold=True,size=12); r+=1
 head(rws,r,["Chest","Section","Who gets it","Chests per Sanctuary","Chests per Fortress"]); r+=1; CR={}
 for name,sec,who,sq,fq,_ in CH:
@@ -309,24 +306,15 @@ for name,sec,who,sq,fq,items in CH:
         r+=1
 rws.cell(r,1,"Ruler's Chest totals are for the whole alliance (allocated); the other chests are per governor / member.").font=F(italic=True,color="666666"); r+=2
 rws.cell(r,1,"Building rewards (allocatable, for the controlling alliance)").font=F(bold=True,size=12); r+=1
-rws.cell(r,1,"Sanctuaries rotate 4 rewards: Epic Hero Shard Chest (1, 5, 9), Hero XP (2, 6, 10), General Speedup (3, 7, 11), Teleporter (4, 8, 12). Grey = not contested today.").font=F(italic=True,color="666666"); r+=1
-F_P,F_G,S_P,S_G=53047200,"345K",10491876,"169.4K"
+rws.cell(r,1,(RWD.get("buildings_note","")+" Grey = not contested today.").strip()).font=F(italic=True,color="666666"); r+=1
 head(rws,r,["Building","Today","Coordinates","Reward","Quantity","Recommended Power","Rebel Garrison","Note"]); r+=1
-F_P,F_G,S_P,S_G=53047200,"345K",10491876,"169.4K"
-EPIC=("Custom Epic Hero Shard Chest",300,"1 Epic Hero shard of your choice: Howard, Gordon, Quinn, Chenko or Diana")
-SPD=("1h General Speedup",400,"400 hours of speedup in total"); XP=("10,000 Hero XP",300,"3,000,000 Hero XP in total"); TP=("Advanced Teleporter",90,"Teleport your town to a chosen location")
 NC="Not contested today"
 STATUS=dict(DAY.get("rewards_status",{}))
 def today(n):
     if n in STATUS: return STATUS[n]
     if n in B: return "Battle (lost)" if B[n].get("fight") else "Captured today"
     return NC
-FORT=[("Jaeger Shard",420,"10 shards recruit Jaeger; also used to ascend him"),("Mythic Conquest Skill Book",600,"Upgrades a Mythic Hero's Conquest Skill level"),
-      ("Mythic Expedition Skill Manual",600,"Mythic Expedition Skill Manual"),("100 Enhancement XP Part",500,"100 hero Gear Enhancement XP each (50,000 in total)")]
-BR=[(f"Fortress No. {i+1}",today(f"Fortress No. {i+1}"),COORDS[f"Fortress No. {i+1}"],FORT[i][0],FORT[i][1],F_P,F_G,FORT[i][2]) for i in range(4)]
-SANC={1:EPIC,2:XP,3:SPD,4:TP,5:EPIC,6:XP,7:SPD,8:TP,9:EPIC,10:XP,11:SPD,12:TP}
-for i in range(1,13):
-    rw_,q_,note=SANC[i]; BR.append((f"Sanctuary {i}",today(f"Sanctuary {i}"),COORDS[f"Sanctuary {i}"],rw_,q_,S_P,S_G,note))
+BR=[(b[0],today(b[0]),*b[1:]) for b in RWD["buildings"]]
 for row in BR:
     for j,v in enumerate(row,1):
         c=rws.cell(r,j,v); c.border=box; c.font=BLUE if j in (2,3,4,5,6,7) else F(bold=(j==1))
@@ -335,6 +323,7 @@ for row in BR:
         if row[1]==NC: c.font=Font(name=AR,color="7F7F7F",bold=(j==1)); c.fill=GREY
     r+=1
 for col,w in zip("ABCDEFGH",[20,26,16,30,10,19,15,60]): rws.column_dimensions[col].width=w
+if ARGS.no_rewards_sheet: del wb["Rewards"]
 # ---------- Heroes ----------
 hs=wb.create_sheet("Heroes")
 title(hs,"Heroes — reference"+(" & join rule" if VALID else ""),f"{DATE} · Only the FIRST hero of each joiner counts; the rally leader uses their own 3 heroes."+(f" Alliance rule for joiners: {VTXT} first, or no hero." if VALID else ""))

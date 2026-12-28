@@ -14,4 +14,5 @@ kits/*/covers/cover_*.jpg
 kits/*/heroes/
 kits/*/history/battle_*.json
 kits/*/history/edition_*.json
-kits/*/data/rewards.json
+kits/*/data/rewards*.json
+kits/*/data/tier_rewards.json

@@ -27,6 +27,7 @@ SKILL/scripts/  video_cards.py (recording -> images; uses assistivetouch.py, ral
                 make_pdf.py, build_excel.py (the day's Excel from day.json), recalc.py,
                 fit_screen.py (other phones)
 SKILL/data/day.example.json   a day with invented players: every field the Excel reads
+SKILL/data/rewards.json   chests, building rewards, coordinates and rebel troops of one kingdom
 SKILL/data/screens.npz   colours of the fixed parts of each screen, for fit_screen.py
 ```
 
@@ -42,6 +43,7 @@ config/names.json             in-game name -> Player (only without Player Names)
 kit.json                      join rules (first heroes, formation, full march) and covers
 covers/cover_sanctuary.jpg    covers made by the user (+ cover_fortress.jpg, optional winner covers)
 heroes/<Name>.png             portraits cut from the user's own screenshots, once the user has named them
+data/rewards.json             optional: only if this kingdom is different
 history/day_YYYY-MM-DD.json   one file per day: source of truth for the Excel
 ```
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
@@ -142,9 +144,10 @@ python3 SKILL/scripts/recalc.py --font Arial Garrison_Report_Sanc_Fort_YYYY-MM-D
 Names sheet: put the in-game names of the day in `"names"` of the day file. Add `--no-names-sheet`
 according to `"names_sheet"` in `config/alliance.json` (`"auto"`: with the Player Names list, leave it out).
 
-The building coordinates, the rewards and the rebels' troops in the Rewards sheet are the ones of the
-kingdom where this was made. **The first time, ask for a screenshot of the building's reward and
-coordinates** and correct `COORDS` / the rewards table if theirs are different.
+**Rewards sheet**: the coordinates, rewards and rebels' troops of `SKILL/data/rewards.json` are the ones of the kingdom
+where this was made. **The first time, ask for a screenshot of the building's reward and coordinates.** If theirs are
+different, copy the file to the kit as `data/rewards.json`, correct it there, and always add `--rewards kit/data/rewards.json`.
+The sheet is optional: if the user does not want it, save `"rewards_sheet": false` in `kit.json` and add `--no-rewards-sheet`.
 
 ## Something is missing
 - No rally screen: the PDF has the garrison only and `"rally": null` for each player of that building in

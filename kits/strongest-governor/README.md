@@ -128,6 +128,11 @@ There are **no page templates** in this kit: the ranking pages are your screensh
 | Week Rewards & Info | The whole-event rewards you sent (Total ranking, Cross-Kingdom rankings, milestones…). |
 | Notes & Sources | How the workbook is built: sources, cap rule, tags, names. |
 
+## Rewards
+
+There are no fixed values here: targets and rewards change with the age of your server, so the Excel only shows the ones you
+send. **Optional:** without those screens the report is made all the same, and that part says "Pending".
+
 ## Rules the reports follow
 
 - Names are written exactly as the game shows them (decorated letters, CJK…); tags are

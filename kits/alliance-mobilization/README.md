@@ -122,6 +122,12 @@ There are **no page templates** in this kit: the pages are your own screenshots,
 | Rewards *(optional)* | Your Rewards screens. |
 | Names *(optional)* | Every in-game name and the Player it belongs to. |
 
+## Rewards
+
+**Optional.** The Excel can have a Rewards sheet with what each place gives, for players and for alliances. To add it, tell Claude
+*"add the rewards"*. It starts from the values of one league and corrects them with your own **Rewards** screens, because they can
+change with the league. Without that, the Excel simply has no such sheet.
+
 ## The rules are yours
 
 Every alliance is different. These are only how the author's alliance does it:

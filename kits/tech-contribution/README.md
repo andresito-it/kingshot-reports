@@ -78,6 +78,7 @@ Kit [ABC]") in your Claude account, so every new chat can use it:
 | `kit.json` | Where the dates go on your cover, the file name prefix and, only for other phone sizes, the zones of the mail screenshot. [Example](kit.example.json) | Claude (once) |
 | `covers/` | 1 empty cover, optional: without it the PDF gets a plain cover. [How to make it](covers/README.md) | you (once) |
 | `index.html`, `assets/`, `scripts/` | The page you see when you open the kit: steps, previews, rules, weeks and files, in your language | Claude, every week |
+| `data/rewards.json` | Only if your mail shows other gems or coins | Claude (once) |
 | `history/` | One JSON per week: the source of truth for the Excel. [Details](history/README.md) | Claude, every week |
 
 There are **no page templates** in this kit: the ranking page is the mail itself, stitched.
@@ -125,6 +126,11 @@ that week is kept on its own sheet and left out of every statistic; streaks cont
 `config/names.json`, and leaves it out when you use the shared [Player Names](../player-names/) list
 (it would only be a copy of it). To have it always or never, set `"names_sheet"` to `true` or `false` in
 `config/alliance.json`, or just tell Claude.
+
+## Rewards
+
+The gems and coins of each rank are two columns of the ranking, from the start. If your mail shows other amounts, tell Claude and
+it saves your own copy in your kit (`data/rewards.json`).
 
 ## Rules the reports follow
 

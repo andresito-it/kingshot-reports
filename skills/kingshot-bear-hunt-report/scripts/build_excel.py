@@ -143,6 +143,7 @@ def load(history_dir, renames=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', required=True); ap.add_argument('--history', required=True)
+    ap.add_argument('--no-rewards-sheet', action='store_true', help='leave the Tier Rewards sheet out')
     ap.add_argument('--tiers', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--no-names-sheet', action='store_true', help='leave the Names sheet out (names kept in the Player Names list)')
     ap.add_argument('--names', help='names.json: people under an old label in the history are shown under their Player')
@@ -427,6 +428,7 @@ def main():
             TR.cell(k + 1 + i, 1, n).font = F(b=True); TR.cell(k + 1 + i, 4, d).font = F(sz=10, color=MUTED)
     TR.freeze_panes = 'D5'
     widths(TR, {'A': 6, 'B': 20, 'C': 14, **{L(c): 15 for c in range(4, 4 + len(tr['columns']))}})
+    if a.no_rewards_sheet: del wb['Tier Rewards']
 
     # ------------------------------------------------ Hist sheets go after Tier Rewards (already created; move)
     for b in BEARS:
