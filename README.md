@@ -34,9 +34,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2026-12-28 | Tech Contribution: header bands and avatars covered by an arrow can be repaired |
 | 2026-12-27 | Bear Hunt: rows covered or cut in a screenshot can be rebuilt |
 | 2026-12-27 | **New event: Alliance Mobilization** |
-| 2026-12-26 | **New event: Tri-Alliance Clash** |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

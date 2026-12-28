@@ -75,7 +75,10 @@ data/rewards.json          optional: only if the game changed the rewards
 4. **Look at** `page2_top.png` and `page2_bottom.png` before delivering: the page must start at the
    "No. 1" band and end after the last player, with no phone bars, mail header or Delete button. If the
    stitch printed inpainted rows, look at those rows of `strip.png` too (card edges, divider line,
-   avatar corners). Low confidence or a scroll ≤ 0 in a join = wrong order or a missing screenshot.
+   avatar corners). The sides of a "No. 4-10" / "No. 11-25" band are repaired by the script; a damaged
+   player row is repaired with `"patches"` in `week.json` (copy the clean pixels from another screenshot,
+   or the same part of an identical avatar frame in another row). If a piece of the mail text or of the
+   "Expires in" line shows in the previews, set `"crop"` in `week.json` for that week. Low confidence or a scroll ≤ 0 in a join = wrong order or a missing screenshot.
 5. **Save** the new history file (and any new names) to the kit right away.
 
 **A week that should not count** (e.g. most members were out of the alliance that week, so the mail is

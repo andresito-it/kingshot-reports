@@ -13,7 +13,8 @@ screenshots is measured with cv2.matchTemplate inside the scrolling zone (top..b
   arrow_top / arrow_bottom   the mail viewer draws two fixed arrows (previous / next mail) at mid
                  height, over the list. For every row of the strip the script takes the screenshot in
                  which no arrow falls on it; only if there is none, the arrow is painted out (inpaint)
-                 and the rows are printed so you can check them by eye.
+                 and the rows are printed so you can check them by eye. If they fall on the edge of a
+                 "No. 4-10" / "No. 11-25" band, its sides are copied from the other band.
 Prints the confidence and scroll of every join; a WARNING means the order is wrong or a join must
 be checked by eye. Also writes <strip>_small.png (390 px wide) to look at the whole strip.
 """
@@ -79,6 +80,26 @@ for gy in range(G0, G1):
         if best not in INP: INP[best] = inp(ims[best])
         out[gy - G0] = INP[best][gy - S[best]]
     else: out[gy - G0] = ims[best][gy - S[best]]
+# 4) painted rows on the edge of a "No. 4-10" / "No. 11-25" band: copy both sides from the other band, which is identical.
+#    Player rows are not touched: fix them with "patches" in week.json (see run_week.py).
+BAND = np.array([152, 180, 205])                 # beige of the band (BGR) at x = 1000
+groups = np.split(np.array(fb), np.flatnonzero(np.diff(fb) > 1) + 1) if fb else []
+bad = np.zeros(len(out), bool)
+for g in groups: bad[g - G0] = True
+for g in groups:
+    a, b = g[0] - G0, g[-1] - G0
+    print('  inpainted group: strip rows', a, b)
+    a0, b0 = max(0, a - 70), min(len(out), b + 8)
+    T = out[a0:b0, 960:1060]
+    if (np.abs(T[:, 40].astype(int) - BAND).sum(1) < 30).sum() < 40: continue        # not a band
+    d = cv2.matchTemplate(out[:, 960:1060], T, cv2.TM_SQDIFF)[:, 0] / T.size
+    for y in range(len(d)):
+        if bad[y:y + len(T)].any(): d[y] = 1e9
+    y = int(d.argmin())
+    if d[y] > 25: print('  WARNING: no clean band to copy from, check it by eye'); continue
+    src = y + (a - a0); n = b - a + 1
+    for x0, x1 in ((0, 125), (1065, 1170)): out[a:b + 1, x0:x1] = out[src:src + n, x0:x1]
+    print('  band sides copied from strip row', src, 'error %.1f' % d[y])
 print('inpainted rows:', (fb[0], fb[-1], len(fb)) if fb else 'none')
 cv2.imwrite(out_path, out); print(out_path, out.shape)
 cv2.imwrite(out_path.replace('.png', '_small.png'), cv2.resize(out, (390, out.shape[0] * 390 // 1170)))

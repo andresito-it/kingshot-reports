@@ -29,8 +29,8 @@ Excel looks like:
 To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
 the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Weekly_Alliance_Tech_Contribution_Nov23-29_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/tech-contribution/examples/Weekly_Alliance_Tech_Contribution_Nov23-29_2026%20%28example%29.xlsx).
 
-**Tested on real reports.** This kit comes from a workflow that has produced 18 weekly reports since
-August 2026 (as of December 21, 2026). The first months were made with earlier versions of the process;
+**Tested on real reports.** This kit comes from a workflow that has produced 19 weekly reports since
+August 2026 (as of December 28, 2026). The first months were made with earlier versions of the process;
 the scripts published here reproduce the latest real week exactly (same stitched page, same figures).
 
 ## Only the Top 25, on purpose
@@ -57,7 +57,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 |---|---|
 | `SKILL.md` | Step-by-step instructions Claude follows: reading the mail, names, checks, building the files, first-time setup. |
 | `scripts/run_week.py` | The whole week in one command: checks the data, saves the week in your history, stitches the mail, builds the Excel, recalculates it and makes the PDF. |
-| `scripts/mail_stitch.py` | Joins the mail screenshots into one continuous strip. It measures the scroll between screenshots and avoids the two arrows the mail viewer draws over the list. |
+| `scripts/mail_stitch.py` | Joins the mail screenshots into one continuous strip. It measures the scroll between screenshots and avoids the two arrows the mail viewer draws over the list, and repairs the header bands when an arrow covers their edge. |
 | `scripts/tech_pdf.py` | Builds the PDF: your cover with the dates stamped on it + the Top 25 page. Writes preview images to check the top and bottom of the page. |
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |

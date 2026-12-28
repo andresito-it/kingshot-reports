@@ -10,6 +10,10 @@ week.json
   "top":   [["Storm·Rider", 255240], ...],         the names EXACTLY as shown in the game + points, in the order of the mail
   "names": {"Storm·Rider": "Rider", ...},          in-game name -> Player, only for the names that differ from their Player
   "excluded": "reason",                            optional: week shown apart and not counted (see build_excel.py)
+  "patches": [{"y": [a, b], "x": [x0, x1], "shot": 2, "src": y}],   optional: repairs player rows covered by an arrow in every
+                                                   screenshot. Copies clean pixels into rows a..b of strip.png from row "src" of
+                                                   screenshot "shot" (0 = first, 1170 wide) or, without "shot", of the strip itself
+  "crop": [450, 57],                               optional: rows cut off the top / bottom of the strip, this week only
   "notes": "text",                                 optional
   "names_sheet": true,                             optional (default true): false = no Names sheet in the Excel
   "outdir": "/mnt/user-data/outputs"               optional
@@ -62,6 +66,17 @@ run = lambda *a_: subprocess.run([sys.executable, *a_], check=True)
 m = kit.get('mail', {})
 z = ['--zones', ','.join(str(v) for v in m['zones'])] if m.get('zones') else []
 run(os.path.join(HERE, 'mail_stitch.py'), *z, 'strip.png', *W['shots'])
+if W.get('patches'):
+    import cv2
+    strip = cv2.imread('strip.png'); clean = strip.copy()
+    for q in W['patches']:
+        (a, b), (x0, x1) = q['y'], q['x']; src = clean
+        if q.get('shot') is not None:
+            src = cv2.imread(W['shots'][q['shot']])
+            if src.shape[1] != 1170:
+                src = cv2.resize(src, (1170, round(src.shape[0] * 1170 / src.shape[1])), interpolation=cv2.INTER_CUBIC)
+        strip[a:b, x0:x1] = src[q['src']:q['src'] + b - a, x0:x1]
+    cv2.imwrite('strip.png', strip); print('patches applied:', len(W['patches']))
 # ---- 2. Excel
 xlsx = os.path.join(out, stem + '.xlsx')
 cmd = [os.path.join(HERE, 'build_excel.py'), '--config', os.path.join(KIT, 'config', 'alliance.json'), '--history', hd,
@@ -75,7 +90,7 @@ if r.returncode: die('recalc found formula errors or a wrong font: do not delive
 import glob
 covers = sorted(glob.glob(os.path.join(KIT, 'covers', 'cover_tech_*')))
 if not covers: die('no covers/cover_tech_* in the kit')
-cs = kit['cover_stamp']; crop = m.get('crop', [450, 57])
+cs = kit['cover_stamp']; crop = W.get('crop') or m.get('crop', [450, 57])
 sys.path.insert(0, HERE)
 from tech_pdf import make
 make(covers[0], cover_text, 'strip.png', os.path.join(out, stem + '.pdf'), cs['cx'], cs['cy'], cs['width'], crop[0], crop[1],

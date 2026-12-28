@@ -3,6 +3,16 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-28
+
+- **Tech Contribution**, fixes from a real weekly report (install the skill again:
+  [`dist/kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip)):
+  - An arrow of the mail viewer covered the edge of the "No. 11-25" band in every screenshot and left it deformed. The
+    band is now repaired by itself, with the sides of the "No. 4-10" band.
+  - An avatar frame covered the same way can be repaired with the new optional `patches` in `week.json`, and `crop` can
+    be set for a single week.
+- Real-use figures updated: Tech Contribution, 19 weekly reports.
+
 ## 2026-12-27
 
 - **New event: [Alliance Mobilization](kits/alliance-mobilization/)**. One PDF per edition (cover, results screen and both
