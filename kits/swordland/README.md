@@ -135,9 +135,8 @@ There are **no page templates** in this kit ([why](templates/README.md)).
 ## Known limits
 
 - Only **iPhone screens of 1170 × 2532**. Other sizes are not supported yet.
-- The Summit League uses the same pages and Excel, but its **cover** has not been run on a real battle with these
-  published scripts yet. If the banners or the shield are cut wrong, open an
-  [issue](https://github.com/andresito-it/kingshot-reports/issues).
+- The Summit League uses the same pages and Excel. Its **cover** was checked with a real event screen; the result and mail
+  pages have only been run on a real Showdown with these published scripts.
 - The final report of a Summit League season (qualifier, championship, leaderboard) and the reward tables are not included.
 
 ## Requirements (technical)

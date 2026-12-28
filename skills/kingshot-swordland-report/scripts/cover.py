@@ -19,6 +19,7 @@ kit.json -> "cover" (pixels of the finished cover, "width" wide):
   "templates": {"showdown": "covers/cover_showdown.png", "summit": "covers/cover_summit.png"}, "width": 1024,
   "showdown": {"shield": [centre_x, top, width], "left": {"banner": [centre_x, top, height], "name": [centre_x, y, max_width],
                "power": [centre_x, y]}, "right": {...}, "legion": [centre_x, y, size], "date": [centre_x, y, max_width]},
+  "front" (optional): [x0, y0, x1, y1], piece of the template that stays in front of the shield, e.g. the middle of a plate
   "summit": the same + "season": [centre_x, y, max_width], "round": [centre_x, y, max_width],
   "shields": {"Master": "covers/shield_master.png"}     optional sharper pictures; without one, the shield of the screen is used
 A shield picture is used only for its own tier: never another tier's.
@@ -35,7 +36,7 @@ CJK = next((f for f in ('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc', 
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'; SS = 4
 # where things are on the main screen: banner boxes (x0, x1, y0, y1, first row of the kingdom pill, plain columns beside it) and shield box
 SCREEN = {'showdown': dict(left=(215, 450, 1405, 1700, 1625, (198, 214), (452, 468)), right=(705, 950, 1405, 1700, 1625, (690, 706), (952, 968)), shield=(700, 1050, 420, 710)),
-          'summit': dict(left=(222, 442, 1258, 1552, 1482, (205, 221), (444, 460)), right=(718, 938, 1258, 1552, 1482, (702, 717), (940, 956)), shield=(785, 1050, 425, 650))}
+          'summit': dict(left=(222, 442, 1258, 1552, 1482, (205, 221), (444, 460), (26, 203)), right=(718, 938, 1258, 1552, 1482, (702, 717), (940, 956), (27, 202)), shield=(785, 1050, 425, 650))}
 try:
     from fontTools.ttLib import TTFont
     HAS = set(TTFont(MAIN).getBestCmap())
@@ -67,7 +68,7 @@ def centre(base, im, cx, cy): base.alpha_composite(im, (round(cx - im.width / 2)
 
 def banner(src, box):
     """banner and "#kingdom" pill without the panel behind them"""
-    x0, x1, y0, y1, pill, c1, c2 = box; D = np.asarray(Image.open(src).convert('RGB')).astype(float); reg = D[y0:y1, x0:x1]; h, w = reg.shape[:2]
+    x0, x1, y0, y1, pill, c1, c2 = box[:7]; D = np.asarray(Image.open(src).convert('RGB')).astype(float); reg = D[y0:y1, x0:x1]; h, w = reg.shape[:2]
     bg = np.median(np.concatenate([D[y0:y1, a:b] for a, b in (c1, c2)], 1), 1)[:, None]
     a = np.clip((np.abs(reg - bg).max(2) - 14) / 36, 0, 1); py = pill - y0
     solid = np.vstack([ndimage.binary_fill_holes(ndimage.binary_closing(z > .25, iterations=2)) for z in (a[:py], a[py:])])
@@ -77,6 +78,7 @@ def banner(src, box):
     F[sh] = (12, 18, 40); a[sh] = .5; F[tx] = reg[tx]; a[tx] = 1
     lab, n = ndimage.label(a > .16); sz = ndimage.sum(a > .16, lab, range(1, n + 1)); keep = np.isin(lab, [i + 1 for i, s in enumerate(sz) if s > 400])
     a = np.where(ndimage.binary_dilation(keep, iterations=2), a, 0)
+    if len(box) > 7: a[:py - 4, :box[7][0]] = 0; a[:py - 4, box[7][1]:] = 0      # glow of the panel beside the banner
     im = Image.fromarray(np.dstack([F, a * 255]).astype(np.uint8), 'RGBA'); return im.crop(im.getbbox())
 
 
@@ -105,7 +107,8 @@ def make(kitfile, c, out):
     if Image.open(c['screen']).size != (1170, 2532): raise SystemExit('"screen" must be an iPhone screenshot of 1170 x 2532')
     if g.get('shield'):
         own = (kit.get('shields') or {}).get(c.get('tier')); s = Image.open(os.path.join(root, own)).convert('RGBA') if own else shield(c['screen'], B['shield'])
-        cx, top, w = g['shield']; s = s.resize((w, round(s.height * w / s.width)), Image.LANCZOS); im.alpha_composite(s, (round(cx - w / 2), top))
+        cx, top, w = g['shield']; s = s.resize((w, round(s.height * w / s.width)), Image.LANCZOS); front = g.get('front') and im.crop(g['front']); im.alpha_composite(s, (round(cx - w / 2), top))
+        if front: im.paste(front, tuple(g['front'][:2]))  # the plate under the shield stays in front of its tip
         print('shield:', own or f"cut from the screen (add a sharp one as \"{c.get('tier')}\" in kit.json when you have it)")
     for side, fill, edge in (('left', (205, 240, 255), (12, 38, 80)), ('right', (255, 226, 220), (92, 14, 18))):
         d, p = c[side], g[side]; b = banner(c['screen'], B[side]); cx, top, h = p['banner']; b = b.resize((round(b.width * h / b.height), h), Image.LANCZOS)

@@ -12,9 +12,12 @@ To get notified of new events, click **Watch → All Activity** at the top of th
     the last ranking, and keeps one participation history for both events. It is built from one JSON file per battle.
   - Your personal rewards are cut from the mail, and no game art is included: shields and banners come from your own
     screenshots.
-  - Known limits: only iPhone 1170 × 2532 screens; the Summit League cover has not been run on a real battle with these
-    scripts yet.
+  - Known limit: only iPhone 1170 × 2532 screens.
   - Skill ready to install: [`dist/kingshot-swordland-report.zip`](dist/kingshot-swordland-report.zip).
+- **Swordland**, Summit League cover checked with a real event screen (install the skill again:
+  [`dist/kingshot-swordland-report.zip`](dist/kingshot-swordland-report.zip)). The tip of the shield covered the name of the
+  round: a plate of your template can now stay in front of it (`front` in `kit.json`). The glow of the panel beside the
+  banners is removed.
 - **Tech Contribution**, fixes from a real weekly report (install the skill again:
   [`dist/kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip)):
   - An arrow of the mail viewer covered the edge of the "No. 11-25" band in every screenshot and left it deformed. The
