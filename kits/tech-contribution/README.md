@@ -1,8 +1,8 @@
 # Tech Contribution kit
 
-Turns⁠​‌​​‌‌​‌​‌‌​​​​‌​‌‌​​‌​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌‌‌​​‌​​‌​​​​​​‌‌​​​​‌​‌‌​‌‌‌​​‌‌​​‌​​​‌‌‌​​‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌‌‌‌​​‌​‌‌​‌​‌‌​‌​​‌​‌‌‌​‌​​​​‌​​​​​​​‌​‌‌​‌​​‌​​​​​​‌​‌​‌​​​‌‌​‌​​​​‌‌​​‌​‌​​‌​​​​​​‌​​‌‌‌‌​‌‌​‌‌‌​​‌‌​​‌​‌​​‌​​​​​​‌​‌​​​​​‌‌​‌​​‌​‌‌​​‌​‌​‌‌​​​‌‌​‌‌​​‌​‌​​‌​​​​​​‌‌​‌​​‌​‌‌‌​​‌‌​​‌​​​​​​‌‌‌​​‌​​‌‌​​‌​‌​‌‌​​​​‌​‌‌​‌‌​​​​‌​​​​‌⁠ the weekly **Alliance Tech Contribution** mail (the Top 25 the game sends every Monday) into:
+Turns⁠​‌​​‌‌​‌​‌‌​​​​‌​‌‌​​‌​​​‌‌​​‌​‌​​‌​​​​​​‌‌​​​‌​​‌‌‌‌​​‌​​‌​​​​​​‌‌​​​​‌​‌‌​‌‌‌​​‌‌​​‌​​​‌‌‌​​‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌‌‌‌​​‌​‌‌​‌​‌‌​‌​​‌​‌‌‌​‌​​​​‌​​​​​​​‌​‌‌​‌​​‌​​​​​​‌​‌​‌​​​‌‌​‌​​​​‌‌​​‌​‌​​‌​​​​​​‌​​‌‌‌‌​‌‌​‌‌‌​​‌‌​​‌​‌​​‌​​​​​​‌​‌​​​​​‌‌​‌​​‌​‌‌​​‌​‌​‌‌​​​‌‌​‌‌​​‌​‌​​‌​​​​​​‌‌​‌​​‌​‌‌‌​​‌‌​​‌​​​​​​‌‌‌​​‌​​‌‌​​‌​‌​‌‌​​​​‌​‌‌​‌‌​​​​‌​​​​‌⁠ the weekly **Alliance Tech Contribution** mail (the ranking the game sends every Monday, with up to 25 players) into:
 
-- **One PDF per week** — a cover with the dates of the week, plus the whole Top 25 as one long, clean
+- **One PDF per week** — a cover with the dates of the week, plus the whole ranking as one long, clean
   page (all the screenshots stitched together, without the phone bars or the mail buttons).
 - **A cumulative Excel** — the week's ranking compared with each player's previous appearance, a Hall
   of Fame, streaks, charts, a summary of every week and the full history of ranks and points.
@@ -33,7 +33,9 @@ the file, which then opens in the phone's preview or in Excel / Numbers / Google
 August 2026 (as of December 28, 2026). The first months were made with earlier versions of the process;
 the scripts published here reproduce the latest real week exactly (same stitched page, same figures).
 
-## Only the Top 25, on purpose
+## Only the mail, on purpose
+
+The mail lists up to 25 players. In some alliances it lists fewer (we have seen 9): the report works the same.
 
 The report uses **only the mail**. The mail is fixed: it arrives once the week is over and never changes.
 The full alliance ranking inside the game resets at the end of the week, so it has to be captured in the
@@ -58,7 +60,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `SKILL.md` | Step-by-step instructions Claude follows: reading the mail, names, checks, building the files, first-time setup. |
 | `scripts/run_week.py` | The whole week in one command: checks the data, saves the week in your history, stitches the mail, builds the Excel, recalculates it and makes the PDF. |
 | `scripts/mail_stitch.py` | Joins the mail screenshots into one continuous strip. It measures the scroll between screenshots and avoids the two arrows the mail viewer draws over the list, and repairs the header bands when an arrow covers their edge. |
-| `scripts/tech_pdf.py` | Builds the PDF: your cover with the dates stamped on it + the Top 25 page. Writes preview images to check the top and bottom of the page. |
+| `scripts/tech_pdf.py` | Builds the PDF: your cover with the dates stamped on it + the ranking page. Writes preview images to check the top and bottom of the page. |
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
 | `scripts/stamp.py` | Writes the dates on the cover (gold letters). |

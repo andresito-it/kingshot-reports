@@ -1,14 +1,14 @@
 ---
 name: kingshot-tech-contribution-report
-description: Use when the user sends the screenshots of the weekly Kingshot Alliance Tech Contribution ranking mail (Top 25) and wants the weekly PDF and the cumulative Excel (e.g. "weekly tech of last week"), or asks to set up the Tech Contribution kit for the first time.
+description: Use when the user sends the screenshots of the weekly Kingshot Alliance Tech Contribution ranking mail (up to 25 players) and wants the weekly PDF and the cumulative Excel (e.g. "weekly tech of last week"), or asks to set up the Tech Contribution kit for the first time.
 ---
 
 # Kingshot · Weekly Tech Contribution report
 
-Every Monday the game sends each alliance a mail with the **Top 25 of the week's Alliance Tech
-Contribution** (names, points, gems and coins). The user sends the screenshots of that mail. Deliver:
+Every Monday the game sends each alliance a mail with the **ranking of the week's Alliance Tech
+Contribution**, up to 25 players (names, points, gems and coins). The user sends the screenshots of that mail. Deliver:
 
-1. **The PDF**: cover with the dates of the week + the Top 25 as one long page (the mail, stitched).
+1. **The PDF**: cover with the dates of the week + the ranking as one long page (the mail, stitched).
 2. **The cumulative Excel**, rebuilt from the kit's history with the new week.
 
 Only the mail is used. It is fixed data; the full in-game ranking resets when the week ends and can
@@ -48,7 +48,7 @@ config/page_texts.json     optional: texts of the page in a language other than 
 
 ## Every week
 
-1. **Read the mail**: the 25 names (fewer in a small alliance: the mail ends earlier) **exactly** as shown (special characters, dots, underscores and
+1. **Read the mail**: every name in it (up to 25; some alliances have fewer) **exactly** as shown (special characters, dots, underscores and
    spaces included) and their points. The week is the Monday–Sunday **before** the date on the mail
    (mail of 2026-12-14 → `"start": "2026-12-07"`). Put the screenshots in **scroll order** (No. 1
    first) by what they show, not by the order they were uploaded.

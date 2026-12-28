@@ -21,7 +21,7 @@ Open an event to see examples, what to send and how to set it up.
 | Event | What you get | Install |
 |---|---|---|
 | [Bear Hunt](kits/bear-hunt/) | PDF per trap + cumulative Excel. Includes **Mega Bear** | [ZIP](dist/kingshot-bear-hunt-report.zip) |
-| [Tech Contribution](kits/tech-contribution/) | Weekly Top 25 PDF + cumulative Excel | [ZIP](dist/kingshot-tech-contribution-report.zip) |
+| [Tech Contribution](kits/tech-contribution/) | Weekly ranking PDF (up to 25 players) + cumulative Excel | [ZIP](dist/kingshot-tech-contribution-report.zip) |
 | [Strongest Governor](kits/strongest-governor/) | Daily PDF + final PDFs + weekly Excel for the whole kingdom | [ZIP](dist/kingshot-strongest-governor-report.zip) |
 | [Sanctuary & Fortress](kits/sanc-fort/) *(version 1)* | PDF per captured building + daily Excel | [ZIP](dist/kingshot-sanc-fort-report.zip) |
 | [Tri-Alliance Clash](kits/tri-alliance/) | Combatants page, PDF per legion + battle Excel | [ZIP](dist/kingshot-tri-alliance-report.zip) |

@@ -18,6 +18,7 @@ To get notified of new events, click **Watch → All Activity** at the top of th
   - The cover is optional: without one, the PDF gets a plain cover with your alliance and the dates.
   - Small alliances: the Excel says how many players the mail lists, and "#25 Cut-off" is now "Last Place Points".
   - Points that are not multiples of 120 can be real. They are read twice, not rejected.
+  - The texts now say "up to 25 players": the mail of some alliances lists fewer.
 - Real-use figures updated: Tech Contribution, 19 weekly reports.
 
 ## 2026-12-27

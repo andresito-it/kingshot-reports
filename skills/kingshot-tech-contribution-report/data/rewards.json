@@ -1,5 +1,5 @@
 {
-  "_readme": "Rewards of the weekly Alliance Tech Contribution ranking mail (Top 25), as shown in the game. Each entry: ranks from..to, gems, coins. Change it here if the game changes them.",
+  "_readme": "Rewards of the weekly Alliance Tech Contribution ranking mail (up to 25 players), as shown in the game. Each entry: ranks from..to, gems, coins. Change it here if the game changes them.",
   "rewards": [
     {"from": 1, "to": 1, "gems": 1500, "coins": 10000},
     {"from": 2, "to": 2, "gems": 1000, "coins": 5000},
