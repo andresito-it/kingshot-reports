@@ -6,6 +6,6 @@
     {"from": 3, "to": 3, "gems": 500, "coins": 2500},
     {"from": 4, "to": 25, "gems": 250, "coins": 2500}
   ],
-  "_points_step": "Every tech contribution is worth a fixed number of points, so weekly totals are multiples of this number. A total that is not a multiple is almost always a misread digit. 0 = no check.",
+  "_points_step": "Almost every weekly total is a multiple of this number, so one that is not is read again in the screenshot. A few real totals are not multiples: then it is kept. 0 = no check.",
   "points_step": 120
 }

@@ -34,7 +34,7 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
-| 2026-12-28 | Tech Contribution: header bands and avatars covered by an arrow can be repaired |
+| 2026-12-28 | Tech Contribution: complete kit page in your language, and the cover is now optional |
 | 2026-12-27 | Bear Hunt: rows covered or cut in a screenshot can be rebuilt |
 | 2026-12-27 | **New event: Alliance Mobilization** |
 

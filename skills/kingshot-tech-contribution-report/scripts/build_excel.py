@@ -124,8 +124,9 @@ wb = openpyxl.Workbook()
 who = f' · [{TAG}] {ANAME}' if TAG else ''
 
 # ------------------------------------------------------------------ Latest Ranking
+SHORT = f", {len(LAST['rows'])} players" if len(LAST['rows']) < TOPN else ''   # small alliances: the mail lists fewer players
 lr = wb.active; lr.title = 'Latest Ranking'
-title(lr, f"Weekly Alliance Tech Contribution — {LAST['label'].split(',')[0]}, {LAST['end'].year} (Top {TOPN}){who}",
+title(lr, f"Weekly Alliance Tech Contribution — {LAST['label'].split(',')[0]}, {LAST['end'].year} (Top {TOPN}{SHORT}){who}",
       "Top 25 from the in-game Mail. Changes are measured against each player's previous Top 25 appearance.", 13)
 header(lr, ['Rank', 'Player', 'In-game Name', 'Points', 'Reward (Gems)', 'Reward (Coins)', 'Status', 'Compared With',
             'Previous Rank', 'Rank Change', 'Points Change', 'Weeks in Top 25 (to date)', 'Current Top 25 Streak'])
@@ -235,7 +236,7 @@ title(ch, 'Charts', 'Top 8 of the Hall of Fame (most #1 finishes, then Top 3, th
 ws = wb.create_sheet('Weekly Summary')
 title(ws, 'Weekly Summary — Top 25 Tech Contribution', 'One row per week (Top 25 only, so every week is comparable)', 13)
 header(ws, ['Week', 'Total Top 25 Points', 'Average per Player', '#1 Player', '#1 Points', '#2 Player', '#2 Points',
-            'Gap #1 – #2', '#25 Cut-off Points', 'New in Top 25 (vs prev week)', 'Left Top 25 (vs prev week)',
+            'Gap #1 – #2', 'Last Place Points (cut-off)', 'New in Top 25 (vs prev week)', 'Left Top 25 (vs prev week)',
             'Biggest Points Rise / Fall vs prev week (players in both weeks)', 'Notes'], h=45)
 fmt_ = lambda n: f"{n:+,}"
 for i, w in enumerate(WK):

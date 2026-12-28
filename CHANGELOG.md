@@ -11,6 +11,13 @@ To get notified of new events, click **Watch → All Activity** at the top of th
     band is now repaired by itself, with the sides of the "No. 4-10" band.
   - An avatar frame covered the same way can be repaired with the new optional `patches` in `week.json`, and `crop` can
     be set for a single week.
+- **Tech Contribution**, improvements after a first-time setup with a second, small alliance:
+  - The kit now opens as a complete page: weekly steps, the message to copy, cover and page previews, the Excel sheet by
+    sheet, rules, saved weeks and every file. It is written in your language (English and Spanish built in, any other one
+    translated during setup) and updated every week.
+  - The cover is optional: without one, the PDF gets a plain cover with your alliance and the dates.
+  - Small alliances: the Excel says how many players the mail lists, and "#25 Cut-off" is now "Last Place Points".
+  - Points that are not multiples of 120 can be real. They are read twice, not rejected.
 - Real-use figures updated: Tech Contribution, 19 weekly reports.
 
 ## 2026-12-27

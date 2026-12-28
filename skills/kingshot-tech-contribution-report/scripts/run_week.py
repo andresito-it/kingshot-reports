@@ -20,7 +20,7 @@ week.json
 }
 It stops with STOP if something does not add up (rows, order of the points, a Player twice), and prints
 WARNING for things to look at (points that are not a multiple of the step, a first-timer that may be an old name).
-Writes history/week_<start>.json in the kit: save the kit afterwards.
+Writes history/week_<start>.json and the kit's page (index.html, assets/, scripts/) in the kit: save the whole kit afterwards.
 """
 import json, sys, os, subprocess, datetime as dt, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE)
@@ -48,7 +48,7 @@ if len(top) < TOPN: print(f'WARNING: {len(top)} rows; the mail normally lists {T
 pts = [p for _, p in top]
 if any(x < y for x, y in zip(pts, pts[1:])): die('the points do not go from high to low (a misread row, or the order changed)')
 for n, p_ in top:
-    if STEP and p_ % STEP: print(f'WARNING: {n} {p_} is not a multiple of {STEP}: check the digits')
+    if STEP and p_ % STEP: print(f'WARNING: {n} {p_} is not a multiple of {STEP}: read it again in the screenshot (a few real totals are not multiples; if it says so, keep it)')
 players = [names.get(n, n) for n, _ in top]
 dup = [q for q, c in collections.Counter(players).items() if c > 1]
 if dup: die(f'the same Player twice this week: {dup}')
@@ -89,10 +89,21 @@ if r.returncode: die('recalc found formula errors or a wrong font: do not delive
 # ---- 3. PDF
 import glob
 covers = sorted(glob.glob(os.path.join(KIT, 'covers', 'cover_tech_*')))
-if not covers: die('no covers/cover_tech_* in the kit')
-cs = kit['cover_stamp']; crop = W.get('crop') or m.get('crop', [450, 57])
+crop = W.get('crop') or m.get('crop', [450, 57])
 sys.path.insert(0, HERE)
-from tech_pdf import make
-make(covers[0], cover_text, 'strip.png', os.path.join(out, stem + '.pdf'), cs['cx'], cs['cy'], cs['width'], crop[0], crop[1],
+from tech_pdf import make, plain_cover
+if covers: cover, cs = covers[0], kit['cover_stamp']
+else:
+    al = json.load(open(os.path.join(KIT, 'config', 'alliance.json'), encoding='utf-8'))['alliance']
+    cover = 'cover_plain.png'; cx, cy, cw = plain_cover(cover, al['tag'], al['name']); cs = {'cx': cx, 'cy': cy, 'width': cw}
+    print('no cover in the kit yet: plain cover used')
+make(cover, cover_text, 'strip.png', os.path.join(out, stem + '.pdf'), cs['cx'], cs['cy'], cs['width'], crop[0], crop[1],
      title=stem.replace('_', ' '))
+# ---- 4. page of the kit, with previews of this week
+from PIL import Image
+from kit_page import build
+as_ = os.path.join(KIT, 'assets'); os.makedirs(as_, exist_ok=True)
+for a, b in (('cover_stamped.jpg', 'latest_cover.jpg'), ('page2_top.png', 'latest_top.jpg'), ('page2_bottom.png', 'latest_bottom.jpg')):
+    im = Image.open(a).convert('RGB'); im.thumbnail((900, 900)); im.save(os.path.join(as_, b), quality=82)
+build(KIT)
 print('\nDONE:', stem + '.xlsx', '+', stem + '.pdf', '| look at page2_top.png, page2_bottom.png and any inpainted rows')

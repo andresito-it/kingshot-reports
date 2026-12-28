@@ -62,6 +62,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
 | `scripts/stamp.py` | Writes the dates on the cover (gold letters). |
+| `scripts/kit_page.py`, `data/kit_page.html` | The page of your kit, in your language. |
 | `data/rewards.json` | The gems and coins the mail gives to each rank, and the points step used to catch misread digits. |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it as
@@ -73,7 +74,8 @@ Kit [ABC]") in your Claude account, so every new chat can use it:
 | `config/alliance.json` | Alliance tag, name, kingdom, language. The same file every event uses. [Example](../../config/alliance.example.json) | you answer, Claude writes it (once) |
 | `config/names.json` | Every in-game name → the Player it belongs to. [Example](../../config/names.example.json). Not needed if you use the [Player Names](../player-names/) add-on (recommended with more than one event) | Claude, growing every week |
 | `kit.json` | Where the dates go on your cover, the file name prefix and, only for other phone sizes, the zones of the mail screenshot. [Example](kit.example.json) | Claude (once) |
-| `covers/` | 1 empty cover. [How to make it](covers/README.md) | you (once) |
+| `covers/` | 1 empty cover, optional: without it the PDF gets a plain cover. [How to make it](covers/README.md) | you (once) |
+| `index.html`, `assets/`, `scripts/` | The page you see when you open the kit: steps, previews, rules, weeks and files, in your language | Claude, every week |
 | `history/` | One JSON per week: the source of truth for the Excel. [Details](history/README.md) | Claude, every week |
 
 There are **no page templates** in this kit: the ranking page is the mail itself, stitched.
@@ -91,7 +93,7 @@ of the weekly settings file.
    at a time, for:
    - your alliance tag, name and kingdom (skipped if you already have another kit of this repository);
    - your members (optional — names can also be added as they appear);
-   - your cover;
+   - your cover (optional; you can add it later);
    - the mail screenshots of one week, to check the page on your phone's screen size.
 3. Claude saves everything in an artifact called **"Tech Contribution Kit [TAG]"**. From then on, each
    new chat only needs the screenshots.
@@ -107,7 +109,7 @@ files, so your past weeks stay in the report.
 | Hall of Fame | Everyone who ever reached the Top 25, sorted by weeks at #1, then Top 3, Top 10 and Top 25: best and average rank, total, average and best points, gems and coins earned, current and longest streaks. |
 | Streaks | Records of consecutive weeks at #1, in the Top 3, Top 10 and Top 25 (who, how long, from when to when, still active or ended), and the streaks that are running right now. |
 | Charts | Rank and points per week of the Top 8 of the Hall of Fame. |
-| Weekly Summary | One row per week: total and average points of the Top 25, #1 and #2 with their points and the gap, the #25 cut-off, who entered and who left the Top 25, the biggest rise and fall, notes. |
+| Weekly Summary | One row per week: total and average points of the Top 25, #1 and #2 with their points and the gap, the points of the last place, who entered and who left the Top 25, the biggest rise and fall, notes. |
 | Rank History | Rank of every player in every week (gold, silver, bronze, green for 4–10). |
 | Points History | Points of every player in every week. |
 | Names (optional) | Every in-game name seen in the mail and the Player it belongs to, with first and last week. |
@@ -127,7 +129,8 @@ that week is kept on its own sheet and left out of every statistic; streaks cont
 - The week runs Monday to Sunday; it is the week **before** the date on the mail.
 - Names are written exactly as the game shows them; one person = one Player name in every sheet,
   whatever in-game name they use that week.
-- Points must go from high to low and be multiples of 120 (one contribution); anything else is re-read.
+- Points must go from high to low. Almost all are multiples of 120; any other total is read again and kept
+  if the mail really shows it.
 - Changes are measured against each player's previous appearance in the Top 25, which may be more than
   one week ago.
 - Nobody's row is highlighted (not even yours).

@@ -22,8 +22,9 @@ Keep messages short. Deliver files loose (never zipped).
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
 SKILL/scripts/   run_week.py (the whole week in one command), mail_stitch.py, tech_pdf.py, build_excel.py,
-                 recalc.py, stamp.py
+                 recalc.py, stamp.py, kit_page.py (the page of the user's kit)
 SKILL/data/rewards.json   gems and coins of each rank, and the points step (120)
+SKILL/data/kit_page.html  look of the kit's page
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Tech Contribution Kit [TAG]"**,
@@ -36,16 +37,18 @@ Download it to `/home/claude/kit/`, keeping the folders (drop any `.txt` added t
 config/alliance.json       alliance tag, name, kingdom, own player, language (shared by every event)
 config/names.json          in-game name -> Player (only without Player Names)
 kit.json                   date position on the cover, file name prefix, optional mail zones / crop
-covers/cover_tech_*.png    the empty cover (no date)
+covers/cover_tech_*.png    the empty cover (no date); without one, the PDF gets a plain cover
 history/week_YYYY-MM-DD.json   one file per week (date = Monday) = source of truth for the Excel
 data/rewards.json          optional: only if the game changed the rewards
+index.html, assets/, scripts/   the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json     optional: texts of the page in a language other than English or Spanish
 ```
 **Never rebuild what is in the kit.** If no such kit is found → go to **First-time setup** at the end
 (it creates a new artifact; it never reuses one that already exists).
 
 ## Every week
 
-1. **Read the mail**: the 25 names **exactly** as shown (special characters, dots, underscores and
+1. **Read the mail**: the 25 names (fewer in a small alliance: the mail ends earlier) **exactly** as shown (special characters, dots, underscores and
    spaces included) and their points. The week is the Monday–Sunday **before** the date on the mail
    (mail of 2026-12-14 → `"start": "2026-12-07"`). Put the screenshots in **scroll order** (No. 1
    first) by what they show, not by the order they were uploaded.
@@ -64,7 +67,8 @@ data/rewards.json          optional: only if the game changed the rewards
    ```
    python3 SKILL/scripts/run_week.py week.json
    ```
-   It checks the data (rows, points from high to low, multiples of 120, no Player twice), writes
+   It checks the data (rows, points from high to low, no Player twice; points that are not multiples of 120 give a
+   WARNING: read them again, and keep them if the screenshot says so), writes
    `history/week_<start>.json`, stitches the mail, rebuilds the Excel, recalculates it (must print
    `errors: none` and `fonts: {'Calibri'}`) and makes the PDF. On `STOP` fix the cause and run again;
    read every `WARNING` (a "first time in the Top 25" player may be an old player under a new name:
@@ -79,7 +83,10 @@ data/rewards.json          optional: only if the game changed the rewards
    player row is repaired with `"patches"` in `week.json` (copy the clean pixels from another screenshot,
    or the same part of an identical avatar frame in another row). If a piece of the mail text or of the
    "Expires in" line shows in the previews, set `"crop"` in `week.json` for that week. Low confidence or a scroll ≤ 0 in a join = wrong order or a missing screenshot.
-5. **Save** the new history file (and any new names) to the kit right away.
+5. **Save the whole kit** right away: `run_week.py` ends by rewriting the page of the kit and printing
+   "files to publish"; publish all of them to the same artifact. After changing the kit by hand (names,
+   cover) run `python3 SKILL/scripts/kit_page.py /home/claude/kit` first. Never write your own
+   index.html: the page always comes from `kit_page.py`.
 
 **A week that should not count** (e.g. most members were out of the alliance that week, so the mail is
 not comparable): add `"excluded": "<the reason, one or two sentences>"` to `week.json`. The week gets
@@ -122,14 +129,17 @@ Guide the user step by step, one question at a time, in their language.
 
 1. **Config**: if the user already has another kit of this repository (e.g. "Bear Hunt Kit [TAG]"), copy
    its `config/alliance.json`. Otherwise ask for alliance tag, name and kingdom, the Player name of the
-   person who makes the reports (optional) and the language to talk in, and write `config/alliance.json`
+   person who makes the reports (optional) and the language to talk in (`reply_language`; if they do not
+   say, the language they write in or, if unclear, the one of their Claude app), and write `config/alliance.json`
    (fields: see `config/alliance.example.json` in the repository; the Bear Hunt fields can stay empty).
-2. **Names**: if they use (or plan to use) more than one event, recommend the **Player Names** add-on
+2. **Names**: never use a list you happen to find in the account (e.g. a sheet with a similar name) without
+   asking first. If they use (or plan to use) more than one event, recommend the **Player Names** add-on
    (`kingshot-player-names`) and set it up instead. Otherwise ask for a member list, or start with an
    empty `config/names.json` (`{"players": {}, "farm_players": [], "lookalikes": []}`) and fill it as
    names appear. Leave `"names_sheet": "auto"` unless they ask; tell them in one line that they can have
    the Names sheet either way.
-3. **Cover**: the user makes one empty cover (image prompt in the repository,
+3. **Cover** (optional, can be added any week): without one the PDF uses a plain cover with the alliance and
+   the dates, and `kit.json` needs no `cover_stamp`, so do not stop here. With one: the user makes one empty cover (image prompt in the repository,
    `kits/tech-contribution/covers/README.md`) and sends it; save it as `covers/cover_tech_<W>x<H>.png`.
    Find the empty band for the dates, test `SKILL/scripts/stamp.py` with the longest text
    ("November 30 - December 6, 2026": centre and width in pixels of the cover), show it, and save the
@@ -141,6 +151,10 @@ Guide the user step by step, one question at a time, in their language.
 5. **Old history** (optional): if the user has an older Tech Contribution Excel, turn every week into
    `history/week_*.json` (rank order, points, Player; the in-game name when it is known) and check that
    `build_excel.py` gives the same totals.
-6. **Save everything** in a NEW artifact called "Tech Contribution Kit [TAG]" with the alliance tag of
+6. **Page of the kit**: `run_week.py` has already written it (`kit_page.py` does it alone). It follows
+   `page_language` or, without it, `reply_language`: English and Spanish are built in. For any other
+   language run `kit_page.py --texts`, translate the values, save them as `config/page_texts.json` and run
+   `kit_page.py` again.
+7. **Save everything** (all the "files to publish") in a NEW artifact called "Tech Contribution Kit [TAG]" with the alliance tag of
    `config/alliance.json`, e.g. "Tech Contribution Kit [ABC]" (or, if artifacts are not available, tell
    the user which files to keep and upload next time).
