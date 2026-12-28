@@ -24,19 +24,20 @@ Open an event to see examples, what to send and how to set it up.
 | [Tech Contribution](kits/tech-contribution/) | Weekly ranking PDF (up to 25 players) + cumulative Excel | [ZIP](dist/kingshot-tech-contribution-report.zip) |
 | [Strongest Governor](kits/strongest-governor/) | Daily PDF + final PDFs + weekly Excel for the whole kingdom | [ZIP](dist/kingshot-strongest-governor-report.zip) |
 | [Sanctuary & Fortress](kits/sanc-fort/) *(version 1)* | PDF per captured building + daily Excel | [ZIP](dist/kingshot-sanc-fort-report.zip) |
+| [Swordland](kits/swordland/) | Power Ranking, PDF per legion + battle Excel. Showdown and Summit League | [ZIP](dist/kingshot-swordland-report.zip) |
 | [Tri-Alliance Clash](kits/tri-alliance/) | Combatants page, PDF per legion + battle Excel | [ZIP](dist/kingshot-tri-alliance-report.zip) |
 | [Alliance Mobilization](kits/alliance-mobilization/) | PDF with both rankings + cumulative Excel | [ZIP](dist/kingshot-alliance-mobilization-report.zip) |
 | [Player Names](kits/player-names/) *(add-on)* | One list of who is who, shared by every event. Recommended with more than one event | [ZIP](dist/kingshot-player-names.zip) |
 
-🔜 Coming one by one: KVK, Alliance Brawl, Swordland…
+🔜 Coming one by one: KVK, Alliance Brawl…
 
 ## What's new
 
 | Date | |
 |---|---|
+| 2026-12-28 | **New event: Swordland** (Showdown and Summit League) |
 | 2026-12-28 | Tech Contribution: complete kit page in your language, and the cover is now optional |
 | 2026-12-27 | Bear Hunt: rows covered or cut in a screenshot can be rebuilt |
-| 2026-12-27 | **New event: Alliance Mobilization** |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

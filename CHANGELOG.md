@@ -5,6 +5,16 @@ To get notified of new events, click **Watch → All Activity** at the top of th
 
 ## 2026-12-28
 
+- **New event: [Swordland](kits/swordland/)**, Showdown and Summit League. A Power Ranking of the alliance before the
+  battle, one PDF per legion (cover, result and MVP, mail, who signed up) and one Excel per battle day.
+  - Sign-ups and powers are checked against the game: the number of Join and Substitute, and the power of the legion.
+  - The Excel shows who signed up and did not score, compares every player with the previous battle and every power with
+    the last ranking, and keeps one participation history for both events. It is built from one JSON file per battle.
+  - Your personal rewards are cut from the mail, and no game art is included: shields and banners come from your own
+    screenshots.
+  - Known limits: only iPhone 1170 × 2532 screens; the Summit League cover has not been run on a real battle with these
+    scripts yet.
+  - Skill ready to install: [`dist/kingshot-swordland-report.zip`](dist/kingshot-swordland-report.zip).
 - **Tech Contribution**, fixes from a real weekly report (install the skill again:
   [`dist/kingshot-tech-contribution-report.zip`](dist/kingshot-tech-contribution-report.zip)):
   - An arrow of the mail viewer covered the edge of the "No. 11-25" band in every screenshot and left it deformed. The
