@@ -3,6 +3,19 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-29
+
+- **New event: [Special Events](kits/special-events/)**, the seasonal events with one stage per day and a ranking of the kingdom
+  (Halloween Party, Patron of Plenty, Governor of the Winter…). One PDF per day with the Top 100 and the special positions, a PDF with the
+  Total, and one Excel that grows every day and ends as the final report.
+  - The colours of each event are measured on your screenshots, so the same skill serves for the next ones.
+  - The points are read twice, and the sum of the days is compared with the Total of the game.
+  - Optional: a point limit of the kingdom, side rankings with prizes, rewards, missions and covers.
+  - **Fixes can take longer in this one.** Special events appear when the game decides: if you find an error, its fix may come later than usual,
+    or have to wait for the next event to be checked. Open an issue anyway, it helps.
+  - Checked against the last real event only, and on one phone (1170 × 2532); see "Which phones work?" on its page.
+  - Skill ready to install: [`dist/kingshot-special-event-report.zip`](dist/kingshot-special-event-report.zip).
+
 ## 2026-12-28
 
 - **Rewards, clearer in the events that have them.** Their pages have a new "Rewards" section: what the Excel shows, how to change

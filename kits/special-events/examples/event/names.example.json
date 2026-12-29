@@ -1,0 +1,19 @@
+{
+ "_readme": "Theme names of the example: in-game name -> Player",
+ "players": {
+  "Santa Sparrow": "Little Comet",
+  "Frosty Walrus": "Dusty Sparrow",
+  "Snowy Pebble": "SilentThistle",
+  "Santa Anvil": "Velvet Comet",
+  "Snowy Turnip": "Royal Falcon",
+  "Elf Comet": "CrimsonPebble",
+  "Santa Cloud": "IvorySparrow",
+  "Elf Walrus": "QuietSparrow",
+  "Santa Lantern": "Nimble Marble",
+  "Frosty Otter": "Copper Falcon",
+  "Frosty Willow": "SilentBiscuit",
+  "Frosty Hammer": "Brave Harbor",
+  "Santa Fox": "HollowWalrus",
+  "Elf Badger": "Lucky Teapot"
+ }
+}

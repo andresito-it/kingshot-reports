@@ -1,0 +1,522 @@
+{
+"day": 6,
+"date": "2026-12-27",
+"weekday": "Sunday",
+"stage": "Gather Resources",
+"threshold": 356000,
+"rule_counts": false,
+"rule_reason": "This kingdom does not count this day",
+"rows": [
+[
+1,
+"[DEF]Golden Thistle",
+4312577
+],
+[
+2,
+"[ABC]GoldenAnvil",
+3591337
+],
+[
+3,
+"[GHI]RoyalBiscuit",
+3399013
+],
+[
+4,
+"[ABC]Sunny Fox",
+3367673
+],
+[
+5,
+"[JKL]Frost Cloud",
+3317960
+],
+[
+6,
+"[ABC]GoldenBiscuit",
+3227687
+],
+[
+7,
+"[DEF]SaltyBishop",
+3207953
+],
+[
+8,
+"[JKL]Dusty Badger",
+3151167
+],
+[
+9,
+"[DEF]SunnyBishop",
+3023343
+],
+[
+10,
+"[DEF]SaltyLantern",
+2915810
+],
+[
+11,
+"[JKL]Misty Fox",
+2915560
+],
+[
+12,
+"[GHI]SunnyBiscuit",
+2842087
+],
+[
+13,
+"[JKL]Snowy Turnip",
+2617943
+],
+[
+14,
+"[GHI]Salty Sparrow",
+2613840
+],
+[
+15,
+"[ABC]Santa Lantern",
+2568463
+],
+[
+16,
+"[ABC]Sleepy Falcon",
+2553610
+],
+[
+17,
+"[DEF]QuietLantern",
+2507040
+],
+[
+18,
+"[ABC]Santa Cloud",
+2489583
+],
+[
+19,
+"[ABC]Copper Willow",
+2432720
+],
+[
+20,
+"[JKL]Elf Comet",
+2398153
+],
+[
+21,
+"[Abc]Velvet Hammer",
+2315067
+],
+[
+22,
+"[JKL]Santa Sparrow",
+2281720
+],
+[
+23,
+"[DEF]HollowBiscuit",
+2072670
+],
+[
+24,
+"[ABC]Elf Walrus",
+2050997
+],
+[
+25,
+"[JKL]Crimson Fox",
+2050780
+],
+[
+26,
+"[JKL]Copper Biscuit",
+2041633
+],
+[
+27,
+"[GHI]IronRaven",
+2009507
+],
+[
+28,
+"[GHI]Nimble Walrus",
+1993807
+],
+[
+29,
+"[JKL]Royal Anvil",
+1966053
+],
+[
+30,
+"[GHI]Misty Badger",
+1948673
+],
+[
+31,
+"[ABC]IronMarble",
+1944547
+],
+[
+32,
+"[JKL]MistyLantern",
+1921977
+],
+[
+33,
+"[ABC]Frosty Walrus",
+1905550
+],
+[
+34,
+"[GHI]Velvet Biscuit",
+1888387
+],
+[
+35,
+"[GHI]Santa Anvil",
+1884483
+],
+[
+36,
+"[GHI]Nimble Otter",
+1870307
+],
+[
+37,
+"[DEF]BraveThistle",
+1851923
+],
+[
+38,
+"[GHI]Dusty Otter",
+1846623
+],
+[
+39,
+"[JKL]LuckyBiscuit",
+1846017
+],
+[
+40,
+"[ABC]IvoryRaven",
+1844793
+],
+[
+41,
+"[ABC]WildRaven",
+1841900
+],
+[
+42,
+"[ABC]SilentWillow",
+1838330
+],
+[
+43,
+"[ABC]Hollow Anvil",
+1821777
+],
+[
+44,
+"[JKL]Lucky Fox",
+1798217
+],
+[
+45,
+"[ABC]Nimble Badger",
+1789733
+],
+[
+46,
+"[JKL]Mossy Harbor",
+1779953
+],
+[
+47,
+"[GHI]Snowy Pebble",
+1734067
+],
+[
+48,
+"[ABC]Mossy Sparrow",
+1724997
+],
+[
+49,
+"[ABC]Dusty Bishop",
+1723367
+],
+[
+50,
+"[DEF]Silent Otter",
+1715000
+],
+[
+51,
+"[ABC]BraveLantern",
+1710313
+],
+[
+52,
+"[GHI]Velvet Otter",
+1704190
+],
+[
+53,
+"[JKL]Golden Pebble",
+1695203
+],
+[
+54,
+"[JKL]IronAnvil",
+1689890
+],
+[
+55,
+"[DEF]FrostAnvil",
+1684737
+],
+[
+56,
+"[GHI]NimbleHammer",
+1668620
+],
+[
+57,
+"[JKL]Royal Lantern",
+1667060
+],
+[
+58,
+"[GHI]DustyPebble",
+1665447
+],
+[
+59,
+"[ABC]Golden Sparrow",
+1655737
+],
+[
+60,
+"[GHI]Silent Lantern",
+1650813
+],
+[
+61,
+"[Abc]DustyLantern",
+1640627
+],
+[
+62,
+"[ABC]Sunny Hammer",
+1633587
+],
+[
+63,
+"[ABC]IronPebble",
+1617250
+],
+[
+64,
+"[Abc]Iron Lantern",
+1588167
+],
+[
+65,
+"[Abc]Silent Fox",
+1575613
+],
+[
+66,
+"[DEF]Elf Badger",
+1568800
+],
+[
+67,
+"[GHI]CrimsonComet",
+1557457
+],
+[
+68,
+"[ABC]Frosty Willow",
+1551010
+],
+[
+69,
+"[ABC]HollowComet",
+1543260
+],
+[
+70,
+"[DEF]QuietCompass",
+1526843
+],
+[
+71,
+"[DEF]CrimsonBiscuit",
+1518760
+],
+[
+72,
+"[DEF]BraveHammer",
+1509247
+],
+[
+73,
+"[ABC]StormyRaven",
+1509010
+],
+[
+74,
+"[JKL]Quiet Comet",
+1508020
+],
+[
+75,
+"[ABC]Frosty Otter",
+1493457
+],
+[
+76,
+"[GHI]MossyThistle",
+1484643
+],
+[
+77,
+"[ABC]RoyalThistle",
+1477390
+],
+[
+78,
+"[ABC]Hollow Pebble",
+1476507
+],
+[
+79,
+"[ABC]WildTeapot",
+1472070
+],
+[
+80,
+"[ABC]Copper Cloud",
+1458727
+],
+[
+81,
+"[ABC]Crimson Walrus",
+1449300
+],
+[
+82,
+"[ABC]Wild Compass",
+1442150
+],
+[
+83,
+"[GHI]FrostOtter",
+1435043
+],
+[
+84,
+"[JKL]Santa Fox",
+1433547
+],
+[
+85,
+"[DEF]Merry Fox",
+1428277
+],
+[
+86,
+"[DEF]Mossy Lantern",
+1414897
+],
+[
+87,
+"[Abc]BraveBadger",
+1404800
+],
+[
+88,
+"[ABC]Brave Walrus",
+1389437
+],
+[
+89,
+"[JKL]Copper Teapot",
+1385357
+],
+[
+90,
+"[ABC]Iron Badger",
+1382923
+],
+[
+91,
+"[GHI]Crimson Hammer",
+1376227
+],
+[
+92,
+"[Abc]RustyBishop",
+1374407
+],
+[
+93,
+"[JKL]MerryRaven",
+1373357
+],
+[
+94,
+"[DEF]NimbleSparrow",
+1367210
+],
+[
+95,
+"[GHI]SilentSparrow",
+1366510
+],
+[
+96,
+"[DEF]RustyRaven",
+1362893
+],
+[
+97,
+"[DEF]FrostBadger",
+1360880
+],
+[
+98,
+"[JKL]Dusty Marble",
+1358003
+],
+[
+99,
+"[DEF]GoldenFalcon",
+1350340
+],
+[
+100,
+"[GHI]Amber Comet",
+1333983
+],
+[
+200,
+"[ABC]LittlePebble",
+1009583
+]
+],
+"notes": [
+[
+"Day 6 source",
+"Example with invented players"
+]
+]
+}

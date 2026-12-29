@@ -1,0 +1,1184 @@
+{
+ "_readme": "One special event. Copy to kit/events/<event>/event.json and change it with the answers of the user and the screens of the event. Fields starting with _ are comments.",
+ "event_name": "Governor of the Winter",
+ "year": 2026,
+ "parent_event": "Winter of Plenty (Christmas)",
+ "dates_utc": "December 22 – 28, 2026",
+ "file_prefix": "Governor_of_the_Winter_2026",
+ "_stages": "One per day, in order. Another number of stages works too.",
+ "stages": [
+  "Power Boost",
+  "Defeat Beasts",
+  "Hero Development",
+  "Soldier Training",
+  "Hero Gear",
+  "Gather Resources",
+  "Governor Gear"
+ ],
+ "_top_n": "Length of the ranking the game lists. Special rows (200, 500) go after it.",
+ "top_n": 100,
+ "_rule": "Optional item-saving rule of the kingdom: daily limit = threshold of the day x multiplier. false = no rule sheets or columns. Which days count is written in each day file (rule_counts).",
+ "rule": {
+  "enabled": true,
+  "multiplier": 3,
+  "text": "Kingdom rule: daily limit = 3x the daily personal threshold (last tier of the Target Points ladder), no tolerance. In this example it counts only on Day 5."
+ },
+ "_stage_rewards": "Which reward block of info_sheets each day uses. min_points = points needed for a reward. Remove it if you have no reward screens.",
+ "stage_rewards": {
+  "default": "stage_a",
+  "by_day": {
+   "4": "stage_b"
+  },
+  "min_points": 20000
+ },
+ "total_rewards": "total",
+ "_side_rankings": "Rankings with their own prizes that some events have (personal or alliance). Their rows go in history/side_<id>.json. See _side_ranking_example.",
+ "side_rankings": [],
+ "_side_ranking_example": {
+  "id": "feast",
+  "kind": "personal",
+  "sheet": "Feast",
+  "title": "Feast - Personal ranking",
+  "subtitle": "Top 100",
+  "rewards": "feast_rewards",
+  "target_points": 12500,
+  "prize_rules": [
+   {
+    "max_rank": 10,
+    "label": "Permanent"
+   },
+   {
+    "min_points": 12500,
+    "label": "Permanent"
+   },
+   {
+    "max_rank": 25,
+    "label": "30-day"
+   }
+  ],
+  "in_final_total": false
+ },
+ "_sheets": "Sheets of the Excel, in order. Remove the ones you do not want.",
+ "sheets": [
+  "Summary",
+  "Final Total",
+  "Days",
+  "Player Tracker",
+  "Rule Check",
+  "Alliances",
+  "Side",
+  "Kingdom Rule",
+  "Rewards",
+  "Missions",
+  "Names",
+  "Data Check",
+  "Notes & Sources"
+ ],
+ "_info_sheets": "Tables copied from the screens of the event. Each block: title, header, rows, notes. Reward blocks need an id and the columns Rank From, Rank To, Bracket, then the items. The values below were seen in one kingdom in December 2026: correct them with your own screens.",
+ "info_sheets": [
+  {
+   "name": "Rewards",
+   "title": "Rewards — Governor of the Winter",
+   "subtitle": "Source: in-game Rewards panels. Top 500 governors with ≥ 20,000 points get Stage rewards by mail.",
+   "blocks": [
+    {
+     "title": "Stage Ranking Rewards — Days 1, 2, 3, 5, 6, 7",
+     "header": [
+      "Rank From",
+      "Rank To",
+      "Bracket",
+      "Gems",
+      "Construction 1h",
+      "Research 1h",
+      "Training 1h"
+     ],
+     "rows": [
+      [
+       1,
+       1,
+       "1st",
+       14000,
+       8,
+       8,
+       8
+      ],
+      [
+       2,
+       2,
+       "2nd",
+       8500,
+       7,
+       7,
+       7
+      ],
+      [
+       3,
+       3,
+       "3rd",
+       5000,
+       6,
+       6,
+       6
+      ],
+      [
+       4,
+       10,
+       "4-10",
+       3000,
+       5,
+       5,
+       5
+      ],
+      [
+       11,
+       20,
+       "11-20",
+       2000,
+       4,
+       4,
+       4
+      ],
+      [
+       21,
+       50,
+       "21-50",
+       1200,
+       3,
+       3,
+       3
+      ],
+      [
+       51,
+       100,
+       "51-100",
+       600,
+       2,
+       2,
+       2
+      ],
+      [
+       101,
+       200,
+       "101-200",
+       300,
+       1,
+       1,
+       1
+      ],
+      [
+       201,
+       500,
+       "201-500",
+       150,
+       1,
+       1,
+       0
+      ],
+      [
+       "Minimum points for a Stage ranking reward",
+       null,
+       null,
+       null,
+       20000
+      ]
+     ],
+     "notes": [],
+     "id": "stage_a"
+    },
+    {
+     "title": "Stage Ranking Rewards — Day 4 (Soldier Training)",
+     "header": [
+      "Rank From",
+      "Rank To",
+      "Bracket",
+      "Gems",
+      "Training 1h",
+      "Keys"
+     ],
+     "rows": [
+      [
+       1,
+       1,
+       "1st",
+       20000,
+       10,
+       "Gold Key x3"
+      ],
+      [
+       2,
+       2,
+       "2nd",
+       12000,
+       8,
+       "Gold Key x2"
+      ],
+      [
+       3,
+       3,
+       "3rd",
+       9000,
+       7,
+       "Gold Key x2"
+      ],
+      [
+       4,
+       5,
+       "4-5",
+       6000,
+       6,
+       "Gold Key x1"
+      ],
+      [
+       6,
+       10,
+       "6-10",
+       4000,
+       5,
+       "Gold Key x1"
+      ],
+      [
+       11,
+       20,
+       "11-20",
+       2500,
+       4,
+       "Gold Key x1"
+      ],
+      [
+       21,
+       50,
+       "21-50",
+       1500,
+       3,
+       "Gold Key x1"
+      ],
+      [
+       51,
+       100,
+       "51-100",
+       800,
+       2,
+       "Gold Key x1"
+      ],
+      [
+       101,
+       200,
+       "101-200",
+       400,
+       1,
+       "Silver Key x2"
+      ],
+      [
+       201,
+       500,
+       "201-500",
+       200,
+       1,
+       "Silver Key x1"
+      ]
+     ],
+     "notes": [],
+     "id": "stage_b"
+    },
+    {
+     "title": "Total Ranking Rewards (whole event, mailed after the event)",
+     "header": [
+      "Rank From",
+      "Rank To",
+      "Bracket",
+      "Mythic General Hero Shards",
+      "Gems",
+      "Construction 1h",
+      "Research 1h",
+      "Training 1h"
+     ],
+     "rows": [
+      [
+       1,
+       1,
+       "1st",
+       100,
+       40000,
+       15,
+       15,
+       15
+      ],
+      [
+       2,
+       2,
+       "2nd",
+       50,
+       24000,
+       12,
+       12,
+       12
+      ],
+      [
+       3,
+       3,
+       "3rd",
+       30,
+       14400,
+       10,
+       10,
+       10
+      ],
+      [
+       4,
+       10,
+       "4-10",
+       20,
+       9000,
+       8,
+       8,
+       8
+      ],
+      [
+       11,
+       20,
+       "11-20",
+       15,
+       5000,
+       7,
+       7,
+       7
+      ],
+      [
+       21,
+       50,
+       "21-50",
+       10,
+       3000,
+       6,
+       6,
+       6
+      ],
+      [
+       51,
+       100,
+       "51-100",
+       5,
+       1500,
+       4,
+       4,
+       4
+      ],
+      [
+       101,
+       200,
+       "101-200",
+       3,
+       800,
+       2,
+       2,
+       2
+      ],
+      [
+       201,
+       500,
+       "201-500",
+       2,
+       400,
+       1,
+       1,
+       1
+      ]
+     ],
+     "notes": [],
+     "id": "total"
+    },
+    {
+     "title": "Daily personal milestones — Day 1 (Power Boost)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       26000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       55000,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       98000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       169000,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       274000,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": [
+      "Wish Box: used in the Winter Wishes event for a random reward; converted into 5m Training Speedup x3 at the end of the event."
+     ]
+    },
+    {
+     "title": "Daily personal milestones — Day 2 (Defeat Beasts)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       72000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       163500,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       291000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       433500,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       586500,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": []
+    },
+    {
+     "title": "Daily personal milestones — Day 3 (Hero Development)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       19000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       58000,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       170000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       339000,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       595000,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": []
+    },
+    {
+     "title": "Daily personal milestones — Day 4 (Soldier Training)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       26000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       55000,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       98000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       169000,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       274000,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": []
+    },
+    {
+     "title": "Daily personal milestones — Day 5 (Hero Gear)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       19000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       58000,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       170000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       339000,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       595000,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": []
+    },
+    {
+     "title": "Daily personal milestones — Day 6 (Gather Resources)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       60000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       154000,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       244000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       292000,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       356000,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": []
+    },
+    {
+     "title": "Daily personal milestones — Day 7 (Governor Gear)",
+     "header": [
+      "Target Points",
+      "Rewards"
+     ],
+     "rows": [
+      [
+       19000,
+       "Wish Box x4, Bread 1K x100, Wood 1K x100, 5-min General Speedup x10"
+      ],
+      [
+       58000,
+       "Wish Box x4, Stone 1K x20, Iron 1K x5, Hero EXP 1K x2"
+      ],
+      [
+       170000,
+       "Wish Box x4, Epic Conquest Skill Book x5, Epic Expedition Skill Manual x5"
+      ],
+      [
+       339000,
+       "Wish Box x4, Mythic Conquest Skill Book x3, Mythic Expedition Skill Manual x3"
+      ],
+      [
+       595000,
+       "Wish Box x4, Gold Key x1, Gems x2,000"
+      ]
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "name": "Missions",
+   "title": "Daily Missions — how points are earned",
+   "subtitle": "Source: in-game stage info panels, December 2026",
+   "blocks": [
+    {
+     "title": "Daily missions per stage",
+     "header": [
+      "Day",
+      "Stage",
+      "Action",
+      "Points"
+     ],
+     "rows": [
+      [
+       "Day 1",
+       "Power Boost",
+       "Raise 1 Power through Construction",
+       1
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Raise 1 Power through Research",
+       1
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Raise 1 Power by training/promoting troops",
+       1
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Use Epic Recruitment 1 time",
+       11000
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Use Advanced Recruitment 1 time",
+       3300
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Use 1 Rare Hero Shard to ascend Heroes",
+       500
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Use 1 Epic Hero Shard to ascend Heroes",
+       2200
+      ],
+      [
+       "Day 1",
+       "Power Boost",
+       "Use 1 Mythic Hero Shard to ascend Heroes",
+       6000
+      ],
+      [
+       "Day 2",
+       "Defeat Beasts",
+       "Call rally and hunt down 1 Terror",
+       30000
+      ],
+      [
+       "Day 2",
+       "Defeat Beasts",
+       "Kill a Lv.1-30 Beast",
+       9900
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use Epic Recruitment 1 time",
+       11000
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use Advanced Recruitment 1 time",
+       3300
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1 Rare Hero Shard to ascend Heroes",
+       500
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1 Epic Hero Shard to ascend Heroes",
+       2200
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1 Mythic Hero Shard to ascend Heroes",
+       6000
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1m of Speedups for Construction (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1m of Speedups for Research (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1m of Speedups for Troop Training/Promotion (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 3",
+       "Hero Development",
+       "Use 1m of Speedups to Learn Master Skills (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 1 Troop",
+       5
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 2 Troop",
+       7
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 3 Troop",
+       10
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 4 Troop",
+       16
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 5 Troop",
+       23
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 6 Troop",
+       36
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 7 Troop",
+       50
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 8 Troop",
+       68
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 9 Troop",
+       90
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 10 Troop",
+       118
+      ],
+      [
+       "Day 4",
+       "Soldier Training",
+       "Train 1 Lv. 11 Troop",
+       140
+      ],
+      [
+       null,
+       null,
+       "Points from promotion = difference in points between the troop levels."
+      ],
+      [
+       "Day 5",
+       "Hero Gear",
+       "Use 1 Hero Gear Forgehammer",
+       25000
+      ],
+      [
+       "Day 5",
+       "Hero Gear",
+       "Use 1 Widget of any Hero Exclusive Gear",
+       50000
+      ],
+      [
+       "Day 5",
+       "Hero Gear",
+       "Use 1 Gem",
+       10
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Gather 1,000 Bread in the Wilderness",
+       10
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Gather 1,000 Wood in the Wilderness",
+       10
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Gather 200 Stone in the Wilderness",
+       10
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Gather 50 Iron in the Wilderness",
+       10
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Raise 1 Power through Construction",
+       1
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Raise 1 Power through Research",
+       1
+      ],
+      [
+       "Day 6",
+       "Gather Resources",
+       "Raise 1 Power by training/promoting troops",
+       1
+      ],
+      [
+       "Day 7",
+       "Governor Gear",
+       "Raise Governor Gear max score by 1",
+       50
+      ],
+      [
+       "Day 7",
+       "Governor Gear",
+       "Use 1m of Speedups for Construction (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 7",
+       "Governor Gear",
+       "Use 1m of Speedups for Research (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 7",
+       "Governor Gear",
+       "Use 1m of Speedups for Troop Training/Promotion (gem speedups excluded)",
+       60
+      ],
+      [
+       "Day 7",
+       "Governor Gear",
+       "Use 1m of Speedups to Learn Master Skills (gem speedups excluded)",
+       60
+      ],
+      [
+       null,
+       null,
+       "Governor Gear score per level-up: see the Governor Gear Score table."
+      ]
+     ],
+     "notes": []
+    },
+    {
+     "title": "Governor Gear score per level-up (Day 7: 50 points per +1 max score)",
+     "header": [
+      "Gear Level",
+      "Score",
+      "Points (×50)"
+     ],
+     "rows": [
+      [
+       "Uncommon",
+       1125,
+       "=B{r+0}*50"
+      ],
+      [
+       "Uncommon (1-Star)",
+       1875,
+       "=B{r+0}*50"
+      ],
+      [
+       "Rare",
+       3000,
+       "=B{r+0}*50"
+      ],
+      [
+       "Rare (1-Star)",
+       4500,
+       "=B{r+0}*50"
+      ],
+      [
+       "Rare (2-Star)",
+       5100,
+       "=B{r+0}*50"
+      ],
+      [
+       "Rare (3-Star)",
+       5440,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic",
+       3230,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic (1-Star)",
+       3230,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic (2-Star)",
+       3225,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic (3-Star)",
+       3225,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic T1",
+       3440,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic T1 (1-Star)",
+       3440,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic T1 (2-Star)",
+       4085,
+       "=B{r+0}*50"
+      ],
+      [
+       "Epic T1 (3-Star)",
+       4085,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic (1-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic (2-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic (3-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T1",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T1 (1-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T1 (2-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T1 (3-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (1-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (2-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (3-Star)",
+       6250,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (3-Star, Status 1)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (3-Star, Status 2)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (3-Star, Status 3)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T2 (3-Star, Status 4)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (Status 1)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (Status 2)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (Status 3)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (Status 4)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (1-Star)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (1-Star, Status 1)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (1-Star, Status 2)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (1-Star, Status 3)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (1-Star, Status 4)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (2-Star)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (2-Star, Status 1)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (2-Star, Status 2)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (2-Star, Status 3)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (2-Star, Status 4)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (3-Star)",
+       1800,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (3-Star, Status 1)",
+       2400,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (3-Star, Status 2)",
+       2400,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (3-Star, Status 3)",
+       2400,
+       "=B{r+0}*50"
+      ],
+      [
+       "Mythic T3 (3-Star, Status 4)",
+       2400,
+       "=B{r+0}*50"
+      ]
+     ],
+     "notes": []
+    }
+   ]
+  }
+ ],
+ "notes": [
+  [
+   "Event",
+   "Kingshot · Winter of Plenty · Governor of the Winter (7 stages, December 22-28, 2026 UTC)."
+  ],
+  [
+   "Scope",
+   "Personal ranking of the kingdom: Top 100 plus the special rows the game shows (200 / 500)."
+  ],
+  [
+   "Alliance tags",
+   "Tags are case-sensitive: [ABC] is not [Abc]."
+  ],
+  [
+   "Colours",
+   "Blue = values read from screenshots or given by the user; black = formulas."
+  ]
+ ],
+ "pending": []
+}

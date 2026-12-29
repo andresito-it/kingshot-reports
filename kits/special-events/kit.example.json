@@ -1,0 +1,7 @@
+{
+  "_readme": "Settings that depend on YOUR kingdom and YOUR phone. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_usual_multiplier": "Only if your kingdom limits the points of these events: daily limit = last Target Points of the day x this number. null = no rule. Claude asks again in every event.",
+  "usual_multiplier": 3,
+  "_phones": "Only for screenshots that are not 1170 x 2532: how much they are moved (SEEN:REFERENCE, see \"Other phones\" in SKILL.md). Claude measures it with you once.",
+  "phones": {"1080x2400": "416:382"}
+}

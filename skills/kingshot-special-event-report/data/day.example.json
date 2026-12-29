@@ -1,0 +1,37 @@
+{
+ "_readme": "history/day_<N>.json: one per day. rows = [rank, \"[TAG]In-game name\", points], exactly as shown; special rows (200, 500) after rank 100.",
+ "day": 1,
+ "date": "2026-12-22",
+ "weekday": "Tuesday",
+ "stage": "Power Boost",
+ "_threshold": "last tier of the day's Target Points",
+ "threshold": 274000,
+ "_rule": "only with a kingdom rule: does it count this day, and why",
+ "rule_counts": false,
+ "rule_reason": "This kingdom does not count this day",
+ "_names": "optional, only for this day: a name that changed owner during the event",
+ "names": {},
+ "rows": [
+  [
+   1,
+   "[ABC]Iron Fox",
+   8016880
+  ],
+  [
+   2,
+   "[DEF]MistyTeapot",
+   7411203
+  ],
+  [
+   200,
+   "[Abc]Quiet Anvil",
+   701220
+  ]
+ ],
+ "notes": [
+  [
+   "Day 1 source",
+   "20 screenshots of Leaderboard › Stage › I. Every point read twice."
+  ]
+ ]
+}

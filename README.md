@@ -27,6 +27,7 @@ Open an event to see examples, what to send and how to set it up.
 | [Swordland](kits/swordland/) | Power Ranking, PDF per legion + battle Excel. Showdown and Summit League | [ZIP](dist/kingshot-swordland-report.zip) |
 | [Tri-Alliance Clash](kits/tri-alliance/) | Combatants page, PDF per legion + battle Excel | [ZIP](dist/kingshot-tri-alliance-report.zip) |
 | [Alliance Mobilization](kits/alliance-mobilization/) | PDF with both rankings + cumulative Excel | [ZIP](dist/kingshot-alliance-mobilization-report.zip) |
+| [Special Events](kits/special-events/) | Halloween, Thanksgiving, Christmas…: daily ranking PDF + cumulative Excel | [ZIP](dist/kingshot-special-event-report.zip) |
 | [Player Names](kits/player-names/) *(add-on)* | One list of who is who, shared by every event. Recommended with more than one event | [ZIP](dist/kingshot-player-names.zip) |
 
 🔜 Coming one by one: KVK, Alliance Brawl…
@@ -35,9 +36,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2026-12-29 | **New event: Special Events** (Halloween, Thanksgiving, Christmas…) |
 | 2026-12-28 | Rewards explained on the event pages, and a new optional Rewards sheet for Swordland |
 | 2026-12-28 | Any phone can be tried now, iPhone or Android: the scripts adapt the screenshots |
-| 2026-12-28 | **New event: Swordland** (Showdown and Summit League) |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.
