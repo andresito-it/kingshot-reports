@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kingshot Reports: alliance report templates for Bear Hunt, Swordland, Strongest Governor and more</title>
+<meta name="description" content="Free Kingshot alliance report templates. Send Claude your event screenshots and get a PDF for Discord and an Excel with rankings, history and comparisons: Bear Hunt, Mega Bear, Swordland, Tri-Alliance Clash, Strongest Governor, Sanctuary and Fortress, Tech Contribution, Alliance Mobilization and special events.">
+<link rel="canonical" href="https://andresito-it.github.io/kingshot-reports/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kingshot Reports: alliance report templates">
+<meta property="og:description" content="Turn your Kingshot event screenshots into a PDF for Discord and an Excel with rankings, history and comparisons.">
+<meta property="og:url" content="https://andresito-it.github.io/kingshot-reports/">
+<meta property="og:image" content="https://andresito-it.github.io/kingshot-reports/kits/bear-hunt/examples/previews/bear.png">
+<style>
+  :root{
+    --ink:#1d2433; --muted:#5b6475; --paper:#f7f3ea; --card:#fffdf8; --line:#e2d9c6;
+    --navy:#1f2f55; --gold:#b8862b; --gold-soft:#f3e3bd; --ok:#2e6b4f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#ece7da; --muted:#a9b0c0; --paper:#141925; --card:#1c2333; --line:#2e3750;
+      --navy:#9db4ee; --gold:#e0b458; --gold-soft:#3a3120; --ok:#7fc8a4; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--navy)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,52px);line-height:1.12;margin:0 0 16px;text-wrap:balance}
+  .lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:44em;margin:0 0 26px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--navy)}
+  .btn.primary{background:var(--navy);color:var(--paper)}
+  .btn.ghost{color:var(--navy)}
+  .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,3.6vw,32px);margin:0 0 8px;text-wrap:balance}
+  .sub{color:var(--muted);margin:0 0 24px;max-width:46em}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:0;margin:0;list-style:none;counter-reset:s}
+  .steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;counter-increment:s}
+  .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+    background:var(--gold-soft);color:var(--gold);font-weight:800;margin-bottom:8px}
+  .steps strong{display:block;margin-bottom:2px}
+  .steps span{color:var(--muted);font-size:15.5px}
+  .shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px;align-items:start}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 14px;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line)}
+  .shots .stack{display:grid;gap:18px}
+  @media (max-width:720px){.shots{grid-template-columns:1fr}.shots .cover{max-width:300px;margin:0 auto}}
+  .events{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .ev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+  .ev h3{margin:0;font-size:18px}
+  .ev p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+  .ev .links{font-size:15px;font-weight:600;display:flex;gap:16px;margin-top:6px}
+  .tag{font-size:12px;font-weight:700;color:var(--ok);border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .soon{color:var(--muted);margin:18px 0 0}
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .notes h3{margin:0 0 4px;font-size:17px}
+  .notes p{margin:0;color:var(--muted);font-size:15.5px}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+  footer p{margin:0 0 10px;max-width:60em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Kingshot · alliance reports</p>
+    <h1>Turn your event screenshots into reports your alliance can read</h1>
+    <p class="lead">Send Claude the screenshots of an event. It reads every name and number, checks that they add up to the in-game totals, and gives you back a PDF ready for Discord and an Excel with rankings, history and comparisons.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/andresito-it/kingshot-reports#getting-started">Get started on GitHub</a>
+      <a class="btn ghost" href="#events">See the events</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Free and open. Built and used every week by an alliance leader since August 2026, then made generic so any alliance can use it.</p>
+    <ol class="steps">
+      <li><strong>Install the event</strong><span>Download the event's ZIP from GitHub and add it to Claude as a skill. Once.</span></li>
+      <li><strong>Set up your alliance</strong><span>Claude asks a few questions the first time: tag, name, kingdom and your covers.</span></li>
+      <li><strong>Send the screenshots</strong><span>After each event, open a chat and send the in-game screenshots.</span></li>
+      <li><strong>Get the PDF and the Excel</strong><span>Checked against the in-game totals, with the history of every past event.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="sub">Examples with invented players. The cover is a low-resolution, watermarked preview: you make your own.</p>
+    <div class="shots">
+      <figure class="cover">
+        <img src="kits/bear-hunt/covers/example_cover_watermarked.jpg" width="512" height="833" loading="lazy" alt="Example cover of a Bear Hunt report, watermarked">
+        <figcaption>PDF cover for each report</figcaption>
+      </figure>
+      <div class="stack">
+        <figure>
+          <img src="kits/bear-hunt/examples/previews/bear.png" width="1145" height="651" loading="lazy" alt="Excel sheet of a Bear Hunt trap: rank, player, damage, share of total, change against the previous event and score tier">
+          <figcaption>Bear Hunt: damage per player, compared with the previous event</figcaption>
+        </figure>
+        <figure>
+          <img src="kits/swordland/examples/previews/battle.png" width="900" height="728" loading="lazy" alt="Excel sheet of a Swordland battle: result, alliance comparison, points by category, MVPs and comparison with the previous battle">
+          <figcaption>Swordland: battle result, points by category and comparison with the previous battle</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <h2>Events available</h2>
+    <p class="sub">Each event page on GitHub has examples, what to send and how to set it up.</p>
+    <div class="events">
+      <div class="ev"><h3>Bear Hunt</h3><p>PDF per trap and a cumulative Excel. Includes Mega Bear.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/bear-hunt">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-bear-hunt-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Swordland</h3><p>Power Ranking, PDF per legion and battle Excel. Showdown and Summit League.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/swordland">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-swordland-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Tri-Alliance Clash</h3><p>Combatants page, PDF per legion and battle Excel.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/tri-alliance">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-tri-alliance-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Strongest Governor</h3><p>Daily PDF, final PDFs and a weekly Excel for the whole kingdom.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/strongest-governor">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-strongest-governor-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Sanctuary &amp; Fortress</h3><p>PDF per captured building and a daily Excel.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/sanc-fort">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-sanc-fort-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Tech Contribution</h3><p>Weekly ranking PDF (up to 25 players) and a cumulative Excel.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/tech-contribution">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-tech-contribution-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Alliance Mobilization</h3><p>PDF with both rankings and a cumulative Excel.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/alliance-mobilization">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-alliance-mobilization-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Special Events</h3><p>Halloween, Thanksgiving, Christmas and later ones: daily ranking PDF and a cumulative Excel.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/special-events">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-special-event-report.zip">ZIP</a></div></div>
+      <div class="ev"><h3>Player Names <span class="tag">add-on</span></h3><p>One list of who is who, shared by every event. Useful when players change names often.</p>
+        <div class="links"><a href="https://github.com/andresito-it/kingshot-reports/tree/main/kits/player-names">Guide</a><a href="https://github.com/andresito-it/kingshot-reports/raw/main/dist/kingshot-player-names.zip">ZIP</a></div></div>
+    </div>
+    <p class="soon">Coming one by one: KVK, Alliance Brawl and more. See the <a href="https://github.com/andresito-it/kingshot-reports/blob/main/CHANGELOG.md">changelog</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="notes">
+      <div><h3>What you need</h3><p>A Claude account. These reports were built and tested with Claude Pro and Max plans; reading many screenshots uses a fair amount of usage, so a paid plan may be needed.</p></div>
+      <div><h3>Your data stays yours</h3><p>The tools only read screenshots that you take of your own game. They do not access the game, its servers or any account, and do not automate gameplay.</p></div>
+      <div><h3>Questions or ideas</h3><p>Open an <a href="https://github.com/andresito-it/kingshot-reports/issues">issue on GitHub</a>. If it saves you time, you can <a href="https://buymeacoffee.com/andresito.it">buy me a coffee</a>.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Unofficial, fan-made project.</strong> Not affiliated with, endorsed, sponsored or approved by the developers or publishers of Kingshot. Kingshot and all related names, logos, characters, artwork and in-game content are trademarks and/or copyrighted material of their respective owners. No game files, game art or assets are distributed here.</p>
+    <p>Made by andresito-it · <a href="https://github.com/andresito-it/kingshot-reports">github.com/andresito-it/kingshot-reports</a> · MIT License</p>
+  </div>
+</footer>
+</body>
+</html>
