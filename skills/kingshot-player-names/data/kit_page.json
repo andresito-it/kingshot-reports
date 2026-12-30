@@ -1,0 +1,128 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Player Names",
+ "covers": [],
+ "saved": [],
+ "settings": [],
+ "list": "players.csv",
+ "en": {
+  "lede": "One list of <strong>who is who</strong>, shared by all your reports, so that each person always shows up under the same name.",
+  "steps_s": "It grows by itself with every report.",
+  "start_msg": "Update my Player Names list",
+  "step_list": [
+   [
+    "Make your reports as always",
+    "Every report reads this list first."
+   ],
+   [
+    "Answer once",
+    "Claude asks about new names at the end: a new player, or someone who changed name?"
+   ],
+   [
+    "It is saved here",
+    "Only what you confirm."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Player",
+    "The name of the person in every report. It does not change."
+   ],
+   [
+    "Exact names",
+    "Names that look alike are never joined without asking."
+   ],
+   [
+    "Farms and second accounts",
+    "Each account has its own row."
+   ],
+   [
+    "Game ID",
+    "The safest proof that two names are the same person."
+   ]
+  ],
+  "setting_list": [],
+  "sheet_list": [],
+  "trouble_list": [
+   [
+    "A name is in two rows",
+    "Tell Claude who it belongs to."
+   ],
+   [
+    "Someone changed name",
+    "Tell Claude the old and the new one."
+   ]
+  ],
+  "check_list": [
+   [
+    "Farms",
+    "They say whose they are."
+   ],
+   [
+    "Look-alikes",
+    "The notes say who is not who."
+   ]
+  ],
+  "p_players": "Checks the list, looks up names and joins labels."
+ },
+ "es": {
+  "lede": "Una sola lista de <strong>quién es quién</strong> para todos tus informes, y así cada persona sale siempre con el mismo nombre.",
+  "steps_s": "Crece sola con cada informe.",
+  "start_msg": "Actualiza mi lista Player Names",
+  "step_list": [
+   [
+    "Haz tus informes como siempre",
+    "Cada informe lee primero esta lista."
+   ],
+   [
+    "Responde una vez",
+    "Claude pregunta por los nombres nuevos al final: ¿jugador nuevo o alguien que se cambió el nombre?"
+   ],
+   [
+    "Se guarda aquí",
+    "Solo lo que tú confirmas."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Player",
+    "El nombre de la persona en todos los informes. No cambia."
+   ],
+   [
+    "Nombres exactos",
+    "Los nombres parecidos nunca se juntan sin preguntar."
+   ],
+   [
+    "Granjas y segundas cuentas",
+    "Cada cuenta tiene su fila."
+   ],
+   [
+    "Game ID",
+    "La prueba más segura de que dos nombres son la misma persona."
+   ]
+  ],
+  "setting_list": [],
+  "sheet_list": [],
+  "trouble_list": [
+   [
+    "Un nombre está en dos filas",
+    "Dile a Claude de quién es."
+   ],
+   [
+    "Alguien se cambió el nombre",
+    "Dile a Claude el antiguo y el nuevo."
+   ]
+  ],
+  "check_list": [
+   [
+    "Granjas",
+    "Dicen de quién son."
+   ],
+   [
+    "Parecidos",
+    "Las notas dicen quién no es quién."
+   ]
+  ],
+  "p_players": "Comprueba la lista, busca nombres y unifica etiquetas."
+ }
+}

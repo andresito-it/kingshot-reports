@@ -85,6 +85,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/fit_screen.py` | Screenshots of another phone → the size and position the other scripts expect. |
 | `scripts/build_excel.py` | The Excel. It stops if the numbers do not add up to the ones of the game. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
+| `scripts/kit_page.py`, `data/kit_page.json`, `data/kit_page.html` | The page of your kit, in your language: steps, message to copy, covers, rules, settings, the Excel sheet by sheet, saved reports and files. |
 | `data/battle.example.json` | A battle with invented players: every field the Excel reads. |
 | `data/rewards_showdown.example.json`, `data/rewards_summit.example.json` | Rewards seen in the game, for the optional Rewards sheet. Check them against yours. |
 
@@ -100,6 +101,7 @@ your Claude account, so every new chat can use it:
 | `covers/` | One template for each event you play. [How to make them](covers/README.md) | you (once) |
 | `data/rewards_showdown.json`, `data/rewards_summit.json` | Optional: your Rewards screens | Claude (once) |
 | `history/` | One JSON file per battle day: the source of truth for the Excel. [Details](history/README.md) | Claude, every battle |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every report |
 
 There are **no page templates** in this kit ([why](templates/README.md)).
 

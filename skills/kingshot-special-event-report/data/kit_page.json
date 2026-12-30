@@ -1,0 +1,258 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Special Events Kit",
+ "covers": [
+  "events/*/covers/*"
+ ],
+ "saved": [
+  {
+   "files": "events/*/history/day_*.json",
+   "read": "stage"
+  },
+  {
+   "files": "events/*/history/total.json",
+   "read": "stage"
+  }
+ ],
+ "settings": [
+  "usual_multiplier"
+ ],
+ "en": {
+  "lede": "Everything fixed for your <strong>special event</strong> reports (Halloween, Thanksgiving, Christmas…): settings, covers and every day saved. One PDF a day, and an Excel that grows until the final report.",
+  "steps_s": "One stage per day and a ranking of the kingdom. Each event can bring something new.",
+  "start_msg": "Special event of today, Day 1",
+  "covers_s": "Optional: one per day and one for the final of each event.",
+  "excel_s": "It is updated every day and ends as the final report.",
+  "step_list": [
+   [
+    "When the event starts",
+    "Name, dates, stages, rules and rewards screens. Claude asks for what is missing."
+   ],
+   [
+    "Every day, the Stage ranking",
+    "Of the finished day: from #1 to #100 and the special rows (200, 500)."
+   ],
+   [
+    "Get the PDF and the Excel",
+    "The page of the day and the updated workbook."
+   ],
+   [
+    "Answer the names",
+    "Claude asks once, at the end, about names it has not seen."
+   ],
+   [
+    "Close the event",
+    "Send the Total ranking, and the side rankings if there are any."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Daily limit",
+    "Only if your kingdom has one, and only on the days that count."
+   ],
+   [
+    "Names",
+    "Exactly as in the game. Many people take a themed name for a few days."
+   ],
+   [
+    "Total",
+    "The sum of the days is compared with the Total of the game."
+   ],
+   [
+    "Own account",
+    "Never highlighted: the green row gets the colours of the others."
+   ]
+  ],
+  "setting_list": [
+   "Usual daily limit (threshold × …)"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Day by day, Top 10 and chart."
+   ],
+   [
+    "Final Total",
+    "The Total ranking against the sum of the days."
+   ],
+   [
+    "Day 1 … Day N",
+    "The ranking of each stage and the change against the day before."
+   ],
+   [
+    "Player Tracker · Alliances",
+    "Every player and every alliance, day by day."
+   ],
+   [
+    "Rule Check · Kingdom Rule",
+    "Only with a limit."
+   ],
+   [
+    "Side rankings",
+    "Only if the event has them."
+   ],
+   [
+    "Rewards · Missions",
+    "The tables you sent."
+   ],
+   [
+    "Names · Data Check · Notes",
+    "Who is who, checks and sources."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "A screenshot is missing",
+    "The count does not match the game. Send the missing part; let the screenshots overlap."
+   ],
+   [
+    "Something is new in this event",
+    "Claude adapts it and tells you what it changed. The fix in the repository can take longer."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Day",
+    "The stage and the date match."
+   ],
+   [
+    "Ranking",
+    "From #1 to #100, with the special rows at the end."
+   ],
+   [
+    "Data Check",
+    "Every row of that sheet says OK."
+   ]
+  ],
+  "p_detect_cards": "Finds the cards of the ranking.",
+  "p_cards": "Part of the search of the cards.",
+  "p_check_points": "Second reading of the points.",
+  "p_ranking_pdf": "Makes the PDF of the ranking.",
+  "p_make_header": "Title bar of the event.",
+  "p_title_band": "Title band of the Total page.",
+  "p_stamp_cover": "Writes the date on the cover."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>eventos especiales</strong> (Halloween, Acción de Gracias, Navidad…): ajustes, portadas y todos los días guardados. Un PDF al día y un Excel que crece hasta el informe final.",
+  "steps_s": "Un stage por día y un ranking del reino. Cada evento puede traer algo nuevo.",
+  "start_msg": "Evento especial de hoy, día 1",
+  "covers_s": "Opcionales: una por día y otra para el final de cada evento.",
+  "excel_s": "Se actualiza cada día y acaba como informe final.",
+  "step_list": [
+   [
+    "Cuando empieza el evento",
+    "Nombre, fechas, stages, reglas y pantallas de recompensas. Claude pregunta lo que falte."
+   ],
+   [
+    "Cada día, el ranking del Stage",
+    "Del día terminado: del #1 al #100 y las filas especiales (200, 500)."
+   ],
+   [
+    "Recibe el PDF y el Excel",
+    "La página del día y el libro actualizado."
+   ],
+   [
+    "Responde a los nombres",
+    "Claude pregunta una vez, al final, por los nombres que no conoce."
+   ],
+   [
+    "Cierra el evento",
+    "Envía el ranking Total, y los rankings paralelos si los hay."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Límite diario",
+    "Solo si tu reino lo tiene, y solo los días que cuentan."
+   ],
+   [
+    "Nombres",
+    "Tal cual en el juego. Mucha gente se pone un nombre temático unos días."
+   ],
+   [
+    "Total",
+    "La suma de los días se compara con el Total del juego."
+   ],
+   [
+    "Cuenta propia",
+    "Nunca se resalta: la fila verde pasa al color de las demás."
+   ]
+  ],
+  "setting_list": [
+   "Límite diario habitual (umbral × …)"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Día a día, Top 10 y gráfico."
+   ],
+   [
+    "Final Total",
+    "El ranking Total frente a la suma de los días."
+   ],
+   [
+    "Day 1 … Day N",
+    "El ranking de cada stage y el cambio respecto al día anterior."
+   ],
+   [
+    "Player Tracker · Alliances",
+    "Cada jugador y cada alianza, día a día."
+   ],
+   [
+    "Rule Check · Kingdom Rule",
+    "Solo con límite."
+   ],
+   [
+    "Side rankings",
+    "Solo si el evento los tiene."
+   ],
+   [
+    "Rewards · Missions",
+    "Las tablas que enviaste."
+   ],
+   [
+    "Names · Data Check · Notes",
+    "Quién es quién, comprobaciones y fuentes."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Falta una captura",
+    "El recuento no cuadra con el del juego. Envía el trozo que falta; que las capturas se solapen."
+   ],
+   [
+    "Hay algo nuevo en este evento",
+    "Claude lo adapta y te dice qué cambió. El arreglo en el repositorio puede tardar más."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Día",
+    "El stage y la fecha coinciden."
+   ],
+   [
+    "Ranking",
+    "Del #1 al #100, con las filas especiales al final."
+   ],
+   [
+    "Data Check",
+    "Todas las filas de esa hoja dicen OK."
+   ]
+  ],
+  "p_detect_cards": "Encuentra las tarjetas del ranking.",
+  "p_cards": "Parte de la búsqueda de las tarjetas.",
+  "p_check_points": "Segunda lectura de los puntos.",
+  "p_ranking_pdf": "Hace el PDF del ranking.",
+  "p_make_header": "Barra de título del evento.",
+  "p_title_band": "Banda de título de la página del Total.",
+  "p_stamp_cover": "Escribe la fecha en la portada."
+ }
+}

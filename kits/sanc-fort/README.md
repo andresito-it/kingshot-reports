@@ -83,6 +83,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/fit_screen.py` | Screenshots of another phone → the size and position the other scripts expect. |
 | `scripts/build_excel.py` | The day's Excel. It stops if the troops do not add up to the totals of the game. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
+| `scripts/kit_page.py`, `data/kit_page.json`, `data/kit_page.html` | The page of your kit, in your language: steps, message to copy, covers, rules, settings, the Excel sheet by sheet, saved reports and files. |
 | `data/day.example.json` | A day with invented players: every main field the Excel reads. |
 | `data/rewards.json` | Chests, building rewards, coordinates and rebel troops of one kingdom. |
 
@@ -99,6 +100,7 @@ your Claude account, so every new chat can use it:
 | `heroes/` | Hero portraits cut from your own screenshots, so Claude recognises them next time. None are included here | Claude, after you confirm each name |
 | `data/rewards.json` | Only if your kingdom's rewards or coordinates are different | Claude (once) |
 | `history/` | One JSON file per day: the source of truth for the Excel. [Details](history/README.md) | Claude, every day |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every report |
 
 There are **no page templates** in this kit ([why](templates/README.md)).
 

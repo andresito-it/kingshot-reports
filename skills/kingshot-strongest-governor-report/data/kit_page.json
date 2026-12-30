@@ -1,0 +1,249 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Strongest Governor Kit",
+ "covers": [
+  "covers/cover_*",
+  "covers/ribbons/*"
+ ],
+ "saved": [
+  {
+   "files": "history/week_*.json",
+   "read": "week"
+  }
+ ],
+ "settings": [
+  "mult"
+ ],
+ "en": {
+  "lede": "Everything fixed for your <strong>Strongest Governor</strong> reports: cover, ribbons, settings and every event saved. One PDF a day, and at the end the Total, the Cross-Kingdom and the weekly Excel.",
+  "steps_s": "Seven days, one stage a day. Files are loose and in English.",
+  "start_msg": "Strongest Governor, Day 1",
+  "covers_s": "The template without texts, and one ribbon per day. The date, the kingdoms and the kings are written every day.",
+  "excel_s": "It is delivered at the end of the event.",
+  "step_list": [
+   [
+    "Take the screenshots the next morning",
+    "Kingdom Personal Ranking → Stage of the finished day: from #1 to #100 and the extra position (#200)."
+   ],
+   [
+    "Send them with the data of the day",
+    "The threshold (last daily target) and the Tips, targets and rewards screens. What is missing stays as Pending."
+   ],
+   [
+    "Get the PDF of the day",
+    "Cover and ranking as one long page."
+   ],
+   [
+    "Answer the names",
+    "Claude asks once, at the end, about names it has not seen."
+   ],
+   [
+    "Close the event",
+    "After Day 7 send the Total tab and the Cross-Kingdom rankings: you get their PDFs and the Excel."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Names and tags",
+    "Exactly as in the game; <code>ABC</code> is not <code>Abc</code>."
+   ],
+   [
+    "Tag of the day",
+    "Each day counts the tag the player shows that day."
+   ],
+   [
+    "Point limit",
+    "Only if your kingdom has one: 1 point over it is over."
+   ],
+   [
+    "Own account",
+    "Never highlighted: the green row gets the colours of the others."
+   ],
+   [
+    "Names",
+    "One person = one Player. Names that look alike are never joined without asking."
+   ]
+  ],
+  "setting_list": [
+   "Point limit (threshold × …)"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Day by day: threshold, limit, #1, cut-offs, your alliance and charts."
+   ],
+   [
+    "Day 1 … Day 7",
+    "The ranking of each stage, points by alliance, actions, targets and rewards."
+   ],
+   [
+    "Over the Cap",
+    "Only with a limit: who went over it, how often and by how much."
+   ],
+   [
+    "Final Results",
+    "Ranking of the kingdoms and Total ranking of yours."
+   ],
+   [
+    "Cross-Kingdom Personal",
+    "Top 100 of all the kingdoms and cut-offs."
+   ],
+   [
+    "Trackers",
+    "Every player and every alliance, day by day."
+   ],
+   [
+    "Week Rewards &amp; Info · Notes &amp; Sources",
+    "The rewards you sent and how the workbook is made."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "A screenshot is missing",
+    "The count does not match the game. Send the missing part; let the screenshots overlap."
+   ],
+   [
+    "Points out of order",
+    "A digit was misread: Claude looks at that row again."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Cover",
+    "Date, stage and kings of that day."
+   ],
+   [
+    "Ranking",
+    "From #1 to #100 with no repeated or missing rows."
+   ],
+   [
+    "Names",
+    "The Excel shows each player under their usual name."
+   ]
+  ],
+  "p_rows": "Finds the cards of the ranking and their rank.",
+  "p_pages": "Makes the long pages of the rankings.",
+  "p_cover": "Writes the texts on your cover.",
+  "p_check_points": "Finds misread points and repeated names."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>Strongest Governor</strong>: portada, cintas, ajustes y todos los eventos guardados. Un PDF al día y, al final, el Total, el Cross-Kingdom y el Excel de la semana.",
+  "steps_s": "Siete días, un stage por día. Archivos sueltos y en inglés.",
+  "start_msg": "Strongest Governor, día 1",
+  "covers_s": "La plantilla sin textos y una cinta por día. La fecha, los reinos y los reyes se escriben cada día.",
+  "excel_s": "Se entrega al acabar el evento.",
+  "step_list": [
+   [
+    "Haz las capturas a la mañana siguiente",
+    "Kingdom Personal Ranking → Stage del día terminado: del #1 al #100 y el puesto extra (#200)."
+   ],
+   [
+    "Envíalas con los datos del día",
+    "El umbral (último objetivo diario) y las pantallas de Tips, objetivos y recompensas. Lo que falte queda como Pending."
+   ],
+   [
+    "Recibe el PDF del día",
+    "Portada y ranking en una sola página larga."
+   ],
+   [
+    "Responde a los nombres",
+    "Claude pregunta una vez, al final, por los nombres que no conoce."
+   ],
+   [
+    "Cierra el evento",
+    "Tras el día 7 envía la pestaña Total y los rankings Cross-Kingdom: salen sus PDF y el Excel."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Nombres y tags",
+    "Tal cual en el juego; <code>ABC</code> no es <code>Abc</code>."
+   ],
+   [
+    "Tag del día",
+    "Cada día cuenta el tag que el jugador lleva ese día."
+   ],
+   [
+    "Límite de puntos",
+    "Solo si tu reino lo tiene: 1 punto por encima ya es pasarse."
+   ],
+   [
+    "Cuenta propia",
+    "Nunca se resalta: la fila verde pasa al color de las demás."
+   ],
+   [
+    "Nombres",
+    "Una persona = un Player. Los nombres parecidos nunca se juntan sin preguntar."
+   ]
+  ],
+  "setting_list": [
+   "Límite de puntos (umbral × …)"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Día a día: umbral, límite, #1, cortes, tu alianza y gráficos."
+   ],
+   [
+    "Day 1 … Day 7",
+    "El ranking de cada stage, puntos por alianza, acciones, objetivos y recompensas."
+   ],
+   [
+    "Over the Cap",
+    "Solo con límite: quién se pasó, cuántas veces y por cuánto."
+   ],
+   [
+    "Final Results",
+    "Ranking de los reinos y ranking Total del tuyo."
+   ],
+   [
+    "Cross-Kingdom Personal",
+    "Top 100 de todos los reinos y cortes."
+   ],
+   [
+    "Trackers",
+    "Cada jugador y cada alianza, día a día."
+   ],
+   [
+    "Week Rewards &amp; Info · Notes &amp; Sources",
+    "Las recompensas que enviaste y cómo está hecho el libro."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Falta una captura",
+    "El recuento no cuadra con el del juego. Envía el trozo que falta; que las capturas se solapen."
+   ],
+   [
+    "Puntos desordenados",
+    "Se leyó mal una cifra: Claude vuelve a mirar esa fila."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Portada",
+    "Fecha, stage y reyes de ese día."
+   ],
+   [
+    "Ranking",
+    "Del #1 al #100, sin filas repetidas ni que falten."
+   ],
+   [
+    "Nombres",
+    "El Excel muestra a cada jugador con su nombre de siempre."
+   ]
+  ],
+  "p_rows": "Encuentra las tarjetas del ranking y su puesto.",
+  "p_pages": "Hace las páginas largas de los rankings.",
+  "p_cover": "Escribe los textos en tu portada.",
+  "p_check_points": "Detecta puntos mal leídos y nombres repetidos."
+ }
+}

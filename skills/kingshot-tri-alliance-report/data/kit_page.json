@@ -1,0 +1,238 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Tri-Alliance Kit",
+ "covers": [
+  "covers/*"
+ ],
+ "saved": [
+  {
+   "files": "history/battle_*.json",
+   "read": "tri"
+  }
+ ],
+ "settings": [],
+ "en": {
+  "lede": "Everything fixed for your <strong>Tri-Alliance Clash</strong> reports: covers, rules and every battle saved. A page of combatants before the battle, one PDF per legion and one Excel per battle day.",
+  "steps_s": "Each legion is its own battle, with its own rivals.",
+  "start_msg": "Tri-Alliance, combatants of Legion 1",
+  "covers_s": "One template per position of your island: left, right or bottom.",
+  "excel_s": "With the last legion of the day.",
+  "step_list": [
+   [
+    "Before the battle: Combatants",
+    "The whole list of each legion, with every rank open. It closes before the battle."
+   ],
+   [
+    "After the battle",
+    "Best Legion, MVP, Point Details with the three tables open, both Merit rankings, the mail and the event screen."
+   ],
+   [
+    "Get the PDF of the legion",
+    "Cover, result, mail and who signed up."
+   ],
+   [
+    "Answer the names",
+    "Claude asks once, at the end, about names it has not seen."
+   ],
+   [
+    "Get the Excel",
+    "When every legion has played."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Combatants and substitutes",
+    "Shown apart; each count is the one of its own block."
+   ],
+   [
+    "Personal rewards",
+    "They never appear."
+   ],
+   [
+    "Numbers",
+    "A number that does not fit is read again, never forced."
+   ],
+   [
+    "Own account",
+    "Never highlighted: the green row gets the colours of the others."
+   ],
+   [
+    "Changes of name",
+    "Someone who changed name between the sign-up and the battle is joined only after you confirm it."
+   ]
+  ],
+  "setting_list": [],
+  "sheet_list": [
+   [
+    "Overview",
+    "Both legions side by side: place, points, sign-ups and no-shows."
+   ],
+   [
+    "L1 / L2 Battle",
+    "The three alliances, their buildings and the MVPs."
+   ],
+   [
+    "L1 / L2 Players",
+    "Personal ranking and who signed up without playing."
+   ],
+   [
+    "L1 / L2 Merit",
+    "The whole Merit ranking of the three alliances."
+   ],
+   [
+    "Participation",
+    "Every battle of each player."
+   ],
+   [
+    "Names",
+    "Optional: in-game names and their Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "A screenshot is missing",
+    "The count does not match the game. Send the missing part; let the screenshots overlap."
+   ],
+   [
+    "A table of Point Details is closed",
+    "Send one screenshot with that alliance open and whole."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Cover",
+    "The medal matches the place of each alliance."
+   ],
+   [
+    "Merit",
+    "From #1 to the last, none repeated."
+   ],
+   [
+    "Names",
+    "The Excel shows each player under their usual name."
+   ]
+  ],
+  "p_combatants": "Sign-up page.",
+  "p_cover": "Puts the texts and banners on your cover.",
+  "p_merit_lists": "Joins the Merit rankings.",
+  "p_result_page": "The result as one long page.",
+  "p_mail_page": "The mail as one page.",
+  "p_ocr_cards": "Second reading of the numbers."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>Tri-Alliance Clash</strong>: portadas, reglas y todas las batallas guardadas. Una página de combatientes antes de la batalla, un PDF por legión y un Excel por día de batalla.",
+  "steps_s": "Cada legión es una batalla distinta, con sus propios rivales.",
+  "start_msg": "Tri-Alliance, combatientes de la Legión 1",
+  "covers_s": "Una plantilla según dónde esté tu isla: izquierda, derecha o abajo.",
+  "excel_s": "Con la última legión del día.",
+  "step_list": [
+   [
+    "Antes de la batalla: Combatants",
+    "La lista entera de cada legión, con todos los rangos abiertos. Se cierra antes de la batalla."
+   ],
+   [
+    "Después de la batalla",
+    "Best Legion, MVP, Point Details con las tres tablas abiertas, los dos rankings de Merit, el correo y la pantalla del evento."
+   ],
+   [
+    "Recibe el PDF de la legión",
+    "Portada, resultado, correo e inscritos."
+   ],
+   [
+    "Responde a los nombres",
+    "Claude pregunta una vez, al final, por los nombres que no conoce."
+   ],
+   [
+    "Recibe el Excel",
+    "Cuando han jugado todas las legiones."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Titulares y suplentes",
+    "Van aparte; cada recuento es el de su bloque."
+   ],
+   [
+    "Recompensas personales",
+    "Nunca salen."
+   ],
+   [
+    "Números",
+    "Una cifra que no cuadra se vuelve a leer, nunca se fuerza."
+   ],
+   [
+    "Cuenta propia",
+    "Nunca se resalta: la fila verde pasa al color de las demás."
+   ],
+   [
+    "Cambios de nombre",
+    "Quien se cambió el nombre entre la inscripción y la batalla solo se junta si tú lo confirmas."
+   ]
+  ],
+  "setting_list": [],
+  "sheet_list": [
+   [
+    "Overview",
+    "Las dos legiones en paralelo: puesto, puntos, inscritos y ausentes."
+   ],
+   [
+    "L1 / L2 Battle",
+    "Las tres alianzas, sus edificios y los MVP."
+   ],
+   [
+    "L1 / L2 Players",
+    "Ranking personal y quién se apuntó y no jugó."
+   ],
+   [
+    "L1 / L2 Merit",
+    "El ranking de Merit entero de las tres alianzas."
+   ],
+   [
+    "Participation",
+    "Todas las batallas de cada jugador."
+   ],
+   [
+    "Names",
+    "Opcional: nombres del juego y su Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Falta una captura",
+    "El recuento no cuadra con el del juego. Envía el trozo que falta; que las capturas se solapen."
+   ],
+   [
+    "Una tabla de Point Details está cerrada",
+    "Envía una captura con esa alianza abierta y completa."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Portada",
+    "La medalla coincide con el puesto de cada alianza."
+   ],
+   [
+    "Merit",
+    "Del #1 al último, ninguno repetido."
+   ],
+   [
+    "Nombres",
+    "El Excel muestra a cada jugador con su nombre de siempre."
+   ]
+  ],
+  "p_combatants": "Página de inscritos.",
+  "p_cover": "Pone los textos y estandartes en tu portada.",
+  "p_merit_lists": "Une los rankings de Merit.",
+  "p_result_page": "El resultado en una página larga.",
+  "p_mail_page": "El correo en una sola página.",
+  "p_ocr_cards": "Segunda lectura de las cifras."
+ }
+}

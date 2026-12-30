@@ -29,6 +29,7 @@ SKILL/scripts/  video_cards.py (recording -> images; uses assistivetouch.py, ral
 SKILL/data/day.example.json   a day with invented players: every field the Excel reads
 SKILL/data/rewards.json   chests, building rewards, coordinates and rebel troops of one kingdom
 SKILL/data/screens.npz   colours of the fixed parts of each screen, for fit_screen.py
+SKILL/scripts/kit_page.py, SKILL/data/kit_page.json, SKILL/data/kit_page.html   the page of the user's kit
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Sanc & Fort Kit [TAG]"**, with the
@@ -45,6 +46,8 @@ covers/cover_sanctuary.jpg    covers made by the user (+ cover_fortress.jpg, opt
 heroes/<Name>.png             portraits cut from the user's own screenshots, once the user has named them
 data/rewards.json             optional: only if this kingdom is different
 history/day_YYYY-MM-DD.json   one file per day: source of truth for the Excel
+index.html, assets/, scripts/   the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json          optional: texts of the page in a language other than English or Spanish
 ```
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
 
@@ -180,6 +183,18 @@ python3 SKILL/scripts/fit_screen.py fit *.png
   with the names covered.
 - A recording of another size is scaled by `video_cards.py` itself; if the cards are not found, work from still frames.
 
+## Saving the kit
+
+After every report, and after any change (names, a cover, a setting), save the **whole** kit:
+```
+python3 SKILL/scripts/kit_page.py /home/claude/kit --pdf "<the PDF just delivered>"
+```
+It writes the page of the kit (steps, message to copy, covers, rules, settings, Excel, saved reports, files) and prints the
+files to publish: publish all of them to the same artifact. `--pdf` is optional. **Never write your own index.html and never
+save adapted copies of the scripts in the kit**: the page always comes from `kit_page.py`. It follows `page_language` of
+`config/alliance.json` or, without it, `reply_language`: English and Spanish are built in; for any other language run
+`kit_page.py --texts`, translate the values and save them as `config/page_texts.json`.
+
 ---
 
 ## First-time setup
@@ -199,5 +214,5 @@ Guide the user step by step, one question at a time, in their language.
    of the repository has the prompt).
 5. **First building**: do it slowly and check the images on their phone's screen size: the scripts are
    measured on 1170 × 2532. For another size, follow "Other phones".
-6. **Save everything** in a NEW artifact called "Sanc & Fort Kit [TAG]" with the alliance tag (or, if
+6. **Save everything** (run "Saving the kit" and publish every file it prints) in a NEW artifact called "Sanc & Fort Kit [TAG]" with the alliance tag (or, if
    artifacts are not available, tell the user which files to keep and upload next time).

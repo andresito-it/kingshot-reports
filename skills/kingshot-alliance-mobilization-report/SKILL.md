@@ -20,6 +20,7 @@ Keep messages short. Deliver files loose (never zipped).
 ```
 SKILL/scripts/   ranking_pages.py, check_rows.py, make_pdf.py, build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/      edition.example.json (every field the Excel reads), rewards.example.json (optional sheet)
+SKILL/scripts/kit_page.py, SKILL/data/kit_page.json, SKILL/data/kit_page.html   the page of the user's kit
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Alliance Mobilization Kit [TAG]"**, with the
@@ -34,6 +35,8 @@ kit.json                          file name prefix, usual minimum, most missions
 covers/cover_mobilization.png     the cover, used as it is
 history/edition_YYYY-MM-DD.json   one file per edition (date = the Monday it starts): source of truth for the Excel
 data/rewards.json                 optional: adds a Rewards sheet
+index.html, assets/, scripts/   the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json          optional: texts of the page in a language other than English or Spanish
 ```
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
 
@@ -135,6 +138,18 @@ python3 SKILL/scripts/fit_screen.py fit *.png
 Short: the alliance's place and points against the previous edition, the podium, how many met the minimum, and only what
 needs the user (names, statuses, who left).
 
+## Saving the kit
+
+After every report, and after any change (names, a cover, a setting), save the **whole** kit:
+```
+python3 SKILL/scripts/kit_page.py /home/claude/kit --pdf "<the PDF just delivered>"
+```
+It writes the page of the kit (steps, message to copy, covers, rules, settings, Excel, saved reports, files) and prints the
+files to publish: publish all of them to the same artifact. `--pdf` is optional. **Never write your own index.html and never
+save adapted copies of the scripts in the kit**: the page always comes from `kit_page.py`. It follows `page_language` of
+`config/alliance.json` or, without it, `reply_language`: English and Spanish are built in; for any other language run
+`kit_page.py --texts`, translate the values and save them as `config/page_texts.json`.
+
 ---
 
 ## First-time setup
@@ -155,5 +170,5 @@ Guide the user step by step, one question at a time, in their language.
    Rewards screens. They can change with the league.
 6. **Previous editions** (optional): from an old Excel or PDF, write one `edition_*.json` each. Missions can be `null`.
 7. **First edition**: do it slowly and check every page on their screenshots.
-8. **Save everything** in a NEW artifact called "Alliance Mobilization Kit [TAG]" with the alliance tag (or, if artifacts
+8. **Save everything** (run "Saving the kit" and publish every file it prints) in a NEW artifact called "Alliance Mobilization Kit [TAG]" with the alliance tag (or, if artifacts
    are not available, tell the user which files to keep and upload next time).

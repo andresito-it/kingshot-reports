@@ -81,6 +81,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/check_points.py` | Points must go down the ranking: catches misread digits (a 5 read as 9…) and names listed twice. |
 | `scripts/build_excel.py` | Builds the whole weekly Excel from the week file. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
+| `scripts/kit_page.py`, `data/kit_page.json`, `data/kit_page.html` | The page of your kit, in your language: steps, message to copy, covers, rules, settings, the Excel sheet by sheet, saved reports and files. |
 | `data/week.example.json` | The week file with invented players: every field the Excel reads. |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it as
@@ -94,6 +95,7 @@ Governor Kit [ABC]") in your Claude account, so every new chat can use it:
 | `kit.json` | Where the texts go on your cover, the cap multiplier (or none) and, only for other phone sizes, the zones of the ranking screen. [Example](kit.example.json) | Claude (once) |
 | `covers/` | Your cover template, one title ribbon per day (+ Total and Final) and an optional crown icon. [How to make them](covers/README.md) | you (once) |
 | `history/` | One JSON file per event: the source of truth for the Excel. [Details](history/README.md) | Claude, every day |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every report |
 
 There are **no page templates** in this kit: the ranking pages are your screenshots, tidied up
 ([why](templates/README.md)).

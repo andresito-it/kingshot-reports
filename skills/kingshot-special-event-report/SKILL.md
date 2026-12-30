@@ -29,6 +29,7 @@ SKILL/scripts/  detect_cards.py + cards.py (rank of every card), check_points.py
                 make_header.py and title_band.py (title bar and band of the event), stamp_cover.py (date on the cover),
                 build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/     event.example.json (every setting of an event), day.example.json (one day)
+SKILL/scripts/kit_page.py, SKILL/data/kit_page.json, SKILL/data/kit_page.html   the page of the user's kit
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Special Events Kit [TAG]"**, with the alliance tag in the
@@ -44,6 +45,8 @@ events/<event>/event.json           name, dates, stages, rule, rewards, missions
 events/<event>/history/day_<N>.json one per day; total.json and side_<id>.json at the end: source of truth for the Excel
 events/<event>/covers/              finished covers
 events/<event>/header.png           title bar of the event; band_total.png for the Total page
+index.html, assets/, scripts/   the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json          optional: texts of the page in a language other than English or Spanish
 ```
 `<event>` = short name with the year, e.g. `governor-of-the-winter-2026`.
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
@@ -139,6 +142,18 @@ python3 SKILL/scripts/fit_screen.py fit *.png
 Short: the podium, the alliance's players in the Top 100 and their share, who is over the limit if the day counts, and only what
 needs the user (names to confirm, missing screens).
 
+## Saving the kit
+
+After every report, and after any change (names, a cover, a setting), save the **whole** kit:
+```
+python3 SKILL/scripts/kit_page.py /home/claude/kit --pdf "<the PDF just delivered>"
+```
+It writes the page of the kit (steps, message to copy, covers, rules, settings, Excel, saved reports, files) and prints the
+files to publish: publish all of them to the same artifact. `--pdf` is optional. **Never write your own index.html and never
+save adapted copies of the scripts in the kit**: the page always comes from `kit_page.py`. It follows `page_language` of
+`config/alliance.json` or, without it, `reply_language`: English and Spanish are built in; for any other language run
+`kit_page.py --texts`, translate the values and save them as `config/page_texts.json`.
+
 ---
 
 ## First-time setup
@@ -154,5 +169,5 @@ Guide the user step by step, one question at a time, in their language.
    `kits/special-events/kit.example.json`), or `null`. Ask again in every event.
 4. **Event**: if one is running, do "New event" and the days they already have. If not, stop here: the rest is done when the next
    one starts. Tell them to keep the Stage screenshots of every day: old stages can still be opened while the event is in the game.
-5. **Save everything** in a NEW artifact called "Special Events Kit [TAG]" with the alliance tag (or, if artifacts are not
+5. **Save everything** (run "Saving the kit" and publish every file it prints) in a NEW artifact called "Special Events Kit [TAG]" with the alliance tag (or, if artifacts are not
    available, tell the user which files to keep and upload next time).

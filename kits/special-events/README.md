@@ -86,6 +86,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/stamp_cover.py` | Writes the date on the scroll of your cover and, if you want, your alliance's logo. |
 | `scripts/build_excel.py` | Builds the whole Excel from the files of the event. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
+| `scripts/kit_page.py`, `data/kit_page.json`, `data/kit_page.html` | The page of your kit, in your language: steps, message to copy, covers, rules, settings, the Excel sheet by sheet, saved reports and files. |
 | `scripts/fit_screen.py` | Adapts the screenshots of other phones to the size the scripts measure on. |
 | `data/event.example.json`, `data/day.example.json` | Every setting of an event, and one day, with invented players. |
 
@@ -101,6 +102,7 @@ can use it. One kit is enough for every event:
 | `events/<event>/event.json` | Name, dates, stages, rule, rewards, missions, side rankings and sheets of that event. [Example](examples/event/event.json) | you answer, Claude writes it (once per event) |
 | `events/<event>/history/` | One JSON file per day, and the Total: the source of truth for the Excel. [Details](history/README.md) | Claude, every day |
 | `events/<event>/covers/` | Your covers, one per day (optional). [How to make them](covers/README.md) | you (once per event) |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every report |
 
 There are **no page templates** in this kit: the pages are your screenshots, tidied up ([why](templates/README.md)).
 

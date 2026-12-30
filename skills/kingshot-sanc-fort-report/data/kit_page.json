@@ -1,0 +1,284 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Sanc & Fort Kit",
+ "covers": [
+  "covers/*"
+ ],
+ "saved": [
+  {
+   "files": "history/day_*.json",
+   "read": "garrison"
+  }
+ ],
+ "settings": [
+  "rules.first_heroes",
+  "rules.formation",
+  "rules.troops_per_player"
+ ],
+ "en": {
+  "lede": "Everything fixed for your <strong>Sanctuary &amp; Fortress</strong> reports: covers, join rules, hero portraits and every day saved. One PDF per building and one Excel per day.",
+  "steps_s": "Several buildings a day are normal: say which one is the last.",
+  "start_msg": "Sanctuary 2 of today",
+  "covers_s": "One for Sanctuaries and one for Fortresses.",
+  "excel_s": "One per day, with every building.",
+  "step_list": [
+   [
+    "Open every card",
+    "Expand all the players in the garrison and in the rally before recording."
+   ],
+   [
+    "Record or take screenshots",
+    "One slow pass from top to bottom, stopping a moment at the end. With screenshots, let them overlap."
+   ],
+   [
+    "Add the Contribution Ranking",
+    "The battle report of the mail is optional."
+   ],
+   [
+    "Get the PDF of the building",
+    "Garrison and rally side by side, and the ranking."
+   ],
+   [
+    "Confirm names and heroes",
+    "Claude asks about the ones it has not seen."
+   ],
+   [
+    "Get the Excel",
+    "With the last building of the day."
+   ]
+  ],
+  "rule_list": [
+   [
+    "The building",
+    "As it was when it was captured on screen; whoever joined later is left out."
+   ],
+   [
+    "Who arrived",
+    "With a battle report, the players in it."
+   ],
+   [
+    "Troops",
+    "They always add up to the totals of the game."
+   ],
+   [
+    "Heroes",
+    "Never named from memory: you confirm each new portrait."
+   ],
+   [
+    "Own account",
+    "Never highlighted: the green row gets the colours of the others."
+   ],
+   [
+    "Names",
+    "One person = one Player. Names that look alike are never joined without asking."
+   ]
+  ],
+  "setting_list": [
+   "First hero of the joiners",
+   "Formation: infantry / cavalry / archers",
+   "Troops of a full march"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Every building side by side and the total of the day."
+   ],
+   [
+    "One per building",
+    "Heroes, troops, formation and status of each player."
+   ],
+   [
+    "Contribution",
+    "The ranking of the game against the troops each one sent."
+   ],
+   [
+    "Battle Reports",
+    "Only with the battle mail: kills, injured and power lost."
+   ],
+   [
+    "Heroes · Rewards",
+    "First hero of each joiner, and what each building gives."
+   ],
+   [
+    "Rally vs Garrison · Troop Detail",
+    "What was sent and what was left, line by line."
+   ],
+   [
+    "Players",
+    "Who was in each building, with two or more."
+   ],
+   [
+    "Names",
+    "Optional: in-game names and their Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Cards missing in the recording",
+    "It was too fast or a card was closed. Record one slow pass again."
+   ],
+   [
+    "There is no rally screen",
+    "The PDF comes out with the garrison only."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Building",
+    "The cover is the right one and the number matches."
+   ],
+   [
+    "Cards",
+    "As many as the game says, none repeated."
+   ],
+   [
+    "Names",
+    "The Excel shows each player under their usual name."
+   ]
+  ],
+  "p_video_cards": "Recording → long images.",
+  "p_shots_cards": "Screenshots → long images.",
+  "p_assistivetouch": "Removes the floating button of the iPhone.",
+  "p_rally_header_clean": "Cleans the header of the rally.",
+  "p_rally_header_center": "Centres the header of the rally.",
+  "p_rally_fix": "Last touches on the rally.",
+  "p_ranking_page": "Page of the Contribution Ranking."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>Sanctuary &amp; Fortress</strong>: portadas, reglas para unirse, retratos de héroes y todos los días guardados. Un PDF por edificio y un Excel por día.",
+  "steps_s": "Varios edificios al día es lo normal: di cuál es el último.",
+  "start_msg": "Sanctuary 2 de hoy",
+  "covers_s": "Una para los Sanctuary y otra para los Fortress.",
+  "excel_s": "Uno por día, con todos los edificios.",
+  "step_list": [
+   [
+    "Abre todas las tarjetas",
+    "Despliega a todos los jugadores de la guarnición y del rally antes de grabar."
+   ],
+   [
+    "Graba o haz capturas",
+    "Una pasada lenta de arriba abajo, parando un momento al final. Si son capturas, que se solapen."
+   ],
+   [
+    "Añade el Contribution Ranking",
+    "El informe de batalla del correo es opcional."
+   ],
+   [
+    "Recibe el PDF del edificio",
+    "Guarnición y rally en paralelo, y el ranking."
+   ],
+   [
+    "Confirma nombres y héroes",
+    "Claude pregunta por los que no conoce."
+   ],
+   [
+    "Recibe el Excel",
+    "Con el último edificio del día."
+   ]
+  ],
+  "rule_list": [
+   [
+    "El edificio",
+    "Tal como estaba al capturarlo en pantalla; quien entró después no sale."
+   ],
+   [
+    "Quién llegó",
+    "Con informe de batalla, los jugadores que salen en él."
+   ],
+   [
+    "Tropas",
+    "Siempre suman los totales del juego."
+   ],
+   [
+    "Héroes",
+    "Nunca de memoria: tú confirmas cada retrato nuevo."
+   ],
+   [
+    "Cuenta propia",
+    "Nunca se resalta: la fila verde pasa al color de las demás."
+   ],
+   [
+    "Nombres",
+    "Una persona = un Player. Los nombres parecidos nunca se juntan sin preguntar."
+   ]
+  ],
+  "setting_list": [
+   "Primer héroe de los que se unen",
+   "Formación: infantería / caballería / arqueros",
+   "Tropas de una marcha completa"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Todos los edificios en paralelo y el total del día."
+   ],
+   [
+    "One per building",
+    "Héroes, tropas, formación y estado de cada jugador."
+   ],
+   [
+    "Contribution",
+    "El ranking del juego frente a las tropas que envió cada uno."
+   ],
+   [
+    "Battle Reports",
+    "Solo con el correo de batalla: bajas, heridos y poder perdido."
+   ],
+   [
+    "Heroes · Rewards",
+    "Primer héroe de cada uno, y lo que da cada edificio."
+   ],
+   [
+    "Rally vs Garrison · Troop Detail",
+    "Lo enviado y lo que quedó, línea a línea."
+   ],
+   [
+    "Players",
+    "Quién estuvo en cada edificio, si hay dos o más."
+   ],
+   [
+    "Names",
+    "Opcional: nombres del juego y su Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Faltan tarjetas en la grabación",
+    "Fue muy rápida o había una tarjeta cerrada. Graba otra pasada lenta."
+   ],
+   [
+    "No hay pantalla del rally",
+    "El PDF sale solo con la guarnición."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Edificio",
+    "La portada es la correcta y el número coincide."
+   ],
+   [
+    "Tarjetas",
+    "Tantas como dice el juego, ninguna repetida."
+   ],
+   [
+    "Nombres",
+    "El Excel muestra a cada jugador con su nombre de siempre."
+   ]
+  ],
+  "p_video_cards": "Grabación → imágenes largas.",
+  "p_shots_cards": "Capturas → imágenes largas.",
+  "p_assistivetouch": "Quita el botón flotante del iPhone.",
+  "p_rally_header_clean": "Limpia la cabecera del rally.",
+  "p_rally_header_center": "Centra la cabecera del rally.",
+  "p_rally_fix": "Últimos retoques del rally.",
+  "p_ranking_page": "Página del Contribution Ranking."
+ }
+}

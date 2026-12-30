@@ -76,6 +76,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/fit_screen.py` | Screenshots of another phone → the size and position the other scripts expect. |
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. It stops if something does not add up. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
+| `scripts/kit_page.py`, `data/kit_page.json`, `data/kit_page.html` | The page of your kit, in your language: steps, message to copy, covers, rules, settings, the Excel sheet by sheet, saved reports and files. |
 | `data/edition.example.json` | An edition with invented players: every field the Excel reads. |
 | `data/rewards.example.json` | Rewards seen in one league, for the optional Rewards sheet. Check them against yours. |
 
@@ -91,6 +92,7 @@ an artifact called **"Alliance Mobilization Kit [TAG]"** (with your alliance tag
 | `covers/` | One cover. [How to make it](covers/README.md) | you (once) |
 | `history/` | One JSON file per edition: the source of truth for the Excel. [Details](history/README.md) | Claude, every edition |
 | `data/rewards.json` | Optional: your Rewards screens | Claude (once) |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every report |
 
 There are **no page templates** in this kit: the pages are your own screenshots, joined.
 

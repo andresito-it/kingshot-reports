@@ -35,6 +35,7 @@ SKILL/scripts/  rows.py (finds the ranking cards of each screenshot), pages.py (
                 cover.py (cover from the user's template), make_pdf.py, check_points.py,
                 build_excel.py (weekly Excel from week.json), recalc.py
 SKILL/data/week.example.json   the week file with invented players: every field the Excel reads
+SKILL/scripts/kit_page.py, SKILL/data/kit_page.json, SKILL/data/kit_page.html   the page of the user's kit
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Strongest Governor Kit [TAG]"**,
@@ -51,6 +52,8 @@ covers/cover_template.png the finished cover template (made once, see the kit's 
 covers/ribbons/*.png      the title ribbon of each day + total + final
 covers/crown.png          optional small crown drawn before each king's name
 history/week_YYYY-MM-DD.json   one file per event (date = Monday): source of truth for the Excel
+index.html, assets/, scripts/   the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json          optional: texts of the page in a language other than English or Spanish
 ```
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
 
@@ -143,6 +146,18 @@ The user sends Day 7, the **Total** tab (Top 100 + extra positions such as #200,
 Short: the figures above and only what needs the user (names to confirm, screenshots missing). No
 recap of the steps.
 
+## Saving the kit
+
+After every report, and after any change (names, a cover, a setting), save the **whole** kit:
+```
+python3 SKILL/scripts/kit_page.py /home/claude/kit --pdf "<the PDF just delivered>"
+```
+It writes the page of the kit (steps, message to copy, covers, rules, settings, Excel, saved reports, files) and prints the
+files to publish: publish all of them to the same artifact. `--pdf` is optional. **Never write your own index.html and never
+save adapted copies of the scripts in the kit**: the page always comes from `kit_page.py`. It follows `page_language` of
+`config/alliance.json` or, without it, `reply_language`: English and Spanish are built in; for any other language run
+`kit_page.py --texts`, translate the values and save them as `config/page_texts.json`.
+
 ---
 
 ## First-time setup
@@ -166,5 +181,5 @@ Guide the user step by step, one question at a time, in their language.
    `"cover"` (see `kits/strongest-governor/kit.example.json`), run `cover.py` with the longest king
    names of the week and show it until the user likes it. No game emblems or logos.
 5. **First day**: run the daily steps with care and check the page on their screen size (Notes).
-6. **Save everything** in a NEW artifact called "Strongest Governor Kit [TAG]" with the alliance tag
+6. **Save everything** (run "Saving the kit" and publish every file it prints) in a NEW artifact called "Strongest Governor Kit [TAG]" with the alliance tag
    (or, if artifacts are not available, tell the user which files to keep and upload next time).

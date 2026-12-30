@@ -26,6 +26,7 @@ SKILL/scripts/  combatants.py (sign-up page), cover.py (cover from the user's te
                 ocr_cards.py (second reading of the numbers), build_excel.py, recalc.py, fit_screen.py (other phones)
 SKILL/data/battle.example.json   a battle with invented players: every field the Excel reads
 SKILL/data/screens.npz   colours of the fixed parts of each screen, for fit_screen.py
+SKILL/scripts/kit_page.py, SKILL/data/kit_page.json, SKILL/data/kit_page.html   the page of the user's kit
 ```
 
 **The user's kit** (their alliance only): a Claude artifact called **"Tri-Alliance Kit [TAG]"**, with the alliance
@@ -39,6 +40,8 @@ config/names.json               in-game name -> Player (only without Player Name
 kit.json                        cover templates and where each text goes
 covers/cover_left.png, cover_right.png, cover_bottom.png     by where YOUR island is on the board
 history/battle_YYYY-MM-DD.json  one file per battle day: source of truth for the Excel
+index.html, assets/, scripts/   the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json          optional: texts of the page in a language other than English or Spanish
 ```
 **Never rebuild what is in the kit.** If no kit is found → **First-time setup** at the end.
 
@@ -153,6 +156,18 @@ python3 SKILL/scripts/fit_screen.py fit *.png
 Short: result of each legion (place, points, gap), the MVP, who signed up and did not show, and only what needs the
 user (names to confirm, missing screenshots). Save the battle file and new names to the kit.
 
+## Saving the kit
+
+After every report, and after any change (names, a cover, a setting), save the **whole** kit:
+```
+python3 SKILL/scripts/kit_page.py /home/claude/kit --pdf "<the PDF just delivered>"
+```
+It writes the page of the kit (steps, message to copy, covers, rules, settings, Excel, saved reports, files) and prints the
+files to publish: publish all of them to the same artifact. `--pdf` is optional. **Never write your own index.html and never
+save adapted copies of the scripts in the kit**: the page always comes from `kit_page.py`. It follows `page_language` of
+`config/alliance.json` or, without it, `reply_language`: English and Spanish are built in; for any other language run
+`kit_page.py --texts`, translate the values and save them as `config/page_texts.json`.
+
 ---
 
 ## First-time setup
@@ -170,5 +185,5 @@ Guide the user step by step, one question at a time, in their language.
    show it until the user likes it. No game logos.
 4. **Previous battles** (optional): from an old Excel or PDF, write `battle_*.json` files, even with only the points.
 5. **First battle**: do it slowly and check every page on their screenshots.
-6. **Save everything** in a NEW artifact called "Tri-Alliance Kit [TAG]" with the alliance tag (or, if artifacts are
+6. **Save everything** (run "Saving the kit" and publish every file it prints) in a NEW artifact called "Tri-Alliance Kit [TAG]" with the alliance tag (or, if artifacts are
    not available, tell the user which files to keep and upload next time).

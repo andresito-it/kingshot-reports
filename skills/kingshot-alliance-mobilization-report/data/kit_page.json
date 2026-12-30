@@ -1,0 +1,274 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Alliance Mobilization Kit",
+ "covers": [
+  "covers/*"
+ ],
+ "saved": [
+  {
+   "files": "history/edition_*.json",
+   "read": "edition"
+  }
+ ],
+ "settings": [
+  "usual_minimum",
+  "max_missions",
+  "visitors"
+ ],
+ "en": {
+  "lede": "Everything fixed for your <strong>Alliance Mobilization</strong> reports: cover, settings and every edition saved. One PDF with both rankings and one cumulative Excel.",
+  "steps_s": "Once per edition, when the event is in Tally Stage.",
+  "start_msg": "Alliance Mobilization of this week",
+  "covers_s": "A single image without dates: it is used as it is.",
+  "excel_s": "One workbook that grows with every edition.",
+  "step_list": [
+   [
+    "Take the screenshots",
+    "The results screen and both rankings, Personal and Alliance, whole."
+   ],
+   [
+    "Add the member list",
+    "At the end of the event, to know who did not take part. One from the first day also shows who left."
+   ],
+   [
+    "Say the minimum",
+    "It can change every edition, or there may be none."
+   ],
+   [
+    "Get the PDF and the Excel",
+    "The Excel can be a draft until the data is complete."
+   ],
+   [
+    "Answer the names",
+    "Claude asks once, at the end, about names it has not seen."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Minimum",
+    "The one of each edition. Without one, it is left out."
+   ],
+   [
+    "Who did not take part",
+    "Inactive, active without missions, or visitor. You correct it."
+   ],
+   [
+    "Farms and visitors",
+    "Their points count, but they are never below the minimum."
+   ],
+   [
+    "Numbers",
+    "A number that does not fit is read again, never forced."
+   ],
+   [
+    "Own account",
+    "Never highlighted: the green row gets the colours of the others."
+   ],
+   [
+    "Names",
+    "One person = one Player. Names that look alike are never joined without asking."
+   ]
+  ],
+  "setting_list": [
+   "Usual minimum of points",
+   "Most missions per player",
+   "Farms and visitors"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Place, points, participants and who did not take part."
+   ],
+   [
+    "Dashboard",
+    "Main figures and trend, with charts."
+   ],
+   [
+    "Leaderboard",
+    "Missions, points and status of every player."
+   ],
+   [
+    "Comparison",
+    "Against the previous edition."
+   ],
+   [
+    "Player Tracker",
+    "All the editions of each player."
+   ],
+   [
+    "Alliance Ranking",
+    "The 20 alliances and the gap with yours."
+   ],
+   [
+    "Editions",
+    "One row per edition."
+   ],
+   [
+    "Rewards",
+    "Optional: your Rewards screens."
+   ],
+   [
+    "Names",
+    "Optional: in-game names and their Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "A screenshot is missing",
+    "The count does not match the game. Send the missing part; let the screenshots overlap."
+   ],
+   [
+    "The players add up to less than the alliance",
+    "Somebody left with points. Claude asks who."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Rankings",
+    "Both whole, with no repeated rows."
+   ],
+   [
+    "Statuses",
+    "Nobody shown as inactive who was online."
+   ],
+   [
+    "Names",
+    "The Excel shows each player under their usual name."
+   ]
+  ],
+  "p_ranking_pages": "Joins both rankings in one page.",
+  "p_check_rows": "Second reading of missions and points."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>Alliance Mobilization</strong>: portada, ajustes y todas las ediciones guardadas. Un PDF con los dos rankings y un Excel acumulado.",
+  "steps_s": "Una vez por edición, cuando el evento está en Tally Stage.",
+  "start_msg": "Alliance Mobilization de esta semana",
+  "covers_s": "Una sola imagen sin fechas: se usa tal cual.",
+  "excel_s": "Un libro que crece con cada edición.",
+  "step_list": [
+   [
+    "Haz las capturas",
+    "La pantalla de resultados y los dos rankings, Personal y Alliance, enteros."
+   ],
+   [
+    "Añade la lista de miembros",
+    "Al acabar el evento, para saber quién no participó. Una del primer día muestra además quién se fue."
+   ],
+   [
+    "Di el mínimo",
+    "Puede cambiar en cada edición, o no haber."
+   ],
+   [
+    "Recibe el PDF y el Excel",
+    "El Excel puede ser un borrador hasta tener todos los datos."
+   ],
+   [
+    "Responde a los nombres",
+    "Claude pregunta una vez, al final, por los nombres que no conoce."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Mínimo",
+    "El de cada edición. Si no hay, no sale."
+   ],
+   [
+    "Quién no participó",
+    "Inactivo, activo sin misiones o visitante. Tú lo corriges."
+   ],
+   [
+    "Granjas y visitantes",
+    "Sus puntos cuentan, pero nunca salen por debajo del mínimo."
+   ],
+   [
+    "Números",
+    "Una cifra que no cuadra se vuelve a leer, nunca se fuerza."
+   ],
+   [
+    "Cuenta propia",
+    "Nunca se resalta: la fila verde pasa al color de las demás."
+   ],
+   [
+    "Nombres",
+    "Una persona = un Player. Los nombres parecidos nunca se juntan sin preguntar."
+   ]
+  ],
+  "setting_list": [
+   "Mínimo de puntos habitual",
+   "Máximo de misiones por jugador",
+   "Granjas y visitantes"
+  ],
+  "sheet_list": [
+   [
+    "Summary",
+    "Puesto, puntos, participantes y quién no participó."
+   ],
+   [
+    "Dashboard",
+    "Cifras principales y evolución, con gráficos."
+   ],
+   [
+    "Leaderboard",
+    "Misiones, puntos y estado de cada jugador."
+   ],
+   [
+    "Comparison",
+    "Frente a la edición anterior."
+   ],
+   [
+    "Player Tracker",
+    "Todas las ediciones de cada jugador."
+   ],
+   [
+    "Alliance Ranking",
+    "Las 20 alianzas y la distancia con la tuya."
+   ],
+   [
+    "Editions",
+    "Una fila por edición."
+   ],
+   [
+    "Rewards",
+    "Opcional: tus pantallas de recompensas."
+   ],
+   [
+    "Names",
+    "Opcional: nombres del juego y su Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Falta una captura",
+    "El recuento no cuadra con el del juego. Envía el trozo que falta; que las capturas se solapen."
+   ],
+   [
+    "Los jugadores suman menos que la alianza",
+    "Alguien se fue con puntos. Claude pregunta quién."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Rankings",
+    "Los dos enteros, sin filas repetidas."
+   ],
+   [
+    "Estados",
+    "Nadie como inactivo si estuvo conectado."
+   ],
+   [
+    "Nombres",
+    "El Excel muestra a cada jugador con su nombre de siempre."
+   ]
+  ],
+  "p_ranking_pages": "Une los dos rankings en una página.",
+  "p_check_rows": "Segunda lectura de misiones y puntos."
+ }
+}

@@ -89,6 +89,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/ocr_cards.py` | Second reading of the numbers, to catch a misread digit. |
 | `scripts/build_excel.py` | The Excel. It stops if the buildings do not add up to the total of the game. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers) and checks for errors. |
+| `scripts/kit_page.py`, `data/kit_page.json`, `data/kit_page.html` | The page of your kit, in your language: steps, message to copy, covers, rules, settings, the Excel sheet by sheet, saved reports and files. |
 | `data/battle.example.json` | A battle with invented players: every field the Excel reads. |
 
 **2. Your kit** — your alliance's own files. Claude creates it with you the first time and keeps it as
@@ -102,6 +103,7 @@ your Claude account, so every new chat can use it:
 | `kit.json` | Your cover templates and where each text goes. [Example](kit.example.json) | Claude, measuring with you (once) |
 | `covers/` | One template per position of your island. [How to make them](covers/README.md) | you (once) |
 | `history/` | One JSON file per battle day: the source of truth for the Excel. [Details](history/README.md) | Claude, every battle |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every report |
 
 There are **no page templates** in this kit ([why](templates/README.md)).
 

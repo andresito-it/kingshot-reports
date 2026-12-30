@@ -1,0 +1,258 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Swordland Kit",
+ "covers": [
+  "covers/*"
+ ],
+ "saved": [
+  {
+   "files": "history/battle_*.json",
+   "read": "swordland"
+  }
+ ],
+ "settings": [],
+ "en": {
+  "lede": "Everything fixed for your <strong>Swordland</strong> reports, Showdown and Summit League: covers, rules and every battle saved. A Power Ranking before the battle, one PDF per legion and one Excel per battle day.",
+  "steps_s": "Each legion is its own battle, with its own rival.",
+  "start_msg": "Swordland, combatants of Legion 1",
+  "covers_s": "One template per event. The shield, banners, names, powers and date are placed on it.",
+  "excel_s": "With the last legion of the day.",
+  "step_list": [
+   [
+    "Before the battle: Combatants",
+    "The whole list of each legion, with every rank open. The list closes before the battle."
+   ],
+   [
+    "Get the Power Ranking",
+    "Every member by power, checked against the power of the legion."
+   ],
+   [
+    "After the battle",
+    "Result, MVP, the whole mail and the main screen of the event."
+   ],
+   [
+    "Get the PDF of the legion",
+    "Cover, result, mail and who signed up."
+   ],
+   [
+    "Answer the names",
+    "Claude asks once, at the end, about names it has not seen."
+   ],
+   [
+    "Get the Excel",
+    "When every legion has played."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Combatants and substitutes",
+    "Shown apart; each count is the one of its own block."
+   ],
+   [
+    "Personal rewards",
+    "They never appear."
+   ],
+   [
+    "Numbers",
+    "A number that does not fit is read again, never forced."
+   ],
+   [
+    "Own account",
+    "Never highlighted: the green row gets the colours of the others."
+   ],
+   [
+    "Changes of name",
+    "Someone who changed name between the sign-up and the battle is joined only after you confirm it."
+   ],
+   [
+    "Visitors",
+    "Farms and guests are listed apart."
+   ]
+  ],
+  "setting_list": [],
+  "sheet_list": [
+   [
+    "Overview",
+    "Both legions side by side and summary of the Power Ranking."
+   ],
+   [
+    "L1 / L2 Battle",
+    "Points by category, MVPs and comparison with the last battle."
+   ],
+   [
+    "L1 / L2 Players",
+    "Personal ranking and who signed up without scoring."
+   ],
+   [
+    "Participation",
+    "Every battle of each player."
+   ],
+   [
+    "Power Ranking",
+    "Power of each member and the change since the last one."
+   ],
+   [
+    "Rewards",
+    "Optional."
+   ],
+   [
+    "Names",
+    "Optional: in-game names and their Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "A screenshot is missing",
+    "The count does not match the game. Send the missing part; let the screenshots overlap."
+   ],
+   [
+    "The list of combatants has closed",
+    "Without it there is no sign-up page. Send it before the battle."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Cover",
+    "Tier, names and date of that battle."
+   ],
+   [
+    "Mail",
+    "All the players, with no personal rewards."
+   ],
+   [
+    "Names",
+    "The Excel shows each player under their usual name."
+   ]
+  ],
+  "p_combatants": "Sign-up page and Power Ranking.",
+  "p_cover": "Puts the texts and banners on your cover.",
+  "p_result_page": "Page with the result and the MVP.",
+  "p_mail_page": "The mail as one page."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>Swordland</strong>, Showdown y Summit League: portadas, reglas y todas las batallas guardadas. Un Power Ranking antes de la batalla, un PDF por legión y un Excel por día de batalla.",
+  "steps_s": "Cada legión es una batalla distinta, con su propio rival.",
+  "start_msg": "Swordland, combatientes de la Legión 1",
+  "covers_s": "Una plantilla por evento. Encima van el escudo, los estandartes, los nombres, los poderes y la fecha.",
+  "excel_s": "Con la última legión del día.",
+  "step_list": [
+   [
+    "Antes de la batalla: Combatants",
+    "La lista entera de cada legión, con todos los rangos abiertos. Se cierra antes de la batalla."
+   ],
+   [
+    "Recibe el Power Ranking",
+    "Todos los miembros por poder, comprobado con el poder de la legión."
+   ],
+   [
+    "Después de la batalla",
+    "Resultado, MVP, el correo entero y la pantalla principal del evento."
+   ],
+   [
+    "Recibe el PDF de la legión",
+    "Portada, resultado, correo e inscritos."
+   ],
+   [
+    "Responde a los nombres",
+    "Claude pregunta una vez, al final, por los nombres que no conoce."
+   ],
+   [
+    "Recibe el Excel",
+    "Cuando han jugado todas las legiones."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Titulares y suplentes",
+    "Van aparte; cada recuento es el de su bloque."
+   ],
+   [
+    "Recompensas personales",
+    "Nunca salen."
+   ],
+   [
+    "Números",
+    "Una cifra que no cuadra se vuelve a leer, nunca se fuerza."
+   ],
+   [
+    "Cuenta propia",
+    "Nunca se resalta: la fila verde pasa al color de las demás."
+   ],
+   [
+    "Cambios de nombre",
+    "Quien se cambió el nombre entre la inscripción y la batalla solo se junta si tú lo confirmas."
+   ],
+   [
+    "Visitantes",
+    "Las granjas y los invitados van aparte."
+   ]
+  ],
+  "setting_list": [],
+  "sheet_list": [
+   [
+    "Overview",
+    "Las dos legiones en paralelo y resumen del Power Ranking."
+   ],
+   [
+    "L1 / L2 Battle",
+    "Puntos por categoría, MVP y comparación con la última batalla."
+   ],
+   [
+    "L1 / L2 Players",
+    "Ranking personal y quién se apuntó y no puntuó."
+   ],
+   [
+    "Participation",
+    "Todas las batallas de cada jugador."
+   ],
+   [
+    "Power Ranking",
+    "Poder de cada miembro y cambio desde el anterior."
+   ],
+   [
+    "Rewards",
+    "Opcional."
+   ],
+   [
+    "Names",
+    "Opcional: nombres del juego y su Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Falta una captura",
+    "El recuento no cuadra con el del juego. Envía el trozo que falta; que las capturas se solapen."
+   ],
+   [
+    "La lista de combatientes ya se cerró",
+    "Sin ella no hay página de inscritos. Envíala antes de la batalla."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Portada",
+    "Nivel, nombres y fecha de esa batalla."
+   ],
+   [
+    "Correo",
+    "Todos los jugadores, sin recompensas personales."
+   ],
+   [
+    "Nombres",
+    "El Excel muestra a cada jugador con su nombre de siempre."
+   ]
+  ],
+  "p_combatants": "Página de inscritos y Power Ranking.",
+  "p_cover": "Pone los textos y estandartes en tu portada.",
+  "p_result_page": "Página con el resultado y el MVP.",
+  "p_mail_page": "El correo en una sola página."
+ }
+}

@@ -56,6 +56,14 @@ Download it to `/home/claude/players/players.csv` (from a Sheet: read the cells 
    row. Then save the list back to where it lives, so every other report knows it.
 6. The list is the **only** list of names: report kits keep no name lists of their own.
 
+## Saving the list as an artifact
+
+When the list lives in the "Player Names" artifact, save it with its page:
+`python3 SKILL/scripts/kit_page.py /home/claude/players --lang <reply language>`. It writes `index.html` (steps, the list as a
+table, rules and files) and prints the files to publish: publish all of them to the same artifact. Never write your own
+index.html. English and Spanish are built in; for any other language run `kit_page.py --texts`, translate the values and save
+them as `config/page_texts.json`.
+
 ## First-time setup
 
 1. Ask where the list should live (see above).

@@ -5,9 +5,16 @@ To get notified of new events, click **Watch → All Activity** at the top of th
 
 ## 2026-12-30
 
+- **A set format for every kit.** All the events now share one model for the page of the kit, and the next events will use it too:
+  steps, the message to copy, covers, rules, your settings, the Excel sheet by sheet, common problems, a check before sharing,
+  saved reports and every file. It is written in your language (English and Spanish built in, any other one translated by
+  Claude) and updated after every report.
+  - New in Strongest Governor, Sanctuary & Fortress, Swordland, Tri-Alliance, Alliance Mobilization, Special Events and Player
+    Names. Bear Hunt and Tech Contribution already have it.
+  - Install the skill of your events again to get it. Your kit is kept: its page changes with the next report.
 - **Bear Hunt**, improvements after a first-time setup with a second, small alliance (install the skill again:
   [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip)):
-  - **One set format for the kit.** It now opens as a complete page, always with the same sections: steps of a day, the message to copy, covers, templates,
+  - The kit now opens as a complete page: steps of a day, the message to copy, covers, templates,
     rules, guests, tiers, the Excel sheet by sheet, common problems, days saved and every file. It is written in your language
     (English and Spanish built in, any other one translated during setup) and updated after every bear.
   - The empty page of each trap is made with one command, `make_template.py`, instead of being assembled by hand.
