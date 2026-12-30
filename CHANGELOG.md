@@ -3,6 +3,18 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-30
+
+- **Bear Hunt**, improvements after a first-time setup with a second, small alliance (install the skill again:
+  [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip)):
+  - **One set format for the kit.** It now opens as a complete page, always with the same sections: steps of a day, the message to copy, covers, templates,
+    rules, guests, tiers, the Excel sheet by sheet, common problems, days saved and every file. It is written in your language
+    (English and Spanish built in, any other one translated during setup) and updated after every bear.
+  - The empty page of each trap is made with one command, `make_template.py`, instead of being assembled by hand.
+  - The covers are optional: without one, the PDF gets a plain cover with your alliance, the bear and the date.
+  - Alliances with a single bear, and file names that follow your own Capped / FFA.
+  - If the trap number in the mail is not the bear you named, Claude asks before making the report.
+
 ## 2026-12-29
 
 - **New event: [Special Events](kits/special-events/)**, the seasonal events with one stage per day and a ranking of the kingdom

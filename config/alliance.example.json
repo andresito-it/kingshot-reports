@@ -20,6 +20,9 @@
     "3": "FFA"
   },
 
+  "_game_trap": "Optional. Only when a bear has another number in the game, e.g. your only bear is the game's Trap 2 and you call it Bear 1: {\"1\": 2}.",
+  "game_trap": {},
+
   "_own_player": "Optional. The Player name of whoever makes the reports. If set, that row is never highlighted (the game shows your own row in green; the PDF recolours it to match the others).",
   "own_player": "IronFox",
 

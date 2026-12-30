@@ -49,7 +49,7 @@ The game gives each alliance **two** Bear Traps. Bear 3 is the extra bear many a
 | Bear 2 | Your alliance's Trap 2 | |
 | Bear 3 | A trap of your second alliance | Its mail and panel say "Trap 1" or "Trap 2" (it is that alliance's trap), and players may show the other alliance's tag. The Trap 3 page template fixes the label once so the PDF says "Trap 3", and the Excel splits Bear 3 damage between your main and your second alliance. |
 
-No second alliance? Just send Bear 1 and Bear 2.
+No second alliance? Just send Bear 1 and Bear 2. Only one bear? That works too.
 
 ## Mega Bear (optional)
 
@@ -90,6 +90,8 @@ everyone; you install it once in Claude. It contains the instructions and the sc
 | File | What it does |
 |---|---|
 | `SKILL.md` | Step-by-step instructions Claude follows: reading the screenshots, checks, building the files, first-time setup. |
+| `scripts/make_template.py` | First-time setup: makes the empty page of each trap from your own mail and ranking screenshots, in one command. |
+| `scripts/kit_page.py`, `data/kit_page.html` | Makes the page you see when you open your kit: steps of a day, message to copy, covers, templates, rules, tiers, the Excel sheet by sheet, days saved and every file. In your language. |
 | `scripts/bear_pdf.py` | Builds one bear's PDF in one command: stamps the date on the cover, stretches the template to the number of players, pastes every ranking row from the screenshots and the Rallies/Total lines from the mail. Writes preview images to check the stitching. |
 | `scripts/build_excel.py` | Rebuilds the whole Excel from your `history/` folder. |
 | `scripts/recalc.py` | Fills in formula results with LibreOffice (so phone previews show numbers), forces Calibri everywhere and checks for errors. |
@@ -110,12 +112,13 @@ in your Claude account, so every new chat can use it:
 | `config/alliance.json` | Alliance tag, name, kingdom, farm alliance, how each trap is played, language. [Example](../../config/alliance.example.json) | you answer, Claude writes it (once) |
 | `config/names.json` | Every in-game name → the Player it belongs to; farm players; look-alike names that must not be merged. [Example](../../config/names.example.json). Not needed if you use the [Player Names](../player-names/) add-on (recommended with more than one event) | Claude, growing every event |
 | `kit.json` | Where the date goes on your covers + file name prefix. [Example](kit.example.json) | Claude (once) |
-| `covers/` | 3 empty covers, one per trap, plus one for the Mega Bear if you do them. [How to make them](covers/README.md) | you (once) |
-| `templates/` | 3 clean ranking pages, one per trap, plus the Mega Bear one. [What they are](templates/README.md) | Claude, from your screenshots (once) |
+| `covers/` | Optional: empty covers, one per trap (without them the PDF gets a plain cover with your alliance and the date), plus one for the Mega Bear if you do them. [How to make them](covers/README.md) | you, whenever you like |
+| `templates/` | Clean ranking pages, one per trap, plus the Mega Bear one. [What they are](templates/README.md) | Claude, from your screenshots (once) |
 | `templates/medal_cards/` | Empty gold, silver and bronze rows. Only used when the person taking the screenshots is in the top 3 (their row is green in the game and has to become a normal medal row). | Claude, from a ranking screenshot, the first time it is needed |
 | `data/tier_rewards.json` | Only if the game changed the tiers or their rewards | Claude (once) |
 | `history/` | One JSON per event day: the source of truth for the Excel. [Details](history/README.md) | Claude, every event |
 | `history_mega/` | One JSON per Mega Bear (only if you do them). | Claude, every Mega Bear |
+| `index.html`, `assets/`, `scripts/` | The page of your kit, with a copy of the scripts to read | Claude, after every bear |
 
 This folder (`kits/bear-hunt/`) contains the documentation of the kit and [`examples/`](examples/):
 an example history with invented players, example PDF settings and the Excel they produce.
@@ -128,7 +131,8 @@ an example history with invented players, example PDF settings and the Excel the
    a time, for:
    - your alliance tag, name and kingdom, and whether Bear 3 is played in a farm alliance;
    - your members (optional — names can also be added as they appear);
-   - your 3 covers;
+   - which bears you do and whether each one is Capped or FFA;
+   - your covers (optional: you can add them any day);
    - the screenshots of one Bear Hunt (mail + ranking) to build the templates.
 3. Claude saves everything in an artifact called **"Bear Hunt Kit [TAG]"**. From then on, each new chat
    only needs the screenshots.

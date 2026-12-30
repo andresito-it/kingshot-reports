@@ -36,9 +36,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2026-12-30 | Bear Hunt: the kit opens as a full page, templates in one command, covers optional |
 | 2026-12-29 | **New event: Special Events** (Halloween, Thanksgiving, Christmas…) |
 | 2026-12-28 | Rewards explained on the event pages, and a new optional Rewards sheet for Swordland |
-| 2026-12-28 | Any phone can be tried now, iPhone or Android: the scripts adapt the screenshots |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

@@ -153,6 +153,8 @@ def main():
     FARM = cfg.get('farm_alliance') or None
     FTAG = FARM['tag'] if FARM else None
     TRAPS = cfg.get('traps', {"1": "Capped", "2": "Capped", "3": "FFA"})
+    MODE = lambda b: f" ({TRAPS[str(b)]})" if TRAPS.get(str(b)) else ''        # empty until the user says Capped or FFA
+    GT = lambda b: (cfg.get('game_trap') or {}).get(str(b), b)                 # trap number in the game, when it is not the bear's
     days = load(a.history, old_labels(a.names))
 
     # per bear: ordered list of (date, bear data)
@@ -187,7 +189,7 @@ def main():
                          key=lambda p: (-sum(dmg[b][dt].get(p, 0) for dt in dates), p.lower()))
         extra = 1 if (b == 3 and FARM) else 0
         fc = 2 + extra
-        title(ws, f"HISTORY · BEAR {b} · damage per player and event ({TRAPS.get(str(b), '')})",
+        title(ws, f"HISTORY · BEAR {b} · damage per player and event{MODE(b)}",
               "Each row is a player (Player name); each column is an event. Empty = did not take part.")
         labels = ['Player'] + (['Alliance (latest)'] if extra else []) + dates + ['Events', 'Attendance', 'Total', 'Average', 'Best']
         header(ws, 4, labels)
@@ -231,7 +233,7 @@ def main():
         sub = f"Rallies: {v['rallies']} · " + (f"Compared with the previous event ({shortd(prev[0])})." if prev else "First event in the history: nothing to compare with yet.")
         if v.get('excluded'):
             sub += f" {v['excluded']['player']} is in the ranking but not in the mail total."
-        title(ws, f"BEAR {b} ({TRAPS.get(str(b), '').upper()}) · TRAP {b} · {longd(dt)}", sub)
+        title(ws, f"BEAR {b}{MODE(b).upper()} · TRAP {GT(b)} · {longd(dt)}", sub)
         labels = ['Rank', 'Player', 'Alliance Tag / Name'] + ([f'Alliance ({TAG} / {FTAG})'] if extra else []) + \
                  ['Exact Damage Points', '% of total', 'Cumulative %', 'Previous event damage', 'Δ damage', 'Previous rank', 'Movement', 'Score Tier']
         header(ws, 4, labels, height=34)
@@ -298,7 +300,7 @@ def main():
     col0 = {}
     for i, b in enumerate(BEARS):
         c = 2 + 5 * i; col0[b] = c
-        E.cell(4, c, f"BEAR {b} · Trap {b} ({TRAPS.get(str(b), '')})")
+        E.cell(4, c, f"BEAR {b} · Trap {GT(b)}{MODE(b)}")
         E.merge_cells(start_row=4, start_column=c, end_row=4, end_column=c + 4)
         for k in range(5):
             x = E.cell(4, c + k); x.fill = FILL(MID); x.font = F(b=True, color='FFFFFF'); x.alignment = CENTER

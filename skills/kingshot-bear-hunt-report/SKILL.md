@@ -8,7 +8,7 @@ description: Use when the user sends Kingshot Bear Hunt (Trap 1/2/3) or Mega Bea
 Bear Hunt runs every 2 days. The game gives each alliance **two** traps: Bear 1 = Trap 1, Bear 2 =
 Trap 2. Many alliances add **Bear 3** by hitting a trap of a second (farm) alliance; its mail and panel
 then say "Trap 1"/"Trap 2" and some players show the other alliance's tag — it is still Bear 3, and its
-page template already says "Trap 3". No second alliance → only Bear 1 and 2. For each bear the user sends the in-game
+page template already says "Trap 3". No second alliance → only Bear 1 and 2. An alliance may also do a single bear: use only the traps it has. For each bear the user sends the in-game
 **mail** (Rallies, Total Alliance Damage) and the **Damage Ranking** screenshots. Deliver:
 
 1. **One PDF per bear**, as soon as that bear arrives: cover with the date + one long ranking page.
@@ -21,10 +21,12 @@ Keep messages short. Deliver files loose (never zipped).
 
 **This skill** (same for everyone) — `SKILL` below means the folder of this SKILL.md:
 ```
-SKILL/scripts/   bear_pdf.py, build_excel.py, build_mega_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py,
+SKILL/scripts/   make_template.py (empty page of a trap, first-time setup), kit_page.py (the page of the user's kit),
+                 bear_pdf.py, build_excel.py, build_mega_excel.py, recalc.py, check_sums.py, stamp.py, recolor_own_row.py,
                  rebuild_rows.py (only for the rare case in references/missing_from_ranking.md),
                  covered_row.py (only for a row a screenshot does not show clean, references/covered_row.md)
 SKILL/data/tier_rewards.json   the game's damage tiers and rewards
+SKILL/data/kit_page.html       look of the kit's page
 SKILL/references/missing_from_ranking.md   a player is in the mail but no longer in the Damage Ranking
 SKILL/references/covered_row.md   a game message covers a row, or the green own row has an avatar with a glow
 ```
@@ -40,13 +42,15 @@ keeping the folders (drop any `.txt` added to file names):
 ```
 config/alliance.json       alliance tag, name, kingdom, farm alliance, traps, own player, language
 config/names.json          in-game name -> Player, farm players, look-alike pairs (only without Player Names)
-kit.json                   date position on the covers, file name prefix
-covers/cover_trapN_*.png   empty covers, one per trap (no date)
+kit.json                   date position on the covers, file name prefix, "page" (written by make_template.py)
+covers/cover_trapN_*.png   empty covers, one per trap (no date); without one, the PDF gets a plain cover
 templates/page_trapN_<R>rows.jpg   clean ranking page per trap
 history/day_YYYY-MM-DD.json        one file per event day = source of truth for the Excel
 templates/page_mega_<R>rows.jpg    clean Mega Bear page (optional, only if they do Mega Bears)
 covers/cover_mega_*.png            empty Mega Bear cover (optional)
 history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
+index.html, assets/, scripts/      the page of the kit, written by kit_page.py (scripts/ = copies to read, never run them)
+config/page_texts.json             optional: texts of the page in a language other than English or Spanish
 ```
 **Never rebuild what is in the kit.** If no such kit is found → go to **First-time setup** at the end
 (it creates a new artifact; it never reuses one that already exists).
@@ -55,6 +59,9 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
 
 1. **Read the screenshots**: every ranked player with their **exact** damage, plus Rallies and
    Total Alliance Damage from the mail. Event date = the date on the mail, not today.
+   **Which bear it is**: read the trap number in the mail ("[Hunting Trap N]"). If it is not the bear the user named
+   (they say Bear 1 and the mail says Trap 2), **ask before building anything**: "The mail says Trap 2: is it Bear 2?".
+   Bear 3 is the exception: its screens show the number of the second alliance's trap.
    Never list unranked or 0-damage players. Never show the bottom bar with the viewer's own rank.
 2. **Names**: if the user has the **Player Names** list (the `kingshot-player-names` skill and its
    "Player Names" artifact or file), follow that skill: it is the only list, the report shows its
@@ -100,8 +107,11 @@ history_mega/mega_YYYY-MM-DD.json  one file per Mega Bear (optional)
    `ATENCION / WARNING` if the rank number read in a row does not match its place (almost always a
    wrong 4th value): fix the json and run it again. **Look at** `prev_rows.png`, `prev_top.png` and
    `prev_seams.png` before delivering: no duplicated or missing rows, clean seams.
-5. **Save** the updated history file (and any new names) to the kit right away, so the next bear
-   can be done in another chat.
+5. **Save the whole kit** right away, so the next bear can be done in another chat: run
+   `python3 SKILL/scripts/kit_page.py /home/claude/kit` and publish every file it prints to the same artifact.
+   Do it after any change of the kit (names, a new cover, a Mega Bear). **Never write your own index.html and never
+   save adapted copies of the scripts in the kit**: the page always comes from `kit_page.py`. If a script does not
+   cover a case, tell the user what is missing.
 
 Screenshot sizes already measured: iPhone 1170 × 2532 and 1179 × 2556, Android 1080 × 2340; ranking screenshots
 also 1182 × 2576 and 750 × 1334; mail also 1320 × 2868. Another phone is not a reason to refuse: measure it and add a row to `SIZES` in
@@ -164,7 +174,7 @@ its trap to set personal bests. It is **never mixed** with the Bear Hunt history
    event's notes), one sheet per event (rank, tag, Player, damage, tier, %, gap to #1, previous Mega Bear,
    movement), Records (personal bests + Champions), Hist, Names (optional: same `names_sheet` rule as
    the Bear Hunt Excel), Data Check, Notes (every note of every event, newest first).
-5. **Save** the history file (and new names) to the kit.
+5. **Save** the kit (step 5 of a bear: `kit_page.py`, then publish).
 
 First Mega Bear: the user sends an empty Mega Bear cover; build `templates/page_mega_<R>rows.jpg` like the
 bear templates, with the panel title "Mega Trap Damage Rewards" and "[Hunting Mega Trap]'s" in the mail
@@ -192,33 +202,42 @@ confirming. No recap of the steps.
 
 ## First-time setup
 
-Guide the user step by step, one question at a time, in their language.
+Guide the user step by step, one question at a time, in their language. If they answer several things at once or
+send the screenshots early, go on, but ask what is still missing **before** building anything (above all: Capped or FFA).
 
-1. **Config**: ask for alliance tag, name and kingdom; whether they do a Bear 3 from a second
-   alliance (the game has only two traps per alliance) and that alliance's tag; how each trap is played (Capped / FFA); the Player name of the
-   person who makes the reports (optional); the language to talk in. Write `config/alliance.json`
-   (fields: see `config/alliance.example.json` in the repository, or the list in this step).
-2. **Names**: if they use (or plan to use) more than one event, recommend the **Player Names**
-   add-on (`kingshot-player-names`) and set it up instead. Otherwise ask for a member list, or start
-   with an empty `config/names.json` (`{"players": {}, "farm_players": [], "lookalikes": []}`) and fill
-   it as names appear. Then set `"names_sheet"` in `config/alliance.json`: leave `"auto"` unless they ask
-   (Names sheet in the Excel without Player Names, none with it); tell them in one line that they can
-   have it either way.
-3. **Covers**: the user makes 3 empty covers (image prompt in the repository, `kits/bear-hunt/covers/README.md`)
-   and sends them. Find the empty band for the date, test `SKILL/scripts/stamp.py` on one cover
-   (centre and width in pixels of the 1170 × 1755 page), show it, save the values in `kit.json`:
-   `{"cover_stamp": {"cx": ..., "cy": ..., "width": ...}, "file_prefix": "Bear_Hunt_Event"}`.
-4. **Templates**: from one Bear Hunt of the user (mail + ranking screenshots of each trap), build
-   `templates/page_trapN_<R>rows.jpg`: 1170 px wide; top part composed from the screenshots (art,
-   Success, Battle Overview, Rallies / Total lines, rewards band, table header); ranking rows with a
-   pitch of 222.83 px between rows, from x = 45 to x = 1125 (the script finds rank 4's box itself); then
-   the bottom edge of the panel, without the viewer's bottom bar. Then **empty the rows**: paint over
-   avatars, names, damage and rank numbers (rows 4+) with each row's own background, and blank the
-   Rallies / Total lines, so no old data can ever show. Keep untouched the rank-4 box (the script finds
-   the rows with it) and the row colours (gold / silver / bronze / cream, used for the green own row).
-   Run `bear_pdf.py` with those same screenshots to check the alignment, adjust, and show the result.
+1. **Config**: ask for alliance tag, name and kingdom; which bears they do (one, two, or a Bear 3 from a second
+   alliance, and that alliance's tag; the game has only two traps per alliance); how each one is played (Capped / FFA);
+   the Player name of the person who makes the reports (optional); the language to talk in (if they do not say, the one
+   they write in). If they already have another kit of this repository, copy its `config/alliance.json`. If the tag they
+   write and the one in the screenshots differ (a zero for a letter O, for example), ask. Write `config/alliance.json` (fields: see
+   `config/alliance.example.json` in the repository): `"traps"` only with the bears they do, e.g. `{"1": "Capped"}`; Bear 1 is
+   the game's Trap 1 and Bear 2 its Trap 2, also when they only do one: check it on the mail and ask if it does not match.
+   Only if they really want another number, add `"game_trap": {"1": 2}`: the reports then say Bear 1 and Trap 2.
+2. **Names**: never use a list you happen to find in the account without asking first. If they use (or plan to use)
+   more than one event, recommend the **Player Names** add-on (`kingshot-player-names`) and set it up instead.
+   Otherwise ask for a member list, or start with an empty `config/names.json`
+   (`{"players": {}, "farm_players": [], "lookalikes": []}`) and fill it as names appear. Then set `"names_sheet"` in
+   `config/alliance.json`: leave `"auto"` unless they ask (Names sheet in the Excel without Player Names, none with it);
+   tell them in one line that they can have it either way.
+3. **Covers** (optional, can be added any day): without one the PDF gets a plain cover with the alliance, the bear and
+   the date, so do not stop here. With them: one empty cover per bear (image prompt in the repository,
+   `kits/bear-hunt/covers/README.md`), saved as `covers/cover_trap<N>_<W>x<H>.png`. Find the empty band for the date, test
+   `SKILL/scripts/stamp.py` on one cover (centre and width in pixels of the 1170 × 1755 page), show it, save the values in
+   `kit.json`: `"cover_stamp": {"cx": ..., "cy": ..., "width": ...}`.
+4. **Templates**: for each bear, one command with its mail (scrolled to the top) and the ranking screenshot that starts
+   at rank 1:
+   `python3 SKILL/scripts/make_template.py <N> <mail> <ranking> /home/claude/kit`
+   It writes the empty page, the three empty medal rows and the settings in `kit.json`. Look at `prev_template.png`: no
+   names, damage or arrows, all the borders complete. Measured on 1170 × 2532; a mail of another size is scaled and
+   moved to its place, so check it with more care. A ranking size that is not in `SIZES` has to be measured first.
+   Bear 3 (second alliance): its screens say "Trap 1" or "Trap 2"; change that number to 3 once on the template, in the
+   band and in the mail sentence, with a real "3" of the same screenshots.
+   Then make the PDF of that same bear with `bear_pdf.py` (steps of a bear) and look at the previews.
 5. **Old history** (optional): if the user has an older Bear Hunt Excel, turn every event into
    `history/day_*.json` and check that `build_excel.py` gives the same totals.
-6. **Save everything** in a NEW artifact called "Bear Hunt Kit [TAG]" with the alliance tag of
+6. **Page of the kit**: `python3 SKILL/scripts/kit_page.py /home/claude/kit`. It follows `page_language` or, without it,
+   `reply_language`: English and Spanish are built in. For any other language run `kit_page.py --texts`, translate the
+   values, save them as `config/page_texts.json` and run it again.
+7. **Save everything** (all the "files to publish") in a NEW artifact called "Bear Hunt Kit [TAG]" with the alliance tag of
    `config/alliance.json`, e.g. "Bear Hunt Kit [ABC]" (or, if artifacts are not available,
    tell the user which files to keep and upload next time).

@@ -45,8 +45,8 @@ Ask Claude in a chat with the skill installed:
 > First-time setup: build the Bear Hunt page templates. Here are the mail screenshot and the Damage
 > Ranking screenshots of Trap 1 (then Trap 2, Trap 3).
 
-The skill explains to Claude how to assemble them (see "First-time setup" in `SKILL.md`). Check the
-result, then upload the three files to the `templates/` folder of your kit.
+Claude makes each one with a single command, `scripts/make_template.py` (see "First-time setup" in `SKILL.md`), and
+saves them in your kit. Check that the preview shows no names, damage or arrows.
 
 **Bear 3:** the game only has two traps per alliance, so Bear 3 is hit from a second alliance and
 its screens say "Trap 1" or "Trap 2". When building `page_trap3_*`, replace that number with "3" once

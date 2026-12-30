@@ -20,7 +20,9 @@ bN.json example (Bear 2):
 }
 Settings that depend on YOUR cover art (where the date goes) live in <kit>/kit.json:
   {"cover_stamp": {"cx": 592, "cy": 1628, "width": 508}, "file_prefix": "Bear_Hunt_Event"}
-  cx/cy/width are pixels on the 1170 x 1755 cover page.
+  cx/cy/width are pixels on the 1170 x 1755 cover page. No cover in the kit -> a plain cover with the alliance and the date.
+  "page" (written by make_template.py): how the art and the Rallies / Total lines of the mail sit on YOUR template.
+How each bear is played (Capped / FFA, in the file name) comes from "traps" in <kit>/config/alliance.json.
 
 How it works (no dependence on earlier chats):
 - templates/page_trapN_<R>rows.jpg is a clean page 2 (art + Success + Battle Overview + band
@@ -43,6 +45,7 @@ import numpy as np
 from PIL import Image
 
 KIT = None
+TRAPS = {'1': 'Capped', '2': 'Capped', '3': 'FFA'}      # used when config/alliance.json has no "traps"
 DST_PITCH = 222.83          # row pitch on the page (measured by hand; rows line up like wanted posters, one bounty each)
 C1 = 1953.0                  # centre of rank 1 on the page (re-measured on every template, see main)
 LIST_TOP, LIST_BOT = 770, 1865   # visible list on a 1170x2532 screenshot (rows clipped outside)
@@ -153,10 +156,39 @@ def kit_settings():
     return k
 
 
+def alliance():
+    p = os.path.join(KIT, 'config', 'alliance.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+
+def plain_cover(trap, out):
+    """Simple cover for alliances that have not made theirs yet (no game art). Returns cx, cy, width for the date."""
+    from PIL import ImageDraw, ImageFont
+    W, H = 1170, 1755; F = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'; gold = (242, 184, 75); pale = (214, 224, 244)
+    g = np.linspace(0, 1, H)[:, None, None]
+    im = Image.fromarray((np.array([28, 44, 84]) * (1 - g) + np.array([12, 18, 38]) * g).repeat(W, 1).astype('uint8')); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((36, 36, W - 37, H - 37), 28, outline=gold, width=6); d.rounded_rectangle((54, 54, W - 55, H - 55), 20, outline=(120, 92, 44), width=2)
+    def line(t, y, size, fill):
+        f = ImageFont.truetype(F, size)
+        while d.textlength(t, font=f) > W - 200: size -= 2; f = ImageFont.truetype(F, size)
+        d.text((W / 2, y), t, font=f, fill=fill, anchor='mm')
+    a = alliance(); al = a.get('alliance', {}); mega = tag(trap) == 'mega'; mode = '' if mega else a.get('traps', TRAPS).get(str(trap), '')
+    line(f"[{al.get('tag', '')}] {al.get('name', '')}", 420, 62, pale)
+    if al.get('kingdom'): line(f"Kingdom #{al['kingdom']}", 510, 40, pale)
+    line('MEGA BEAR' if mega else 'BEAR HUNT', 740, 140, gold); line('DAMAGE RANKING', 890, 72, gold)
+    d.line((W / 2 - 260, 985, W / 2 + 260, 985), fill=gold, width=3)
+    line('Mega Trap · FFA' if mega else f'Bear {trap}' + (f' · {mode}' if mode else ''), 1080, 70, pale)
+    im.save(out); return dict(cx=W // 2, cy=1300, width=640)
+
+
 def stamp_cover(trap, text):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from stamp import stamp
-    src = glob.glob(os.path.join(KIT, 'covers', f'cover_{tag(trap)}_*.png'))[0]
+    src = glob.glob(os.path.join(KIT, 'covers', f'cover_{tag(trap)}_*.*'))
+    if not src:
+        st = plain_cover(trap, '/tmp/_cover_empty.png'); print('no cover for this bear in the kit: plain cover used')
+        return stamp('/tmp/_cover_empty.png', text, '/tmp/_cover.png', **st)
+    src = src[0]
     c = Image.open(src).convert('RGB').resize((1170, 1755), Image.LANCZOS)
     tmp = '/tmp/_cover_empty.png'; c.save(tmp)
     k = kit_settings(); st = k.get(f'cover_stamp_{tag(trap)}', k['cover_stamp'])   # e.g. cover_stamp_mega
@@ -273,14 +305,23 @@ def main(cfg):
     m = Image.open(cfg['mail']).convert('RGB'); g = SIZES[m.size]; S = g['S']
     x0, x1, ya, yb = 150, 1020, int(1385 + SHIFT), int(1535 + SHIFT)
     oy = C1 + g['oy_rel'] if 'oy_rel' in g else g['oy'] + SHIFT
+    pgs = kit_settings().get('page', {}).get(tag(trap))       # written by make_template.py for templates made by it
+    if pgs and g['ix'] == 0: g = dict(g, ox=pgs['mail_ox'])
+    elif pgs: g = dict(g, ox=585)                             # sizes measured by the centre of the mail
     mb = m.transform((x1-x0, yb-ya), Image.AFFINE,
                      (1/S, 0, (x0-g['ox'])/S + g['ix'], 0, 1/S, (ya-oy)/S + g['iy']), resample=Image.BICUBIC)
     out.paste(mb, (x0, ya))
+    if pgs:      # art of today's mail, with its own date, instead of the wiped art of the template
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from make_template import norm_mail, S as MS
+        top, h = pgs['art']; mm, _ = norm_mail(cfg['mail'])
+        out.paste(mm.transform((1170, int(h*MS)), Image.AFFINE, (1/MS, 0, -pgs['mail_ox']/MS, 0, 1/MS, top), resample=Image.BICUBIC), (0, 0))
     if cfg.get('save_page'): out.save(cfg['save_page'])      # lossless page, the input of covered_row.py
     # 4) cover + PDF
     cover = stamp_cover(trap, datetxt)
     mega = tag(trap) == 'mega'
-    kind = cfg.get('kind', 'Mega Bear - FFA' if mega else {1: 'Bear 1 - Capped', 2: 'Bear 2 - Capped', 3: 'Bear 3 - FFA'}[int(trap)])
+    mode = '' if mega else alliance().get('traps', TRAPS).get(str(trap), '')
+    kind = cfg.get('kind', 'Mega Bear - FFA' if mega else f'Bear {trap}' + (f' - {mode}' if mode else ''))
     prefix = kit_settings().get('mega_file_prefix', 'Mega_Bear_Event') if mega else kit_settings()['file_prefix']
     name = f"{prefix}_{d:%A}_{d:%B}_{d.day:02d}_{d.year} ({kind})"
     od = cfg.get('outdir', '/mnt/user-data/outputs'); os.makedirs(od, exist_ok=True)
@@ -288,6 +329,10 @@ def main(cfg):
     cover.save(pdf, save_all=True, append_images=[out], resolution=100, title=name.replace('_', ' '),
                author='kingshot-reports by andresito-it', creator='kingshot-reports by andresito-it',
                subject='Generated with kingshot-reports · https://github.com/andresito-it/kingshot-reports')
+    # small pictures for the page of the kit (kit_page.py)
+    ad = os.path.join(KIT, 'assets'); os.makedirs(ad, exist_ok=True)
+    cover.convert('RGB').resize((585, round(585*cover.height/cover.width))).save(os.path.join(ad, 'latest_cover.jpg'), quality=85)
+    y = max(0, int(C1) - 312); out.crop((0, y, 1170, min(out.height, y + 1500))).resize((585, (min(out.height, y + 1500) - y)//2)).save(os.path.join(ad, 'latest_top.jpg'), quality=85)
     # 5) previews to check
     wd = cfg.get('workdir', '/tmp'); os.makedirs(wd, exist_ok=True); t = int(C1 - DST_PITCH/2)
     half = (N + 1)//2
