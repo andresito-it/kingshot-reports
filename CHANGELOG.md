@@ -3,6 +3,11 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2026-12-31
+
+- **Requirements made clearer:** a free Claude account can work too if you can wait for the usage limit to reset;
+  a paid plan is more comfortable for several events.
+
 ## 2026-12-30
 
 - **A set format for every kit.** All the events now share one model for the page of the kit, and the next events will use it too:

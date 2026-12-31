@@ -82,9 +82,11 @@ Nothing here identifies a real alliance or player: every example uses invented n
 ## Requirements
 
 - A **Claude** account with skills and code execution turned on.
-- These reports were built and tested with **Claude Pro and Max** plans. Reading many screenshots
-  and building PDFs and Excels uses a fair amount of usage, so **a paid plan may be needed**.
-  A free account is **not guaranteed** to be able to process a full report.
+- These reports were built and tested with **Claude Pro and Max** plans. A **free account can
+  work too** if you are not in a hurry: reading many screenshots and building PDFs and Excels
+  uses a fair amount of usage, so you may have to wait for your usage limit to reset, sometimes
+  more than once. A single small report (one Bear Hunt, for example) is the easiest on a free
+  account; several events in the same days are much more comfortable with a paid plan.
 - Screenshots from **any phone, iPhone or Android**, in portrait mode. The scripts were measured on an iPhone
   (1170 × 2532); with other phones they may work at once or need a small adjustment that Claude makes with you the
   first time. See "Which phones work?" on each event's page.
