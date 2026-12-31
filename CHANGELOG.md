@@ -5,6 +5,8 @@ To get notified of new events, click **Watch → All Activity** at the top of th
 
 ## 2026-12-31
 
+- **Bear Hunt tested from zero:** a second, small alliance did the first-time setup and two real event days with the
+  published skill, with no manual fixes. Real-use figures updated: 73 days, 193 bear reports and 6 Mega Bears.
 - **Requirements made clearer:** a free Claude account can work too if you can wait for the usage limit to reset;
   a paid plan is more comfortable for several events.
 

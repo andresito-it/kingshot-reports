@@ -33,10 +33,13 @@ Excel looks like:
 To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
 the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Bear_Hunt_Event_Monday_November_30_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/bear-hunt/examples/Bear_Hunt_Event_Monday_November_30_2026%20%28example%29.xlsx) and [`Mega_Bear_Hall_of_Fame_Wednesday_November_18_2026 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/bear-hunt/examples/Mega_Bear_Hall_of_Fame_Wednesday_November_18_2026%20%28example%29.xlsx).
 
-**Tested on real reports.** This kit comes from a workflow in use since August 2026: 71 Bear Hunt days,
-187 bear PDFs, 71 cumulative Excels and 5 Mega Bears as of December 27, 2026. The cases that broke it on
+**Tested on real reports.** This kit comes from a workflow in use since August 2026: 73 Bear Hunt days,
+193 bear PDFs, 73 cumulative Excels and 6 Mega Bears as of December 31, 2026. The cases that broke it on
 the way (new screenshot sizes, players leaving mid-event, guests from other alliances) are handled, and
 listed in the [changelog](../../CHANGELOG.md).
+
+Also tested from zero: a second, small alliance did the first-time setup and two real event days with the
+published skill, with no manual fixes.
 
 ## Bear 1, 2 and 3
 
