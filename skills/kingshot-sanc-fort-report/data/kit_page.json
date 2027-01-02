@@ -13,7 +13,8 @@
  "settings": [
   "rules.first_heroes",
   "rules.formation",
-  "rules.troops_per_player"
+  "rules.troops_per_player",
+  "rules.max_troops"
  ],
  "en": {
   "lede": "Everything fixed for your <strong>Sanctuary &amp; Fortress</strong> reports: covers, join rules, hero portraits and every day saved. One PDF per building and one Excel per day.",
@@ -76,7 +77,8 @@
   "setting_list": [
    "First hero of the joiners",
    "Formation: infantry / cavalry / archers",
-   "Troops of a full march"
+   "Troops of a full march",
+   "Maximum troops per joiner"
   ],
   "sheet_list": [
    [
@@ -143,6 +145,7 @@
   "p_video_cards": "Recording → long images.",
   "p_shots_cards": "Screenshots → long images.",
   "p_assistivetouch": "Removes the floating button of the iPhone.",
+  "p_garrison_button": "Removes the ... button of the garrison cards.",
   "p_rally_header_clean": "Cleans the header of the rally.",
   "p_rally_header_center": "Centres the header of the rally.",
   "p_rally_fix": "Last touches on the rally.",
@@ -209,7 +212,8 @@
   "setting_list": [
    "Primer héroe de los que se unen",
    "Formación: infantería / caballería / arqueros",
-   "Tropas de una marcha completa"
+   "Tropas de una marcha completa",
+   "Máximo de tropas por jugador"
   ],
   "sheet_list": [
    [
@@ -276,6 +280,7 @@
   "p_video_cards": "Grabación → imágenes largas.",
   "p_shots_cards": "Capturas → imágenes largas.",
   "p_assistivetouch": "Quita el botón flotante del iPhone.",
+  "p_garrison_button": "Quita el botón ... de las tarjetas de la guarnición.",
   "p_rally_header_clean": "Limpia la cabecera del rally.",
   "p_rally_header_center": "Centra la cabecera del rally.",
   "p_rally_fix": "Últimos retoques del rally.",

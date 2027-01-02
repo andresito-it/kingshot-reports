@@ -12,7 +12,9 @@ correct the reading, never the totals.
 kit.json -> "rules" (all optional, null = the columns and rows of that rule are left out)
   first_heroes       ["Hero A", "Hero B"]  heroes a joiner may send in the FIRST slot (no hero is accepted too)
   formation          [50, 20, 30]          infantry / cavalry / archers % asked from everyone
-  troops_per_player  70000                 full march of one player
+  troops_per_player  70000                 full march of one player: less is flagged (Slightly short, Low troops)
+  max_troops         70000                 only a maximum: more is flagged (on what was sent), less never is. Use it INSTEAD of
+                                           troops_per_player (the two together stop the script)
 
 day.json
   date            "2026-12-11"
@@ -57,11 +59,12 @@ DAY=json.load(open(ARGS.day,encoding="utf-8"))
 RULES=(json.load(open(ARGS.kit,encoding="utf-8")).get("rules") or {}) if ARGS.kit else {}
 VALID=set(RULES.get("first_heroes") or []); VTXT=", ".join(RULES.get("first_heroes") or [])
 FORM=RULES.get("formation"); FTXT="/".join(str(x) for x in FORM) if FORM else ""
-MARCH=RULES.get("troops_per_player")
+MARCH=RULES.get("troops_per_player"); MAXT=RULES.get("max_troops")
+if MARCH and MAXT: raise SystemExit("kit.json: use rules.troops_per_player or rules.max_troops, not both")
 if FORM and sum(FORM)!=100: raise SystemExit("kit.json: rules.formation must add up to 100")
 _d=datetime.date.fromisoformat(DAY["date"]); DATE=f"{_d.day} {_d.strftime('%b %Y')}"
 OUT=ARGS.out or f"Garrison_Report_Sanc_Fort_{DAY['date']}.xlsx"
-OKMIN=round((MARCH or 0)*69/70/100)*100; LOWMIN=round((MARCH or 0)*6/7/100)*100; ABOVE=f"Above {(MARCH or 0)/1000:g}k"   # losses to the rebels are normal: a little below the full march is OK
+OKMIN=round((MARCH or 0)*69/70/100)*100; LOWMIN=round((MARCH or 0)*6/7/100)*100; ABOVE=f"Above {(MARCH or MAXT or 0)/1000:g}k"   # losses to the rebels are normal: a little below the full march is OK
 TIER={"Rookie":"I","Trained":"II","Senior":"III","Veteran":"IV","Hardy":"V","Supreme":"IX","Apex":"X","Truegold":"XI"}
 def troop(name):
     t=TIER.get(name.split()[0])
@@ -156,6 +159,9 @@ for n in names:
               (f'=IF(AND(ABS(L{r}-{FORM[0]/100})<=0.015,ABS(M{r}-{FORM[1]/100})<=0.015,ABS(N{r}-{FORM[2]/100})<=0.015),"{FTXT}",' if FORM else "=")+f'TEXT(L{r},"0%")&" / "&TEXT(M{r},"0%")&" / "&TEXT(N{r},"0%")'+(")" if FORM else ""),
               s(f',{T("F")},"XI"'),s(f',{T("F")},"X"'),f"=I{r}-P{r}-Q{r}",
               (f'=IF(C{r}="Rally Leader","Rally Leader",IF(J{r}>{MARCH},"{ABOVE}",IF(J{r}>={OKMIN},"OK",IF(J{r}>={LOWMIN},"Slightly short","Low troops"))))' if MARCH else "Rally Leader" if p[5] else "Joined")]
+        if MAXT:
+            sent=f'SUMIFS({T("H")},{T("A")},"{n}",{T("C")},$B{r})' if p[4] else f"J{r}"
+            vals[18]="Rally Leader" if p[5] else "Battle (no limit)" if d.get("fight") or d.get("defended") else f'=IF({sent}>{MAXT},"{ABOVE}","OK")'
         if MARCH and (d.get("fight") or d.get("defended")): vals[-1]=f'=IF(C{r}="Rally Leader","Rally Leader",IF(J{r}>{MARCH},"{ABOVE}",IF(J{r}>={LOWMIN},"OK (building losses)","Low troops")))'
         hh=HER.get(p[0],[])
         vals+=[" / ".join(hh) if hh else "—", hh[0] if hh and hh[0]!="—" else "—"]+([hero_rule(p)] if VALID else [])
@@ -173,7 +179,7 @@ for n in names:
     ws.cell(TR+1,2,"In-game squad").font=F(italic=True,color="666666"); c=ws.cell(TR+1,10,d["squad"]); c.font=BLUE; c.number_format="#,##0"
     ws.cell(TR+2,2,"Check (should be 0)").font=F(italic=True,color="666666"); c=ws.cell(TR+2,10,f"=J{TR}-J{TR+1}"); c.number_format="#,##0;-#,##0;0"
     ws.conditional_formatting.add(f"J5:J{last}",DataBarRule(start_type="num",start_value=0,end_type="max",color=d["color"]))
-    for txt,fill,col in (("Low troops","F8D7DA","9C0006"),("Slightly short","FCE8C8","8A5300"),("Rally Leader","DDEBF7","1F4E79"),(ABOVE,"E2EFDA","375623")):
+    for txt,fill,col in (("Low troops","F8D7DA","9C0006"),("Slightly short","FCE8C8","8A5300"),("Rally Leader","DDEBF7","1F4E79"),(ABOVE,"FCE8C8" if MAXT else "E2EFDA","8A5300" if MAXT else "375623")):
         ws.conditional_formatting.add(f"S5:S{last}",FormulaRule(formula=[f'S5="{txt}"'],fill=PatternFill("solid",fgColor=fill),font=Font(name=AR,bold=True,color=col)))
     if FORM: ws.conditional_formatting.add(f"O5:O{last}",FormulaRule(formula=[f'O5="{FTXT}"'],fill=PatternFill("solid",fgColor="E2EFDA"),font=Font(name=AR,color="375623")))
     if FORM: ws.conditional_formatting.add(f"O5:O{last}",FormulaRule(formula=[f'O5<>"{FTXT}"'],fill=PatternFill("solid",fgColor="FCE8C8"),font=Font(name=AR,color="8A5300")))
@@ -457,13 +463,14 @@ rows_def=[("power","Total Troops Power",lambda n,c:B[n]["power"],"#,##0","in"),
  ("tg","Truegold Troops (XI)",lambda n,c:tot(n,"P"),"#,##0","link"),("apex","Apex Troops (X)",lambda n,c:tot(n,"Q"),"#,##0","link"),("low","Lower-Tier Troops (I–IX)",lambda n,c:tot(n,"R"),"#,##0","link"),
  ("f523",f"Members on {FTXT}",lambda n,c:f'=COUNTIF({rng(n,"O")},"{FTXT}")',"0","link"),("fdiff","Members on a Different Mix",lambda n,c:f"={c}{RW['gov']}-{c}{RW['f523']}","0",""),
  ("hero","Hero Slots Used",lambda n,c:tot(n,"D"),"0","link"),("h1","Governors with 1 Hero",lambda n,c:f"=COUNTIF({rng(n,'D')},1)","0","link"),
+ ("over",f"Joiners Above {MAXT or 0:,} Troops",lambda n,c:f'=COUNTIF({rng(n,"S")},"{ABOVE}")',"0","link"),
  ("b60",f"Members Below {LOWMIN:,}",lambda n,c:f'=COUNTIF({rng(n,"J")},"<{LOWMIN}")',"0","link"),
  ("hok","Joiners with a Valid First Hero",lambda n,c:f'=COUNTIF({rng(n,"V")},"OK")',"0","link"),
  ("hno","Joiners with No Hero",lambda n,c:f'=COUNTIF({rng(n,"V")},"No hero (OK)")',"0","link"),
  ("hbad","Joiners with a Wrong First Hero",lambda n,c:f'=COUNTIF({rng(n,"V")},"Wrong hero")',"0","link"),
  ("sent","Rally Troops Sent",lambda n,c:f"='Rally vs Garrison'!C{RT[n]}" if n in RT else "—","#,##0","link"),("lost","Troops Lost to Rebels"+(" (battle report)" if BATTLE else ""),lambda n,c:(f"='Battle Reports'!J{BRT[n]}" if n in BRT else f"='Rally vs Garrison'!E{RT[n]}" if n in RT else "—"),"#,##0","link"),
  ("contrib","Total Contribution",lambda n,c:(f"=Contribution!C{CT[n][2]}" if n in CT else "—"),"#,##0","link")]
-rows_def=[x for x in rows_def if not (x[0] in ("f523","fdiff") and not FORM) and not (x[0]=="b60" and not MARCH) and not (x[0] in ("hok","hno","hbad") and not VALID)]
+rows_def=[x for x in rows_def if not (x[0] in ("f523","fdiff") and not FORM) and not (x[0]=="b60" and not MARCH) and not (x[0]=="over" and not MAXT) and not (x[0] in ("hok","hno","hbad") and not VALID)]
 for i,(key,*_) in enumerate(rows_def): RW[key]=5+i
 for key,label,fn,fmt,kind in rows_def:
     r=RW[key]; c=sm.cell(r,1,label); c.font=F(bold=True); c.border=box
@@ -472,7 +479,7 @@ for key,label,fn,fmt,kind in rows_def:
         c.font=BLUE if kind=="in" else GREEN if kind=="link" else F()
         if B[n].get("fight"): c.fill=GREY
     if NB>1:
-        if key in ("power","cap","troops","free","gov","inf","cav","arc","tg","apex","low","f523","fdiff","hero","h1","b60","hok","hno","hbad","sent","lost"):
+        if key in ("power","cap","troops","free","gov","inf","cav","arc","tg","apex","low","f523","fdiff","hero","h1","b60","over","hok","hno","hbad","sent","lost"):
             t=f"=SUM(B{r}:{SB[-1]}{r})"
         elif key=="fill": t=f"={AC_}{RW['troops']}/{AC_}{RW['cap']}"
         elif key=="mix": t=f'=TEXT({AC_}{RW["inf"]}/{AC_}{RW["troops"]},"0%")&" / "&TEXT({AC_}{RW["cav"]}/{AC_}{RW["troops"]},"0%")&" / "&TEXT({AC_}{RW["arc"]}/{AC_}{RW["troops"]},"0%")'

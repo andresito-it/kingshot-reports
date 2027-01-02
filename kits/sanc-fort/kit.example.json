@@ -15,7 +15,9 @@
       30
     ],
     "_troops_per_player": "Full march of one player: used for the Status column (OK, Slightly short, Low troops).",
-    "troops_per_player": 70000
+    "troops_per_player": 70000,
+    "_max_troops": "Only a maximum: more is flagged, less never is. To use it, write the number here and null in troops_per_player.",
+    "max_troops": null
   },
   "_covers": "One cover per type of building. contested = optional covers for a building fought against another alliance: tag of the winner -> file.",
   "covers": {

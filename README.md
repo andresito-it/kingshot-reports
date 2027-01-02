@@ -36,9 +36,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2027-01-01 | Sanctuary & Fortress: a maximum of troops as a rule, cleaner garrison and ranking images |
 | 2026-12-30 | Every kit has the same format now: one full page, in your language, updated after every report |
 | 2026-12-30 | Bear Hunt: the kit opens as a full page, templates in one command, covers optional |
-| 2026-12-29 | **New event: Special Events** (Halloween, Thanksgiving, Christmas…) |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

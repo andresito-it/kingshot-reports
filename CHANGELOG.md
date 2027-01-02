@@ -3,6 +3,18 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2027-01-01
+
+- **Sanctuary & Fortress**, after a real day with six buildings (install the skill again:
+  [`dist/kingshot-sanc-fort-report.zip`](dist/kingshot-sanc-fort-report.zip)):
+  - **Only a maximum of troops.** New optional rule `max_troops`, for alliances that ask joiners not to go over a number but do not
+    ask for a full march: whoever sends more is flagged, whoever sends less is not. Before, they were marked "Low troops".
+    Kits that already have a rule work exactly as before.
+  - **The "..." button** that the game draws on the garrison cards is removed from the image (`garrison_button.py`).
+  - **Contribution Ranking:** when your own row was one of the last, a thin green line could stay under it, or a bit of a neighbour's
+    shining frame beside it. Fixed, together with a faint white line at the end of the list.
+  - Real-use figures updated: 11 days, 52 building PDFs and 11 Excels.
+
 ## 2026-12-31
 
 - **Bear Hunt tested from zero:** a second, small alliance did the first-time setup and two real event days with the

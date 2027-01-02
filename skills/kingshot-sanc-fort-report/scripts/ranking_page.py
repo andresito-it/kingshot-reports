@@ -74,7 +74,7 @@ def stitch(ims):
     off = [0]
     for e, d in sh: off.append(off[-1] + d)
     B = ims[-1]; Bi = B.astype(int)
-    end = next(yy for yy in range(2216, 2300) if Bi[yy, 600].min() >= 245)        # top of the sticky own-row footer
+    end = next(yy for yy in range(2216, 2300) if Bi[yy, 600].min() >= 245) - 2    # top of the sticky own-row footer
     lim = [BT] * (n - 1) + [end]                                                  # last usable row of each screenshot
     H = end + off[-1]; canvas = np.zeros((H, 1170, 3), np.uint8); src = np.full(H, -1)
     start = 0
@@ -140,12 +140,16 @@ def own_row(R):
     G = (A[..., 1] - A[..., 0] > 15) & (A[..., 1] - A[..., 2] > 15)
     rows = np.where(G[:, 420:1100].mean(1) > 0.6)[0]
     if len(rows) < 100: return False
-    y0, y1 = rows.min() - 14, rows.max() + 26                      # the card with its border and shadow
-    for k in (1, -1, 2, -2, 3, -3):                                # nearest normal (cream) row = model
+    y0 = rows.min() - 14; y1 = min(rows.max() + 26, rows.min() + PITCH - 6)   # the card with its border and shadow, never
+    best = None                                                    # as far as the next card (the row above, used as model, would bring its own green edge)
+    for k in (1, -1, 2, -2, 3, -3, 4, -4):                         # a normal (cream) row = model, as near as possible
         ty = y0 + k * PITCH
         if ty < 240 or ty + (y1 - y0) > len(A) - 40: continue
         mid = A[ty + (y1 - y0) // 2, 1085:1105].mean(0)
-        if np.abs(mid - CREAM).max() < 10: break
+        if np.abs(mid - CREAM).max() >= 10: continue
+        glow = np.abs(A[ty + 50:ty + 170, 205:211] - np.median(A[ty + 50:ty + 170, 1080:1104], axis=1)[:, None]).max()   # a frame that shines over the rank box
+        if best is None or (glow < 12 and best[0] >= 12): best = (glow, ty)
+    if best: ty = best[1]
     else:
         print('  ! own row: no normal row next to it to copy the colours from; left as it is'); return False
     seg = A[y0:y1].copy(); tpl = A[ty:ty + (y1 - y0)].copy(); out = tpl.copy(); h = y1 - y0
@@ -153,14 +157,15 @@ def own_row(R):
     card = np.median(tpl[:, 1080:1104], axis=1)                    # the model's card colour, row by row
     g_card = np.median(seg[:, 1080:1104], axis=1)                  # the own row's green, row by row
     out[:, 212:1080] = card[:, None, :]                            # wipe the model's avatar and texts
-    inner = (yy > 28) & (yy < h - 40)
+    hc = rows.max() + 26 - y0                                      # height of a card with its shadow
+    inner = (yy > 28) & (yy < hc - 40)
     # avatar: everything that is not the green background, starting from the outside
     az = inner & (xx >= 214) & (xx < 408)
     bg = (np.abs(seg - g_card[:, None, :]).max(2) < 34) & az
     import cv2
     ff = np.zeros((h + 2, 1170 + 2), np.uint8); seed = bg.astype(np.uint8).copy()
     lab_n, lab = cv2.connectedComponents(seed, connectivity=4)
-    edge_labels = set(np.unique(lab[az & ((xx == 214) | (xx == 407) | (yy == 29) | (yy == h - 41))])) - {0}
+    edge_labels = set(np.unique(lab[az & ((xx == 214) | (xx == 407) | (yy == 29) | (yy == hc - 41))])) - {0}
     outside = np.isin(lab, list(edge_labels))
     av = az & ~outside
     a = np.clip(1 - ssat / np.maximum(g_card[:, 1] - (g_card[:, 0] + g_card[:, 2]) / 2, 1)[:, None], 0, 1)[..., None]
@@ -174,10 +179,10 @@ def own_row(R):
     col = INK + (card[:, None, :] - INK) * t
     out[tz] = col[tz]
     # rank box: the model's box without its number, plus the own number
-    bz = (yy > 40) & (yy < h - 52) & (xx >= 96) & (xx < 204)
+    bz = (yy > 40) & (yy < hc - 52) & (xx >= 96) & (xx < 204)
     tb = np.abs(tpl - BOXC).max(2) > 12
     out[bz & tb & (np.abs(tpl - card[:, None, :]).max(2) > 12)] = BOXC
-    gbox = np.median(seg[h // 2 - 50:h // 2 + 40, 100:112].reshape(-1, 3), axis=0); sb = gbox[1] - (gbox[0] + gbox[2]) / 2
+    gbox = np.median(seg[hc // 2 - 50:hc // 2 + 40, 100:112].reshape(-1, 3), axis=0); sb = gbox[1] - (gbox[0] + gbox[2]) / 2
     ab = np.clip(1 - ssat / max(sb, 1), 0, 1)[..., None]
     digit = bz & (np.abs(seg - gbox).max(2) > 30) & (np.abs(seg - g_card[:, None, :]).max(2) > 30)
     digit = cv2.dilate(digit.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & bz

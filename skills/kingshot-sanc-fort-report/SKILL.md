@@ -25,7 +25,7 @@ report yet: say so and make the report with what there is (see "Something is mis
 SKILL/scripts/  video_cards.py (recording -> images; uses assistivetouch.py, rally_header_*.py),
                 shots_cards.py (screenshots -> images), rally_fix.py, ranking_page.py,
                 make_pdf.py, build_excel.py (the day's Excel from day.json), recalc.py,
-                fit_screen.py (other phones)
+                garrison_button.py (removes the "..." button of the cards), fit_screen.py (other phones)
 SKILL/data/day.example.json   a day with invented players: every field the Excel reads
 SKILL/data/rewards.json   chests, building rewards, coordinates and rebel troops of one kingdom
 SKILL/data/screens.npz   colours of the fixed parts of each screen, for fit_screen.py
@@ -103,6 +103,9 @@ python3 SKILL/scripts/shots_cards.py build plan.json                   # plan fo
 ```
 Look at the screenshots to know which player each tab is; every card must be taken from a screenshot
 where it is whole (or in `pieces`).
+
+**Garrison, last touch:** `garrison_button.py S7_G.png`. The game draws a round "..." button on the user's own
+card, or on every card when their rank can manage the garrison; cards without it are not touched.
 
 **Rally, last touches:** `rally_fix.py S7_R.png --arrived --out S7_R.png`. If it was recorded by the
 captain, every joiner has a red "−" button: `--no-kick --garrison S7_G.png [other garrisons of the day]`.
@@ -207,7 +210,8 @@ Guide the user step by step, one question at a time, in their language.
 2. **Names**: recommend the **Player Names** add-on if they run more than one event; otherwise start an
    empty `config/names.json` (`{"players": {}, "farm_players": [], "lookalikes": []}`).
 3. **Join rules** (`kit.json` → `rules`), one by one: which heroes may joiners send first? is there a
-   fixed formation? how many troops is a full march? No rule → `null`, and the Excel leaves it out.
+   fixed formation? is there a full march everyone must send (`troops_per_player`, less is flagged) or only
+   a maximum (`max_troops`, only more is flagged)? One of the two, never both. No rule → `null`, and the Excel leaves it out.
    Many alliances have no rules at all. The values in the repository's `kit.example.json` are only an
    example: never copy or suggest them, and never assume a rule.
 4. **Covers**: one for Sanctuaries and one for Fortresses, landscape 16:9 (`kits/sanc-fort/covers/README.md`

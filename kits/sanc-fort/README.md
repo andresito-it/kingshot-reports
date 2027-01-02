@@ -41,8 +41,8 @@ Excel looks like:
 To open the file itself on a phone, open this link in your browser (Safari, Chrome…); it downloads
 the file, which then opens in the phone's preview or in Excel / Numbers / Google Sheets: [`Garrison_Report_Sanc_Fort_2026-11-27 (example).xlsx`](https://github.com/andresito-it/kingshot-reports/raw/main/kits/sanc-fort/examples/Garrison_Report_Sanc_Fort_2026-11-27%20%28example%29.xlsx).
 
-**Tested on real reports.** This kit comes from a workflow that has produced the reports of **10 battle
-days (46 building PDFs and 10 Excels)** since October 2026 (as of December 25, 2026). The first ones were
+**Tested on real reports.** This kit comes from a workflow that has produced the reports of **11 battle
+days (52 building PDFs and 11 Excels)** since October 2026 (as of January 1, 2027). The first ones were
 made with earlier versions of the process; the scripts published here were checked against the latest real
 day (the images of one building and the figures of the whole Excel).
 
@@ -77,6 +77,7 @@ The same for everyone; you install it once in Claude. It contains the instructio
 | `scripts/video_cards.py` | Recording → one long image of the garrison, the rally or the battle report. |
 | `scripts/assistivetouch.py`, `rally_header_clean.py`, `rally_header_center.py` | Used by the one above: remove the iPhone floating button and tidy the rally header. |
 | `scripts/shots_cards.py` | The same garrison and rally images from screenshots. |
+| `scripts/garrison_button.py` | Removes the round "..." button that the game draws on the garrison cards. |
 | `scripts/rally_fix.py` | Last touches on the rally: "Arrived" on every card, no red "−" buttons (captain's recording). |
 | `scripts/ranking_page.py` | Contribution Ranking screenshots → one page. Your own green row is recoloured like the others. |
 | `scripts/make_pdf.py` | Cover + garrison and rally + ranking → PDF. |
@@ -112,7 +113,7 @@ There are **no page templates** in this kit ([why](templates/README.md)).
 2. Open a new chat and write: *"First-time setup of the Sanc & Fort kit"*. Claude will ask you, one
    at a time, for:
    - your alliance tag, name and kingdom (skipped if you already have another kit of this repository);
-   - your join rules, if you have any: heroes joiners may send first, formation, full march;
+   - your join rules, if you have any: heroes joiners may send first, formation, full march or just a maximum of troops;
    - your two covers ([how](covers/README.md));
    - the screens of one building, to check the result on your phone, and the building's reward screen.
 3. Claude saves everything in an artifact called **"Sanc & Fort Kit [TAG]"**. From then on, each
