@@ -1,0 +1,172 @@
+{
+ "castle_battle": "2026-12-19",
+ "king": "[ABC]IronFox",
+ "grants": {
+  "G": [
+   [
+    null,
+    "ABC",
+    "Tin Whistle"
+   ]
+  ],
+  "K": [
+   [
+    null,
+    "JKL",
+    "Lantern Joe"
+   ],
+   [
+    null,
+    "DEF",
+    "Copperleaf"
+   ],
+   [
+    null,
+    "DEF",
+    "Santa Quill"
+   ],
+   [
+    null,
+    "ABC",
+    "Velvet Crow"
+   ],
+   [
+    null,
+    "JKL",
+    "Cinder"
+   ]
+  ],
+  "S": [
+   [
+    null,
+    "MNO",
+    "Ashwood"
+   ],
+   [
+    null,
+    "JKL",
+    "Flint"
+   ],
+   [
+    null,
+    "ABC",
+    "TinyAnvil"
+   ],
+   [
+    null,
+    "DEF",
+    "Bramble"
+   ],
+   [
+    null,
+    "ABC",
+    "Sir Biscuit"
+   ],
+   [
+    null,
+    "JKL",
+    "Mapleton"
+   ],
+   [
+    null,
+    "GHI",
+    "Saffron"
+   ],
+   [
+    null,
+    "JKL",
+    "Gale"
+   ],
+   [
+    null,
+    "JKL",
+    "Plum Duke"
+   ],
+   [
+    null,
+    "GHI",
+    "Frost Pear"
+   ],
+   [
+    null,
+    "ABC",
+    "EmberQueen"
+   ],
+   [
+    null,
+    "DEF",
+    "Marigold"
+   ],
+   [
+    null,
+    "DEF",
+    "Stone Otter"
+   ],
+   [
+    null,
+    "GHI",
+    "Nettle"
+   ],
+   [
+    null,
+    "DEF",
+    "Hazel Fen"
+   ],
+   [
+    null,
+    "GHI",
+    "Old Barley"
+   ],
+   [
+    null,
+    "MNO",
+    "Fennel"
+   ],
+   [
+    null,
+    "DEF",
+    "NorthWind"
+   ],
+   [
+    null,
+    "MNO",
+    "Puddle"
+   ],
+   [
+    null,
+    "GHI",
+    "Little Comet"
+   ],
+   [
+    null,
+    "ABC",
+    "Captain Sprout"
+   ],
+   [
+    null,
+    "ABC",
+    "Moonbeam"
+   ],
+   [
+    null,
+    "MNO",
+    "Amber Jay"
+   ],
+   [
+    null,
+    "MNO",
+    "Brook"
+   ],
+   [
+    null,
+    "DEF",
+    "Dusty Boots"
+   ],
+   [
+    null,
+    "DEF",
+    "Gorse"
+   ]
+  ]
+ }
+}

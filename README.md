@@ -28,6 +28,7 @@ Open an event to see examples, what to send and how to set it up.
 | [Tri-Alliance Clash](kits/tri-alliance/) | Combatants page, PDF per legion + battle Excel | [ZIP](dist/kingshot-tri-alliance-report.zip) |
 | [Alliance Mobilization](kits/alliance-mobilization/) | PDF with both rankings + cumulative Excel | [ZIP](dist/kingshot-alliance-mobilization-report.zip) |
 | [Special Events](kits/special-events/) | Halloween, Thanksgiving, Christmas…: daily ranking PDF + cumulative Excel | [ZIP](dist/kingshot-special-event-report.zip) |
+| [Exalted Award](kits/exalted-award/) | Honor Roll PDF of the King's awards + cumulative Excel | [ZIP](dist/kingshot-exalted-award-report.zip) |
 | [Player Names](kits/player-names/) *(add-on)* | One list of who is who, shared by every event. Recommended with more than one event | [ZIP](dist/kingshot-player-names.zip) |
 
 🔜 Coming one by one: KVK, Alliance Brawl…
@@ -36,9 +37,9 @@ Open an event to see examples, what to send and how to set it up.
 
 | Date | |
 |---|---|
+| 2027-01-02 | New: Exalted Award, the King's awards of every reign in a PDF and an Excel |
 | 2027-01-02 | Bear Hunt: names covered by a game message and shining avatars in the top 3, fixed |
 | 2027-01-01 | Sanctuary & Fortress: a maximum of troops as a rule, cleaner garrison and ranking images |
-| 2026-12-30 | Every kit has the same format now: one full page, in your language, updated after every report |
 
 Full history in the [changelog](CHANGELOG.md). Want to know when a new event arrives? Click
 **Watch → All Activity** at the top of this page.

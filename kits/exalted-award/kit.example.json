@@ -1,0 +1,33 @@
+{
+  "_readme": "Settings that depend on YOUR alliance. Copy to kit.json inside your kit. Fields starting with _ are comments.",
+  "_file_prefix": "Start of every file name, e.g. Exalted_Award_Honor_Roll_2026-12-05.pdf",
+  "file_prefix": "Exalted_Award",
+  "_reign_days": "Days from the castle battle that makes a King to the next one that changes him. It gives the dates of the cover and of the Excel.",
+  "reign_days": 14,
+  "_awards_per_reign": "How many awards a King can give. Only used to tell you that some are still missing. null = not known.",
+  "awards_per_reign": {
+    "G": 1,
+    "K": 5,
+    "S": 30
+  },
+  "_cover": "Your cover and where the dates go on it, in pixels of that picture: centre [x, y], widest the text can be, size of the letters, colour and shade. Remove it for a plain cover.",
+  "cover": {
+    "file": "covers/cover_exalted_award.png",
+    "date": [
+      512,
+      1378
+    ],
+    "date_width": 640,
+    "date_size": 62,
+    "color": [
+      92,
+      52,
+      18
+    ],
+    "shade": [
+      225,
+      190,
+      120
+    ]
+  }
+}

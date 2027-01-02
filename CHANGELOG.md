@@ -5,6 +5,14 @@ To get notified of new events, click **Watch → All Activity** at the top of th
 
 ## 2027-01-02
 
+- **New: [Exalted Award](kits/exalted-award/)**, the awards the King gives after a castle battle
+  ([`dist/kingshot-exalted-award-report.zip`](dist/kingshot-exalted-award-report.zip)). One Honor Roll PDF per reign, made from the
+  "List of Grants" screenshots, and a cumulative Excel with every reign, player and alliance.
+  - It puts the screenshots in order by itself, leaves out the repeats and **warns when two of them do not overlap**, because a grant
+    could be missing there.
+  - Checked against a real reign: the same page and the same figures. Comes from a workflow that has produced 3 reigns.
+  - Other phones: tested with simulated sizes, like the other events.
+  - The script that writes the page of the kits now knows this event too. The other skills do not need to be installed again.
 - **Bear Hunt**, after a real day with a game message on top of a row (install the skill again:
   [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip)):
   - **"Troops have returned to the city." over a name.** Rows covered by a message could be rebuilt only if the name was clear of it.

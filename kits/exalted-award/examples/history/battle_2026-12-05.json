@@ -1,0 +1,192 @@
+{
+ "castle_battle": "2026-12-05",
+ "king": "[GHI]Old Barley",
+ "grants": {
+  "G": [
+   [
+    null,
+    "GHI",
+    "Frost Pear"
+   ]
+  ],
+  "K": [
+   [
+    null,
+    "MNO",
+    "Puddle"
+   ],
+   [
+    null,
+    "DEF",
+    "Bramble"
+   ],
+   [
+    null,
+    "JKL",
+    "Flint"
+   ],
+   [
+    null,
+    "ABC",
+    "IronFox"
+   ],
+   [
+    null,
+    "MNO",
+    "Ashwood"
+   ]
+  ],
+  "S": [
+   [
+    null,
+    "MNO",
+    "Fennel"
+   ],
+   [
+    null,
+    "JKL",
+    "Plum Duke"
+   ],
+   [
+    null,
+    "GHI",
+    "Rook of Rye"
+   ],
+   [
+    null,
+    "MNO",
+    "Brook"
+   ],
+   [
+    null,
+    "ABC",
+    "Sir Biscuit"
+   ],
+   [
+    null,
+    "DEF",
+    "Marigold"
+   ],
+   [
+    null,
+    "ABC",
+    "Lady Ember"
+   ],
+   [
+    null,
+    "GHI",
+    "Saffron"
+   ],
+   [
+    null,
+    "MNO",
+    "Amber Jay"
+   ],
+   [
+    null,
+    "JKL",
+    "Lantern Joe"
+   ],
+   [
+    null,
+    "DEF",
+    "NorthWind"
+   ],
+   [
+    null,
+    "DEF",
+    "Hazel Fen"
+   ],
+   [
+    null,
+    "DEF",
+    "Dusty Boots"
+   ],
+   [
+    null,
+    "JKL",
+    "Mapleton"
+   ],
+   [
+    null,
+    "JKL",
+    "Willow_9"
+   ],
+   [
+    null,
+    "ABC",
+    "Sprout the Elf"
+   ],
+   [
+    null,
+    "GHI",
+    "Nettle"
+   ],
+   [
+    null,
+    "GHI",
+    "Juniper"
+   ],
+   [
+    null,
+    "ABC",
+    "Oak_Shield"
+   ],
+   [
+    null,
+    "ABC",
+    "Velvet Crow"
+   ],
+   [
+    null,
+    "ABC",
+    "Tin Whistle"
+   ],
+   [
+    null,
+    "DEF",
+    "Quill_77"
+   ],
+   [
+    null,
+    "JKL",
+    "Cinder"
+   ],
+   [
+    null,
+    "DEF",
+    "Gorse"
+   ],
+   [
+    null,
+    "DEF",
+    "Copperleaf"
+   ],
+   [
+    null,
+    "GHI",
+    "Thistle"
+   ],
+   [
+    null,
+    "JKL",
+    "Gale"
+   ],
+   [
+    null,
+    "JKL",
+    "Ruby Moss"
+   ],
+   [
+    null,
+    "DEF",
+    "Stone Otter"
+   ],
+   [
+    null,
+    "ABC",
+    "Moonbeam"
+   ]
+  ]
+ }
+}

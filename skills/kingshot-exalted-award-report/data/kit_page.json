@@ -1,0 +1,255 @@
+{
+ "_readme": "Texts of the kit page of this event, read by scripts/kit_page.py. Same sections in every event of the repository.",
+ "kit": "Exalted Award Kit",
+ "covers": [
+  "covers/*"
+ ],
+ "saved": [
+  {
+   "files": "history/battle_*.json",
+   "read": "awards"
+  }
+ ],
+ "settings": [
+  "reign_days",
+  "awards_per_reign.G",
+  "awards_per_reign.K",
+  "awards_per_reign.S"
+ ],
+ "en": {
+  "lede": "Everything fixed for your <strong>Exalted Award</strong> reports: cover, settings and every reign saved. One PDF with the King's grants and one cumulative Excel.",
+  "steps_s": "Once per reign, when the King has given the awards or just before the next castle battle.",
+  "start_msg": "Exalted Award of this reign",
+  "covers_s": "One image with an empty scroll: the dates of the reign are written on it.",
+  "excel_s": "One workbook that grows with every reign.",
+  "step_list": [
+   [
+    "Open the list",
+    "Exalted Award → List of Grants, in the game."
+   ],
+   [
+    "Take the screenshots",
+    "From the top to the bottom, each one repeating the last grant of the one before."
+   ],
+   [
+    "Say which battle it was",
+    "The date of the castle battle that made this King."
+   ],
+   [
+    "Get the PDF and the Excel",
+    "Claude tells you if a part of the list may be missing."
+   ],
+   [
+    "Answer the names",
+    "Claude asks once, at the end, about names it has not seen."
+   ]
+  ],
+  "rule_list": [
+   [
+    "One reign = one report",
+    "Even if the awards are given on different days."
+   ],
+   [
+    "Dates",
+    "The whole reign, from the castle battle to the next one that changes the King."
+   ],
+   [
+    "Order",
+    "Gold, blue and brown; the King's alliance first, then by first award."
+   ],
+   [
+    "Repeats",
+    "What appears in two screenshots counts once. Nothing is made up."
+   ],
+   [
+    "Own account",
+    "One more player: never highlighted."
+   ],
+   [
+    "Names",
+    "The PDF shows the in-game name and the Excel the usual one. Names that look alike are never joined without asking."
+   ]
+  ],
+  "setting_list": [
+   "Days of a reign",
+   "General's Commendations per reign",
+   "Knight's Awards per reign",
+   "Soldier's Commendations per reign"
+  ],
+  "sheet_list": [
+   [
+    "Battles",
+    "One row per reign: King, dates and awards given."
+   ],
+   [
+    "Players",
+    "Totals of each player and what they got in every battle."
+   ],
+   [
+    "Alliances",
+    "Totals and share of each alliance."
+   ],
+   [
+    "One sheet per battle",
+    "Every grant, with the summary by alliance."
+   ],
+   [
+    "Names",
+    "Optional: in-game names and their Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Fewer awards than usual",
+    "The King has not given them all, or a screenshot is missing. Claude says where the screenshots do not overlap."
+   ],
+   [
+    "A name is cut",
+    "Send one more screenshot with that grant in the middle."
+   ],
+   [
+    "The King changed name",
+    "The report uses the one you choose."
+   ],
+   [
+    "Another phone",
+    "The first time it may need a small adjustment. Claude does it and saves it here."
+   ]
+  ],
+  "check_list": [
+   [
+    "Totals",
+    "The awards of the PDF and the Excel are the ones in the game."
+   ],
+   [
+    "Names",
+    "None cut and none repeated."
+   ],
+   [
+    "Cover",
+    "The dates are the ones of this reign and inside the scroll."
+   ]
+  ],
+  "p_extract_grants": "Reads every grant of the screenshots.",
+  "p_grants": "Order and dates, shared by the PDF and the Excel.",
+  "p_make_pdf": "Makes the cover, the list and the PDF."
+ },
+ "es": {
+  "lede": "Todo lo fijo para tus informes de <strong>Exalted Award</strong>: portada, ajustes y todos los reinados guardados. Un PDF con los premios del Rey y un Excel acumulado.",
+  "steps_s": "Una vez por reinado, cuando el Rey ha dado los premios o justo antes de la siguiente batalla del castillo.",
+  "start_msg": "Exalted Award de este reinado",
+  "covers_s": "Una imagen con un pergamino vacío: las fechas del reinado se escriben encima.",
+  "excel_s": "Un libro que crece con cada reinado.",
+  "step_list": [
+   [
+    "Abre la lista",
+    "Exalted Award → List of Grants, en el juego."
+   ],
+   [
+    "Haz las capturas",
+    "De arriba abajo, repitiendo en cada una el último premio de la anterior."
+   ],
+   [
+    "Di qué batalla fue",
+    "La fecha de la batalla del castillo que hizo Rey a este jugador."
+   ],
+   [
+    "Recibe el PDF y el Excel",
+    "Claude avisa si puede faltar un trozo de la lista."
+   ],
+   [
+    "Responde a los nombres",
+    "Claude pregunta una vez, al final, por los nombres que no conoce."
+   ]
+  ],
+  "rule_list": [
+   [
+    "Un reinado = un informe",
+    "Aunque los premios se den en días distintos."
+   ],
+   [
+    "Fechas",
+    "El reinado entero, de la batalla del castillo a la siguiente que cambia de Rey."
+   ],
+   [
+    "Orden",
+    "Dorado, azul y marrón; primero la alianza del Rey y luego por primer premio."
+   ],
+   [
+    "Repetidos",
+    "Lo que sale en dos capturas cuenta una vez. No se inventa nada."
+   ],
+   [
+    "Cuenta propia",
+    "Un jugador más: nunca se resalta."
+   ],
+   [
+    "Nombres",
+    "El PDF muestra el nombre del juego y el Excel el de siempre. Los nombres parecidos nunca se juntan sin preguntar."
+   ]
+  ],
+  "setting_list": [
+   "Días de un reinado",
+   "General's Commendation por reinado",
+   "Knight's Award por reinado",
+   "Soldier's Commendation por reinado"
+  ],
+  "sheet_list": [
+   [
+    "Battles",
+    "Una fila por reinado: Rey, fechas y premios dados."
+   ],
+   [
+    "Players",
+    "Totales de cada jugador y qué recibió en cada batalla."
+   ],
+   [
+    "Alliances",
+    "Totales y porcentaje de cada alianza."
+   ],
+   [
+    "Una hoja por batalla",
+    "Todos los premios, con el resumen por alianza."
+   ],
+   [
+    "Names",
+    "Opcional: nombres del juego y su Player."
+   ]
+  ],
+  "trouble_list": [
+   [
+    "Hay menos premios de lo normal",
+    "El Rey no los ha dado todos o falta una captura. Claude dice dónde no se solapan."
+   ],
+   [
+    "Un nombre sale cortado",
+    "Envía otra captura con ese premio en el centro."
+   ],
+   [
+    "El Rey cambió de nombre",
+    "El informe usa el que tú elijas."
+   ],
+   [
+    "Otro móvil",
+    "La primera vez puede hacer falta un pequeño ajuste. Claude lo hace y lo guarda aquí."
+   ]
+  ],
+  "check_list": [
+   [
+    "Totales",
+    "Los premios del PDF y del Excel son los del juego."
+   ],
+   [
+    "Nombres",
+    "Ninguno cortado ni repetido."
+   ],
+   [
+    "Portada",
+    "Las fechas son las de este reinado y caben en el pergamino."
+   ]
+  ],
+  "p_extract_grants": "Lee todos los premios de las capturas.",
+  "p_grants": "Orden y fechas, común al PDF y al Excel.",
+  "p_make_pdf": "Hace la portada, la lista y el PDF."
+ }
+}

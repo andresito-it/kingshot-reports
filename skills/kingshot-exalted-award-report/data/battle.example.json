@@ -1,0 +1,10 @@
+{
+ "castle_battle": "2026-12-05",
+ "king": "[ABC]IronFox",
+ "grants": {
+  "G": [[9, "ABC", "Lady Ember"]],
+  "K": [[8, "DEF", "NorthWind"], [7, "ABC", "Captain Sprout"]],
+  "S": [[5, "ABC", "Moonbeam"], [4, "DEF", "Quill_77"], [2, "GHI", "Old Barley"], [1, "GHI", "Saffron"], [0, "ABC", "TinyAnvil"]]
+ },
+ "header": {"S": 4}
+}

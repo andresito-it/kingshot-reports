@@ -77,7 +77,10 @@ def r_edition(d, T, tag):
 def r_stage(d, T, tag):
     pod = ', '.join(E(r[1]) for r in d.get('rows', [])[:3])
     return E(d.get('date') or 'Total'), (E(d.get('stage', '')) + ' — ' if d.get('stage') else '') + pod
-READ = {'week': r_week, 'garrison': r_garrison, 'swordland': r_swordland, 'tri': r_tri, 'edition': r_edition, 'stage': r_stage}
+def r_awards(d, T, tag):
+    g = d.get('grants', {}); first = ', '.join(E(r[2]) for r in g.get('G', []))
+    return E(d['castle_battle']), ' · '.join(x for x in (E(d.get('king', '')), ' / '.join(str(len(g.get(a, []))) for a in 'GKS'), first) if x)
+READ = {'awards': r_awards, 'week': r_week, 'garrison': r_garrison, 'swordland': r_swordland, 'tri': r_tri, 'edition': r_edition, 'stage': r_stage}
 
 
 def texts(kit, ev, lang):
