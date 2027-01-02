@@ -3,6 +3,19 @@
 What was added or changed, newest first. Dates are YYYY-MM-DD.
 To get notified of new events, click **Watch → All Activity** at the top of the repository page.
 
+## 2027-01-02
+
+- **Bear Hunt**, after a real day with a game message on top of a row (install the skill again:
+  [`dist/kingshot-bear-hunt-report.zip`](dist/kingshot-bear-hunt-report.zip)):
+  - **"Troops have returned to the city." over a name.** Rows covered by a message could be rebuilt only if the name was clear of it.
+    Now the grey band is taken off the name too, and the top of the letters comes from the same letters in other rows.
+  - **Shining avatar frame in the top 3.** When your own green row was 1st, 2nd or 3rd, a greenish halo stayed around the avatar.
+    It is now drawn on the gold, silver or bronze card without it.
+  - Also fixed: in rebuilt rows, letters such as "y" or "g" lost their lower end and tall frames lost their top, and a message
+    over rank 4 moved the whole page by one row.
+  - Both cases need a screenshot of the mail where the top 10 can be seen; Claude now asks for it.
+  - Real-use figures updated: 74 days, 196 bear PDFs and 74 Excels.
+
 ## 2027-01-01
 
 - **Sanctuary & Fortress**, after a real day with six buildings (install the skill again:

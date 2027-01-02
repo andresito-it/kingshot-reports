@@ -1,16 +1,21 @@
 # A ranking row that no screenshot shows clean
 
-Tested on one real bear (Dec 2026, iPhone 1179 x 2556). Ask first for a new screenshot if the ranking is
+Tested on real bears (Dec 2026 and Jan 2027, iPhone 1179 x 2556). Ask first for a new screenshot if the ranking is
 still open in the game: it takes ten seconds and is always better. If there is none, `covered_row.py`
 rebuilds the row from real pieces of the same day.
 
 ## When
 
 - **A game message covers a row**, for example "Troops have returned to the city.". Damage: read it in the
-  mail's top 10, and the players must still add up to the mail total. The **name line must be visible**, and
-  the player must be in the mail's top 10 (the avatar comes from there).
+  mail's top 10, and the players must still add up to the mail total. The **name must be readable** and
+  the player must be in the mail's top 10 (the avatar comes from there). If the see-through band of the message
+  lies on the name too, the script takes it off by itself and completes the top of the letters with the same
+  letters of other rows.
 - **The green own row has an avatar frame with a glow** and the normal page shows a greenish halo around it.
-  It needs the same mail screenshot.
+  It needs the same mail screenshot. If that row is rank 1, 2 or 3, add `"card"` with the kit's empty medal card
+  (`templates/medal_cards/card_rank<N>.png`).
+- **The mail screenshot must show the top 10.** If the one you have stops at Rallies and Total, ask the user to
+  scroll down in the same mail and send one more.
 
 ## Steps
 
@@ -30,6 +35,8 @@ rebuilds the row from real pieces of the same day.
 - `digit spacing: largest error`: normally below 1.5 px. 2 or more: a damage in `"digits"` is mistyped.
 - `skipped (glyphs touch)`: that row is not used. Fine while every digit appears in another row.
 - `difference with the ranking`: about 6. Over 15: wrong `mail_ref`.
+- `name: message band removed, N letters completed`: compare the name with the screenshot. With `LOOK at x`, a tall
+  letter is not in any row of `"digits"`: add a clean row that has it with `"letters": [rank]` in that row.
 - `damage ends at x`: if the last digits of the covered row can still be seen, they must end there too.
 
 Tell the user in one line which row was rebuilt and why.
